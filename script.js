@@ -109,14 +109,4 @@ $$(".archive-card").forEach(card=>{
   card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showToast("the "+title+" folder is ready for your work ✳")}});
 });
 
-// Homepage signature interaction: flip the portrait polaroid to reveal the note.
-const aboutPolaroid=$("#aboutPolaroid");
-if(aboutPolaroid){
-  aboutPolaroid.addEventListener("click",()=>{
-    const flipped=aboutPolaroid.classList.toggle("is-flipped");
-    aboutPolaroid.setAttribute("aria-pressed",String(flipped));
-    flipSound();
-    showToast(flipped?"a tiny introduction, just for you ♡":"back to the picture ✿");
-  });
-  aboutPolaroid.addEventListener("dblclick",cameraSound);
-}
+// The homepage Polaroid now flips with CSS hover/focus only. No click handler needed.

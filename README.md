@@ -57,3 +57,7 @@ The site now includes dedicated archive areas for social design, short-form vide
 
 ## Personal portrait
 Your supplied portrait is included at `assets/akanksha-portrait.jpg` and is used on the flipping homepage polaroid. Keep the `assets` folder alongside `index.html` when uploading to GitHub.
+
+
+## Design update
+The homepage now uses a full Y2K-inspired chrome/neon visual theme. The portrait Polaroid flips on hover (and keyboard focus), without a click action.

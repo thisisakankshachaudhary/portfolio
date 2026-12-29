@@ -61,7 +61,10 @@ body.lightbox-open{overflow:hidden}
 .polaroid-flip{padding:0;border:0;background:transparent;perspective:1200px;cursor:pointer;text-align:left;transform-style:preserve-3d;overflow:visible}
 .polaroid-flip:hover{transform:rotate(1deg) scale(1.035)}
 .polaroid-inner{position:absolute;inset:0;display:block;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.2,.78,.18,1)}
-.polaroid-flip.is-flipped .polaroid-inner{transform:rotateY(180deg) rotateZ(-2deg)}
+.polaroid-flip:hover .polaroid-inner,
+.polaroid-flip:focus-visible .polaroid-inner {
+  transform: rotateY(180deg) rotateZ(-2deg);
+}
 .polaroid-face{position:absolute;inset:0;display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fffdf9;color:#28202c;padding:12px 12px 20px;box-shadow:0 18px 40px #30203625,5px 7px 0 #e8dce4;}
 .polaroid-front img{width:100%;height:calc(100% - 54px);object-fit:cover;display:block;background:#f4d8e7}
 .polaroid-front .photo-label{position:static;display:block;color:#332637;background:transparent;padding:13px 4px 2px;font:italic 13px var(--display);text-align:center}

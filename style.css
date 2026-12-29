@@ -531,3 +531,113 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   font-size: 10px !important;
   line-height: 1.5;
 }
+/* EXPERTISE CARDS */
+
+.expertise-intro {
+  margin: 30px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+
+.expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  perspective: 1200px;
+}
+
+.expertise-card {
+  min-width: 0;
+  height: 270px;
+  perspective: 1000px;
+}
+
+.expertise-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(.2,.8,.2,1);
+}
+
+.expertise-card:hover .expertise-inner,
+.expertise-card:focus-within .expertise-inner {
+  transform: rotateY(180deg);
+}
+
+.expertise-front,
+.expertise-back {
+  position: absolute;
+  inset: 0;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(170, 140, 255, .35);
+  background: rgba(15, 17, 39, .95);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow-wrap: anywhere;
+}
+
+.expertise-front > span:first-child,
+.expertise-back > span:first-child {
+  color: #9cefff;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.expertise-front h3,
+.expertise-back h3 {
+  font-size: clamp(21px, 2vw, 29px);
+  line-height: 1.15;
+  color: white;
+  margin: 15px 0;
+}
+
+.expertise-front p,
+.expertise-back p {
+  color: #c5c2d9;
+  line-height: 1.65;
+  font-size: 13px;
+}
+
+.expertise-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(145deg, #211b43, #11152b);
+  justify-content: center;
+  gap: 12px;
+}
+
+.expertise-back h3 {
+  color: #f4b5ed;
+}
+
+.expertise-back p {
+  margin: 0;
+}
+
+.flip-hint {
+  color: #f18bd8;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 900px) {
+  .expertise-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .expertise-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .expertise-card {
+    height: 250px;
+  }
+}

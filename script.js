@@ -32,6 +32,33 @@ let logoClicks=0;$(".brand").addEventListener("click",e=>{logoClicks++;if(logoCl
 // Subtle interface sounds on interactive elements when enabled
 $$("a,button,.pin-card").forEach(el=>el.addEventListener("mouseenter",()=>tone(340,.025,"sine",.012)));
 
+
+ // Creative Archive — content is managed in Pages CMS (content/archive.json).
+const archiveGrid = $("#archiveGrid");
+const archiveLabels = {design:"DESIGN",video:"SHORT-FORM",photo:"PHOTOGRAPHY",writing:"WRITING",film:"FILM DIARY",other:"MISCELLANEOUS"};
+function archiveEscape(value=""){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function renderArchive(items){
+  if(!archiveGrid)return;
+  if(!Array.isArray(items)||!items.length){archiveGrid.innerHTML='<p class="archive-empty">Nothing in the camera roll just yet. Check back soon. ✳</p>';return;}
+  archiveGrid.innerHTML=items.map((item,index)=>{
+    const category=archiveLabels[item.category]?item.category:"other";
+    const path=archiveEscape(item.asset||"");
+    const title=archiveEscape(item.title||"Untitled creative");
+    const description=archiveEscape(item.description||"");
+    const alt=archiveEscape(item.alt||item.title||"Creative archive upload");
+    const isVideo=/\.(mp4|webm|mov|m4v)(?:[?#].*)?$/i.test(item.asset||"");
+    const media=isVideo?'<video src="'+path+'" muted playsinline preload="metadata" controls aria-label="'+alt+'"></video>':'<img src="'+path+'" alt="'+alt+'" loading="lazy">';
+    const link=item.link?'<a class="asset-note archive-open-link" href="'+archiveEscape(item.link)+'" target="_blank" rel="noopener noreferrer">OPEN PROJECT ↗</a>':'<a class="asset-note archive-open-link" href="'+path+'" target="_blank" rel="noopener noreferrer">VIEW CREATIVE ↗</a>';
+    return '<article class="archive-card '+(item.featured?'archive-card-large':'')+'" data-archive-type="'+category+'"><div class="archive-visual">'+media+'<span class="archive-sticker">'+String(index+1).padStart(2,"0")+' / '+archiveLabels[category]+'</span></div><div class="archive-card-copy"><span class="archive-meta">'+archiveLabels[category]+'</span><h3>'+title+'</h3><p>'+description+'</p>'+link+'</div></article>';
+  }).join("");
+  $(".archive-card",archiveGrid).forEach(card=>card.addEventListener("click",e=>{if(e.target.closest("a,video,button"))return;showToast("a little something from my creative archive ✳");}));
+  if(canTilt)$(".archive-card",archiveGrid).forEach(card=>{
+    card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.transform=`perspective(900px) rotateX(${(0.5-y)*5}deg) rotateY(${(x-0.5)*6}deg) translateY(-4px)`;});
+    card.addEventListener("pointerleave",()=>card.style.transform="");
+  });
+}
+fetch("content/archive.json").then(response=>{if(!response.ok)throw new Error("Archive content could not be loaded");return response.json();}).then(renderArchive).catch(()=>{if(archiveGrid)archiveGrid.innerHTML='<p class="archive-empty">The archive could not load just now. Please check back in a moment.</p>';});
+
 // Archive category filters
 $$('.archive-tab').forEach(btn=>btn.addEventListener('click',()=>{
   const type=btn.dataset.archive;

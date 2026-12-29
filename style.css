@@ -259,47 +259,60 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   transform: translateY(8px) rotate(2deg);
   pointer-events: none;
 }
-/* SOCIAL PROFILE POP-OUTS */
+/* =================================
+   SOCIAL PROFILE HOVER PREVIEWS
+================================= */
 
 .footer-socials {
-  display: flex;
-  justify-content: center;
+  display: flex !important;
   align-items: center;
+  justify-content: center;
   gap: 36px;
   position: relative;
+  overflow: visible !important;
 }
 
 .social-preview {
-  position: relative;
+  position: relative !important;
+  display: inline-flex;
+  align-items: center;
 }
 
 .social-trigger {
   display: inline-block;
+  position: relative;
+  color: inherit;
   text-decoration: none;
   cursor: pointer;
-  position: relative;
   z-index: 2;
 }
 
+/* Floating preview card */
 .social-card {
-  position: absolute;
-  bottom: calc(100% + 22px);
+  position: absolute !important;
+  bottom: calc(100% + 20px);
   left: 50%;
   width: 270px;
   padding: 12px;
-  background: rgba(18, 15, 35, 0.96);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  background: #151126;
+  color: white;
+  border: 1px solid rgba(255,255,255,.2);
   border-radius: 14px;
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(18px);
+  box-shadow: 0 15px 45px rgba(0,0,0,.5);
+
+  display: block !important;
 
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 
-  transform: translate(-50%, 12px) scale(0.94);
-  transition: all 0.3s ease;
-  z-index: 20;
+  transform: translate(-50%, 12px) scale(.94);
+  transition: opacity .3s ease,
+              transform .3s ease,
+              visibility .3s ease;
+
+  z-index: 100;
 }
 
 .social-preview:hover .social-card,
@@ -321,10 +334,10 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 
 .social-card-info {
   padding: 13px 4px 4px;
-  color: white;
 }
 
 .social-platform {
+  display: block;
   font-size: 9px;
   letter-spacing: 2px;
   color: #ff55c8;
@@ -333,6 +346,7 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 .social-card-info h3 {
   font-size: 17px;
   margin: 8px 0 5px;
+  color: white;
 }
 
 .social-card-info p {
@@ -352,12 +366,13 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   padding-bottom: 4px;
 }
 
-.social-view:hover {
-  color: #ff55c8;
-  border-color: #ff55c8;
+/* Prevent footer clipping */
+.contact-bottom,
+.contact-bottom > div {
+  position: relative;
+  overflow: visible !important;
 }
 
-/* Mobile fallback */
 @media (max-width: 600px) {
   .social-card {
     width: 235px;

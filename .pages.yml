@@ -3,7 +3,7 @@ media:
     label: Archive uploads
     icon: Image01
     input: assets/archive
-    output: /assets/archive
+    output: /portfolio/assets/archive
     categories: [image, video]
     rename: safe
     maxsize: 100MB
@@ -25,7 +25,7 @@ content:
         type: select
         required: true
         options:
-          choices:
+          values:
             - { label: Design & social media, value: design }
             - { label: Short-form video, value: video }
             - { label: Photography, value: photo }
@@ -55,7 +55,3 @@ content:
         label: Feature this creative
         type: boolean
         default: false
-
-settings:
-  content:
-    merge: true

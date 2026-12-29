@@ -198,3 +198,31 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   object-fit: cover;
   display: block;
 }
+/* FIX: Polaroid layering */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Big Polaroid stays on top */
+.photo-main {
+  position: relative;
+  z-index: 5;
+}
+
+/* Small Polaroid stays underneath */
+.photo-small {
+  position: relative;
+  z-index: 2;
+}
+
+/* Keep the main Polaroid's front and back above the small one */
+.photo-main .polaroid-inner {
+  z-index: 6;
+}
+
+/* Keep hero text visible */
+.hero-copy {
+  position: relative;
+  z-index: 10;
+}

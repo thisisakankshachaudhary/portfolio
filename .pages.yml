@@ -1,0 +1,61 @@
+media:
+  - name: archive
+    label: Archive uploads
+    icon: Image01
+    input: assets/archive
+    output: /assets/archive
+    categories: [image, video]
+    rename: safe
+    maxsize: 100MB
+
+content:
+  - name: archive
+    label: Creative Archive
+    type: file
+    path: content/archive.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: Creative title
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          choices:
+            - { label: Design & social media, value: design }
+            - { label: Short-form video, value: video }
+            - { label: Photography, value: photo }
+            - { label: Writing, value: writing }
+            - { label: Film diary, value: film }
+            - { label: Other, value: other }
+      - name: description
+        label: Short description
+        type: text
+      - name: asset
+        label: Upload image or video
+        type: file
+        required: true
+        options:
+          media: archive
+          categories: [image, video]
+      - name: alt
+        label: Image description (accessibility)
+        type: string
+      - name: link
+        label: Optional project link
+        type: string
+      - name: date
+        label: Date
+        type: date
+      - name: featured
+        label: Feature this creative
+        type: boolean
+        default: false
+
+settings:
+  content:
+    merge: true

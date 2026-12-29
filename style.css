@@ -227,3 +227,35 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 .photo-main:focus-visible {
   z-index: 10;
 }
+/* FLOATING POLAROID CAPTION */
+.floating-caption {
+  position: absolute;
+  left: 27%;
+  top: 76%;
+  z-index: 4;
+
+  padding: 13px 20px;
+  width: max-content;
+  max-width: 75%;
+
+  background: #fffaff;
+  color: #21172e;
+  border: 2px solid white;
+  border-radius: 7px;
+
+  font-size: 14px;
+  font-style: italic;
+  text-align: center;
+
+  transform: rotate(-3deg);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Caption disappears when the big Polaroid flips */
+.hero-collage:has(.photo-main:hover) .floating-caption {
+  opacity: 0;
+  transform: translateY(8px) rotate(2deg);
+  pointer-events: none;
+}

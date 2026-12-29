@@ -211,3 +211,19 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 .hero-copy {
   z-index: 10;
 }
+/* POLAROID LAYER INTERACTION */
+
+/* Normal state: small Polaroid stays on top */
+.photo-main {
+  z-index: 2;
+}
+
+.photo-small {
+  z-index: 3;
+}
+
+/* Hover state: big Polaroid comes to the front */
+.photo-main:hover,
+.photo-main:focus-visible {
+  z-index: 10;
+}

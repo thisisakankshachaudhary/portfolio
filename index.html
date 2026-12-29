@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="noise" aria-hidden="true"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
   <div class="topline"><span>AKANKSHA CHA​​UDHARY®</span><span class="top-center">A LITTLE BIT OF EVERYTHING, ON PURPOSE</span><span id="clock">DELHI · 00:00</span></div>
@@ -19,7 +20,7 @@
   <header class="nav">
     <a class="brand" href="#home" aria-label="Akanksha home">ac<span>✳</span></a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#about">the person</a><a href="#work">the work</a><a href="#experience">the plot</a><a href="#contact">say hi</a>
+      <a href="#about">the person</a><a href="#work">the work</a><a href="#showcase">the archive</a><a href="#experience">the plot</a><a href="#contact">say hi</a>
     </nav>
     <div class="nav-actions">
       <button class="icon-btn" id="soundToggle" aria-pressed="false" title="Toggle interface sounds">♫ <span>sound off</span></button>
@@ -41,7 +42,24 @@
       </div>
       <div class="hero-collage" aria-label="Creative collage">
         <div class="collage-orbit"></div>
-        <div class="photo photo-main"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85" alt="Creative workspace with a desk and plants"><span class="photo-label">currently creating ✿</span></div>
+        <button class="photo photo-main polaroid-flip" id="aboutPolaroid" type="button" aria-label="Flip my polaroid to read a little about me" aria-pressed="false">
+          <span class="polaroid-inner">
+            <span class="polaroid-face polaroid-front">
+              <img src="assets/akanksha-portrait.jpg" alt="Akanksha smiling in a cream saree and magenta blouse">
+              <span class="photo-label">that's me, probably overthinking ✿</span>
+              <span class="polaroid-hint">CLICK TO FLIP ↻</span>
+            </span>
+            <span class="polaroid-face polaroid-back">
+              <span class="back-sparkle">✳</span>
+              <span class="back-kicker">A LITTLE NOTE ABOUT ME</span>
+              <strong>Hi, I'm Akanksha.</strong>
+              <span class="back-copy">Journalism student, storyteller, social media girl and enthusiastic collector of ideas.</span>
+              <span class="back-copy">Usually somewhere between a camera roll, a half-written article and 27 open tabs.</span>
+              <span class="back-signoff">currently becoming ♡</span>
+              <span class="back-hint">CLICK TO TURN BACK ↻</span>
+            </span>
+          </span>
+        </button>
         <div class="photo photo-small"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=85" alt="Colourful art materials"><span class="tape"></span></div>
         <div class="sticker sticker-star">✳</div>
         <div class="sticker sticker-y2k">GOOD<br>IDEAS<br>ONLY</div>
@@ -105,8 +123,60 @@
       <p class="work-footnote">↳ Project cards are starting points. Detailed case studies, final assets and verified performance numbers can be added as you share them.</p>
     </section>
 
+
+    <section class="showcase-section section-pad" id="showcase">
+      <div class="section-heading showcase-heading">
+        <div><div class="section-kicker">03 / THE CREATIVE ARCHIVE</div><h2>Welcome to<br>my <span class="chrome">camera roll.</span></h2></div>
+        <p class="section-aside">A little bit of everything I make, notice, write, shoot and save. This is the living archive — more work gets added as it happens.</p>
+      </div>
+      <div class="archive-tabs" role="group" aria-label="Filter creative archive">
+        <button class="archive-tab active" data-archive="all">the whole lot ✳</button>
+        <button class="archive-tab" data-archive="design">design</button>
+        <button class="archive-tab" data-archive="video">short-form</button>
+        <button class="archive-tab" data-archive="photo">photography</button>
+        <button class="archive-tab" data-archive="writing">writing</button>
+        <button class="archive-tab" data-archive="film">film diary</button>
+      </div>
+      <div class="archive-grid" id="archiveGrid">
+        <article class="archive-card archive-card-large" data-archive-type="design">
+          <div class="archive-visual"><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1000&q=85" alt="Colourful graphic design and printed creative work"><span class="archive-sticker">01 / DESIGN</span></div>
+          <div class="archive-card-copy"><span class="archive-meta">SOCIAL MEDIA · CAMPAIGNS · BRAND WORLDS</span><h3>The Design Dump</h3><p>Social posts, carousels, campaign creatives, posters and visual identities.</p><span class="asset-note">YOUR DESIGNS GO HERE ↗</span></div>
+        </article>
+        <article class="archive-card" data-archive-type="video">
+          <div class="archive-visual archive-video-visual"><img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=900&q=85" alt="Video production setup"><span class="play-sticker">▶</span><span class="archive-sticker">02 / VIDEO</span></div>
+          <div class="archive-card-copy"><span class="archive-meta">REELS · SHORT-FORM · STORYTELLING</span><h3>Made for the Scroll</h3><p>Reels, edits, scripts, hooks and short-form social experiments.</p><span class="asset-note">VIDEO LINKS / EMBEDS TO ADD ↗</span></div>
+        </article>
+        <article class="archive-card" data-archive-type="photo">
+          <div class="archive-visual"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85" alt="Camera ready for a photoshoot"><span class="archive-sticker">03 / PHOTO</span></div>
+          <div class="archive-card-copy"><span class="archive-meta">SHOOTS · BTS · VISUAL DIARIES</span><h3>Behind the Lens</h3><p>Photoshoots, behind-the-scenes frames, event photographs and visual experiments.</p><span class="asset-note">YOUR PHOTOGRAPHS GO HERE ↗</span></div>
+        </article>
+        <article class="archive-card archive-card-wide" data-archive-type="writing">
+          <div class="archive-visual archive-writing-visual"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1100&q=85" alt="Notebook and pen on a desk"><span class="archive-sticker">04 / WORDS</span></div>
+          <div class="archive-card-copy"><span class="archive-meta">COPY · ARTICLES · CAPTIONS · SCRIPTS</span><h3>The Written Word</h3><p>Writing that informs, persuades, entertains or makes someone pause mid-scroll. Selected published pieces and writing samples will live here.</p><span class="asset-note">READ THE WORK ↗</span></div>
+        </article>
+        <article class="archive-card" data-archive-type="film">
+          <div class="archive-visual archive-film-visual"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=85" alt="Cinema seats and movie screen"><span class="archive-sticker">05 / FILM</span></div>
+          <div class="archive-card-copy"><span class="archive-meta">MOVIE REVIEWS · CULTURE · OPINION</span><h3>The Film Diary</h3><p>Unfiltered thoughts, thoughtful reviews and the scenes that stay long after the credits.</p><span class="asset-note">REVIEWS COMING SOON ↗</span></div>
+        </article>
+      </div>
+      <div class="personal-gallery" id="personal-gallery">
+        <div class="gallery-title"><div><div class="section-kicker">06 / THE PERSON BEHIND THE PIXELS</div><h2>Life lately, <span class="scribble">in frames.</span></h2></div><span class="gallery-counter">A PHOTO DUMP · NOT A MOODBOARD</span></div>
+        <div class="photo-dump-grid">
+          <a class="dump-photo lightbox-trigger dump-one" href="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85" target="_blank" rel="noreferrer"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85" alt="Portrait photograph placeholder"><span>01 / a little portrait moment</span></a>
+          <a class="dump-photo lightbox-trigger dump-two" href="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85" target="_blank" rel="noreferrer"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=85" alt="Friends spending time together placeholder"><span>02 / people & places</span></a>
+          <a class="dump-photo lightbox-trigger dump-three" href="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1200&q=85" target="_blank" rel="noreferrer"><img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=700&q=85" alt="Personal photo placeholder"><span>03 / little things</span></a>
+          <a class="dump-photo lightbox-trigger dump-four" href="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85" target="_blank" rel="noreferrer"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=85" alt="Live event lights placeholder"><span>04 / out & about</span></a>
+        </div>
+        <p class="gallery-note">These are temporary visual placeholders. Your own photographs will make this section yours.</p>
+      </div>
+      <div class="spotify-panel">
+        <div class="spotify-copy"><div class="section-kicker">07 / CURRENTLY ON REPEAT</div><h2>A little soundtrack<br>to the <span class="chrome">chaos.</span></h2><p>Because every creative archive needs a soundtrack. Add your favourite playlist and let people listen while they explore.</p><a class="spotify-link" href="https://open.spotify.com/" target="_blank" rel="noreferrer">FIND ME ON SPOTIFY ↗</a></div>
+        <div class="spotify-player"><div class="spotify-topline"><span>NOW PLAYING IN MY HEAD</span><span>♫ ♡</span></div><div class="spotify-placeholder-art"><span>AC</span><i>✳</i></div><h3>Your playlist goes here</h3><p>Replace the playlist ID in index.html with your Spotify playlist ID to activate the player.</p><div class="spotify-embed spotify-awaiting">♫ &nbsp; YOUR SPOTIFY PLAYER WILL LIVE HERE<br><small>Send me your playlist link and I’ll connect the real embed.</small></div></div>
+      </div>
+    </section>
+
     <section class="roles-section section-pad" id="experience">
-      <div class="section-kicker">03 / THE PLOT SO FAR</div>
+      <div class="section-kicker">04 / THE PLOT SO FAR</div>
       <div class="roles-layout">
         <h2>I've worn<br>a <span class="scribble">few hats.</span></h2>
         <div class="timeline">
@@ -120,7 +190,7 @@
     </section>
 
     <section class="toolkit section-pad">
-      <div class="section-kicker">04 / MY CREATIVE DESKTOP</div>
+      <div class="section-kicker">05 / MY CREATIVE DESKTOP</div>
       <h2>Tools of the <span class="chrome">trade.</span></h2>
       <div class="tool-grid">
         <div class="tool-card"><span class="tool-icon">✎</span><b>Words & ideas</b><p>Writing · Research · Storytelling · Copy</p></div>
@@ -133,7 +203,7 @@
 
     <section class="contact-section section-pad" id="contact">
       <div class="contact-sticker">YOUR<br>MOVE <span>♡</span></div>
-      <div class="section-kicker">05 / THE NEXT CHAPTER</div>
+      <div class="section-kicker">08 / THE NEXT CHAPTER</div>
       <h2>Have a good<br>one? <span class="chrome">Let's talk.</span></h2>
       <p>For collaborations, opportunities, interesting conversations or a very good meme.</p>
       <a class="contact-button" href="mailto:YOUR_EMAIL@example.com">SAY HELLO <span>↗</span></a>
@@ -145,6 +215,13 @@
     <div class="modal-card"><button class="modal-close" id="modalClose" aria-label="Close project">×</button><span class="modal-kicker">A LITTLE MORE CONTEXT</span><h2 id="modalTitle"></h2><p id="modalDesc"></p><div class="modal-bottom"><span>CASE FILE / AKANKSHA</span><span>✳</span></div></div>
   </div>
   <div class="toast" id="toast">you found a little something ✳</div>
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close photo">×</button>
+    <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+    <figure><img id="lightboxImage" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
+    <button class="lightbox-next" id="lightboxNext" aria-label="Next photo">›</button>
+  </div>
+  <div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
   <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
   <script src="script.js"></script>
 </body>

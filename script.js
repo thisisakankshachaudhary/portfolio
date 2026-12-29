@@ -2,7 +2,9 @@ const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root
 const soundToggle=$("#soundToggle"), themeToggle=$("#themeToggle"), menuToggle=$("#menuToggle"), navLinks=$(".nav-links"), modal=$("#projectModal"), toast=$("#toast");
 let soundOn=false, audioCtx=null, toastTimer;
 function tone(freq=520,duration=.07,type="sine",volume=.035){if(!soundOn)return;try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,audioCtx.currentTime);g.gain.setValueAtTime(volume,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}}
-function ping(){tone(660,.06);setTimeout(()=>tone(880,.08),55)}
+function ping(){tone(660,.06,"sine",.028);setTimeout(()=>tone(880,.08,"sine",.024),55)}
+function cameraSound(){if(!soundOn)return;tone(1250,.035,"triangle",.035);setTimeout(()=>tone(520,.11,"triangle",.026),45);setTimeout(()=>tone(1650,.16,"sine",.012),80)}
+function flipSound(){if(!soundOn)return;tone(260,.12,"sawtooth",.012);setTimeout(()=>tone(520,.10,"sine",.018),70);setTimeout(()=>tone(780,.14,"sine",.014),130)}
 soundToggle.addEventListener("click",()=>{soundOn=!soundOn;soundToggle.setAttribute("aria-pressed",String(soundOn));soundToggle.innerHTML=soundOn?'♫ <span>sound on</span>':'♫ <span>sound off</span>';if(soundOn){ping();showToast("little sounds are on ♫")}else showToast("quiet mode activated")});
 themeToggle.addEventListener("click",()=>{document.body.classList.toggle("night");tone(440,.08,"triangle");showToast(document.body.classList.contains("night")?"after-hours mode ✦":"back to the pink side ♡")});
 menuToggle.addEventListener("click",()=>{navLinks.classList.toggle("open");tone(520,.05)});
@@ -29,3 +31,92 @@ const glow=$(".cursor-glow");window.addEventListener("pointermove",e=>{glow.styl
 let logoClicks=0;$(".brand").addEventListener("click",e=>{logoClicks++;if(logoClicks>=5){e.preventDefault();showToast("you have excellent clicking instincts ✨");ping();logoClicks=0}});
 // Subtle interface sounds on interactive elements when enabled
 $$("a,button,.pin-card").forEach(el=>el.addEventListener("mouseenter",()=>tone(340,.025,"sine",.012)));
+
+// Archive category filters
+$$('.archive-tab').forEach(btn=>btn.addEventListener('click',()=>{
+  const type=btn.dataset.archive;
+  $$('.archive-tab').forEach(b=>b.classList.toggle('active',b===btn));
+  $$('.archive-card').forEach(card=>{card.hidden=type!=='all'&&card.dataset.archiveType!==type;});
+  tone(590,.05);
+}));
+
+
+// Extra interaction layer: scroll progress, magnetic tilt, sparkle clicks and photo lightbox.
+const progressBar = $("#scrollProgress");
+function updateProgress(){
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+}
+window.addEventListener("scroll", updateProgress, {passive:true});
+updateProgress();
+
+// Gentle pointer tilt on cards. Disabled on touch devices and reduced-motion preferences.
+const canTilt = matchMedia("(hover:hover) and (pointer:fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(canTilt){
+  $$(".archive-card,.tool-card,.pin-card").forEach(card=>{
+    card.addEventListener("pointermove", e=>{
+      const r=card.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+      card.style.transform=`perspective(900px) rotateX(${(0.5-y)*5}deg) rotateY(${(x-0.5)*6}deg) translateY(-4px)`;
+    });
+    card.addEventListener("pointerleave",()=>{card.style.transform="";});
+  });
+}
+
+// Tiny sparkle burst on deliberate clicks (not on every scroll/hover).
+const sparkleLayer=$("#sparkleLayer");
+document.addEventListener("click", e=>{
+  if(e.target.closest("button,a,.pin-card,.archive-card")){
+    const symbols=["✳","✦","♡","✧"];
+    for(let i=0;i<5;i++){
+      const s=document.createElement("span");s.className="sparkle";s.textContent=symbols[i%symbols.length];
+      s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";
+      s.style.setProperty("--dx",(Math.random()*100-50)+"px");s.style.setProperty("--dy",(Math.random()*-100-15)+"px");
+      sparkleLayer.appendChild(s);setTimeout(()=>s.remove(),850);
+    }
+  }
+});
+
+// Photo dump lightbox with keyboard navigation.
+const lightbox=$("#lightbox"), lightboxImage=$("#lightboxImage"), lightboxCaption=$("#lightboxCaption");
+const galleryPhotos=$$(".lightbox-trigger");
+let activePhoto=0;
+function showPhoto(index){
+  if(!galleryPhotos.length)return;
+  activePhoto=(index+galleryPhotos.length)%galleryPhotos.length;
+  const a=galleryPhotos[activePhoto], img=$("img",a);
+  lightboxImage.src=img.src;lightboxImage.alt=img.alt;lightboxCaption.textContent=a.querySelector("span")?.textContent||img.alt;
+}
+function openPhoto(index){showPhoto(index);lightbox.classList.add("open");lightbox.setAttribute("aria-hidden","false");document.body.classList.add("lightbox-open");ping();}
+function closePhoto(){lightbox.classList.remove("open");lightbox.setAttribute("aria-hidden","true");document.body.classList.remove("lightbox-open");}
+galleryPhotos.forEach((a,i)=>a.addEventListener("click",e=>{e.preventDefault();openPhoto(i)}));
+$("#lightboxClose").addEventListener("click",closePhoto);
+$("#lightboxPrev").addEventListener("click",()=>showPhoto(activePhoto-1));
+$("#lightboxNext").addEventListener("click",()=>showPhoto(activePhoto+1));
+lightbox.addEventListener("click",e=>{if(e.target===lightbox)closePhoto()});
+document.addEventListener("keydown",e=>{
+  if(!lightbox.classList.contains("open"))return;
+  if(e.key==="Escape")closePhoto();
+  if(e.key==="ArrowLeft")showPhoto(activePhoto-1);
+  if(e.key==="ArrowRight")showPhoto(activePhoto+1);
+});
+
+// Archive tiles react as interactive destinations and reveal a small contextual toast.
+$$(".archive-card").forEach(card=>{
+  card.setAttribute("tabindex","0");
+  card.setAttribute("role","button");
+  const title=card.querySelector("h3")?.textContent||"creative archive";
+  card.addEventListener("click",()=>showToast("the "+title+" folder is ready for your work ✳"));
+  card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showToast("the "+title+" folder is ready for your work ✳")}});
+});
+
+// Homepage signature interaction: flip the portrait polaroid to reveal the note.
+const aboutPolaroid=$("#aboutPolaroid");
+if(aboutPolaroid){
+  aboutPolaroid.addEventListener("click",()=>{
+    const flipped=aboutPolaroid.classList.toggle("is-flipped");
+    aboutPolaroid.setAttribute("aria-pressed",String(flipped));
+    flipSound();
+    showToast(flipped?"a tiny introduction, just for you ♡":"back to the picture ✿");
+  });
+  aboutPolaroid.addEventListener("dblclick",cameraSound);
+}

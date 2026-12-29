@@ -26,3 +26,34 @@ A responsive, single-page portfolio built with HTML, CSS and vanilla JavaScript 
 - Reduced-motion accessibility support.
 
 No build step or framework required. Google Fonts and Unsplash images load from external services; replace them with locally hosted assets if you want the site to work fully offline.
+
+
+## Expanded creative archive
+The site now includes dedicated archive areas for social design, short-form video, shoots and photography, writing, movie reviews, a personal photo dump, and a Spotify playlist panel. The current imagery is illustrative placeholder photography and should be replaced with Akanksha's own work before the final portfolio is shared professionally.
+
+### Adding your work
+- Replace the sample image URLs in `index.html` with local image paths (recommended: create an `assets/` folder and use paths such as `assets/project-name.jpg`).
+- For videos, upload short MP4 files to `assets/` or use public Instagram/YouTube links. Keep large videos compressed or embed them from a video platform.
+- Replace the temporary photo-dump images with personal photographs you have permission to publish.
+- Send your Spotify playlist URL and use its Spotify Embed link in the Spotify panel.
+- Do not publish private client work, unreleased campaigns, or other people's photographs without permission.
+
+
+## Extra interactions in this version
+- Animated hero entrance and floating photo collage.
+- Scroll progress bar.
+- Subtle 3D tilt on desktop cards.
+- Sparkle bursts on click.
+- Personal photo gallery lightbox with previous/next controls and keyboard arrows.
+- Extra hover motion and focus states.
+
+
+## Homepage signature polaroid
+- Click the main portrait polaroid to flip it and reveal a personal introduction.
+- Interface sounds are opt-in using the Sound button; the flip plays a soft synthesized flip cue when enabled.
+- Replace `YOUR-PORTRAIT.jpg` in `index.html` with your own portrait filename after adding the image to the repository root.
+- Sound effects are synthesized in the browser, so no external audio files are needed.
+
+
+## Personal portrait
+Your supplied portrait is included at `assets/akanksha-portrait.jpg` and is used on the flipping homepage polaroid. Keep the `assets` folder alongside `index.html` when uploading to GitHub.

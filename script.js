@@ -51,8 +51,8 @@ function renderArchive(items){
     const link=item.link?'<a class="asset-note archive-open-link" href="'+archiveEscape(item.link)+'" target="_blank" rel="noopener noreferrer">OPEN PROJECT ↗</a>':'<a class="asset-note archive-open-link" href="'+path+'" target="_blank" rel="noopener noreferrer">VIEW CREATIVE ↗</a>';
     return '<article class="archive-card '+(item.featured?'archive-card-large':'')+'" data-archive-type="'+category+'"><div class="archive-visual">'+media+'<span class="archive-sticker">'+String(index+1).padStart(2,"0")+' / '+archiveLabels[category]+'</span></div><div class="archive-card-copy"><span class="archive-meta">'+archiveLabels[category]+'</span><h3>'+title+'</h3><p>'+description+'</p>'+link+'</div></article>';
   }).join("");
-  $(".archive-card",archiveGrid).forEach(card=>card.addEventListener("click",e=>{if(e.target.closest("a,video,button"))return;showToast("a little something from my creative archive ✳");}));
-  if(canTilt)$(".archive-card",archiveGrid).forEach(card=>{
+  $$(".archive-card",archiveGrid).forEach(card=>card.addEventListener("click",e=>{if(e.target.closest("a,video,button"))return;showToast("a little something from my creative archive ✳");}));
+  if(canTilt)$$(".archive-card",archiveGrid).forEach(card=>{
     card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.transform=`perspective(900px) rotateX(${(0.5-y)*5}deg) rotateY(${(x-0.5)*6}deg) translateY(-4px)`;});
     card.addEventListener("pointerleave",()=>card.style.transform="");
   });

@@ -259,3 +259,107 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   transform: translateY(8px) rotate(2deg);
   pointer-events: none;
 }
+/* SOCIAL PROFILE POP-OUTS */
+
+.footer-socials {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 36px;
+  position: relative;
+}
+
+.social-preview {
+  position: relative;
+}
+
+.social-trigger {
+  display: inline-block;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+}
+
+.social-card {
+  position: absolute;
+  bottom: calc(100% + 22px);
+  left: 50%;
+  width: 270px;
+  padding: 12px;
+  background: rgba(18, 15, 35, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(18px);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translate(-50%, 12px) scale(0.94);
+  transition: all 0.3s ease;
+  z-index: 20;
+}
+
+.social-preview:hover .social-card,
+.social-preview:focus-within .social-card {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.social-card img {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: 9px;
+  display: block;
+}
+
+.social-card-info {
+  padding: 13px 4px 4px;
+  color: white;
+}
+
+.social-platform {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #ff55c8;
+}
+
+.social-card-info h3 {
+  font-size: 17px;
+  margin: 8px 0 5px;
+}
+
+.social-card-info p {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #c9c4d8;
+  margin: 0 0 14px;
+}
+
+.social-view {
+  display: inline-block;
+  color: #8eeeff;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  border-bottom: 1px solid #8eeeff;
+  padding-bottom: 4px;
+}
+
+.social-view:hover {
+  color: #ff55c8;
+  border-color: #ff55c8;
+}
+
+/* Mobile fallback */
+@media (max-width: 600px) {
+  .social-card {
+    width: 235px;
+  }
+}

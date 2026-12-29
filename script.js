@@ -57,7 +57,14 @@ function renderArchive(items){
     card.addEventListener("pointerleave",()=>card.style.transform="");
   });
 }
-fetch("content/archive.json").then(response=>{if(!response.ok)throw new Error("Archive content could not be loaded");return response.json();}).then(renderArchive).catch(()=>{if(archiveGrid)archiveGrid.innerHTML='<p class="archive-empty">The archive could not load just now. Please check back in a moment.</p>';});
+const archiveUrl = new URL("/portfolio/content/archive.json", window.location.origin);
+fetch(archiveUrl.toString(), {cache:"no-store"}).then(response=>{
+  if(!response.ok)throw new Error("Archive request failed: "+response.status);
+  return response.json();
+}).then(renderArchive).catch(error=>{
+  console.error("Creative Archive:", error);
+  if(archiveGrid)archiveGrid.innerHTML='<p class="archive-empty">The archive could not load just now. Please check back in a moment.</p>';
+});
 
 // Archive category filters
 $$('.archive-tab').forEach(btn=>btn.addEventListener('click',()=>{

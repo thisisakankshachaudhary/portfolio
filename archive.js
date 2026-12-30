@@ -123,7 +123,7 @@
     // Brand campaigns are three collections inside one shared deck.
     const brandGroupPanels = Array.from(brandDeck.querySelectorAll(".brand-campaign-group"));
     brandGroupPanels.forEach((group, index) => {
-      group.style.setProperty("--brand-stack-index", String(index + 1));
+      group.style.setProperty("--brand-stack-index", String(brandGroupPanels.length - index));
       group.addEventListener("click", event => {
         if (event.target.closest("a,video,button")) return;
         if (window.matchMedia("(hover: none), (pointer: coarse)").matches) {

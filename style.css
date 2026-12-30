@@ -2935,3 +2935,32 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
     flex:1 1 auto!important;
   }
 }
+
+
+/* Give the contact area more vertical breathing room and push footer lower */
+@media(min-width:801px){
+  .contact-section{
+    min-height:1220px!important;
+    padding-bottom:210px!important;
+  }
+  .contact-section>.contact-social-previews{
+    top:440px!important;
+  }
+  .contact-section .contact-bottom{
+    margin-top:70px!important;
+    padding-top:32px!important;
+  }
+}
+@media(max-width:800px){
+  .contact-section{
+    padding-bottom:110px!important;
+  }
+  .contact-section>.contact-social-previews{
+    margin-top:70px!important;
+    margin-bottom:54px!important;
+  }
+  .contact-section .contact-bottom{
+    margin-top:42px!important;
+    padding-top:28px!important;
+  }
+}

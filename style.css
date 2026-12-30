@@ -2877,3 +2877,61 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
     transform:none!important;
   }
 }
+
+
+/* Contact section: restore breathing room and keep profile cards clear of the headline */
+@media(min-width:801px){
+  .contact-section{
+    position:relative!important;
+    min-height:1080px!important;
+    padding-bottom:150px!important;
+  }
+  .contact-section>.contact-social-previews{
+    position:absolute!important;
+    top:410px!important;
+    right:0!important;
+    left:auto!important;
+    width:480px!important;
+    margin:0!important;
+    z-index:4!important;
+  }
+  .contact-section>.contact-social-previews>.footer-socials{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    gap:22px!important;
+    width:100%!important;
+    align-items:flex-end!important;
+  }
+  .contact-section>.contact-social-previews .social-preview{
+    width:229px!important;
+    flex:0 0 229px!important;
+  }
+  .contact-section>.contact-social-previews .social-card{
+    width:229px!important;
+  }
+}
+@media(max-width:800px){
+  .contact-section{
+    min-height:0!important;
+    padding-bottom:70px!important;
+  }
+  .contact-section>.contact-social-previews{
+    position:relative!important;
+    top:auto!important;right:auto!important;left:auto!important;
+    width:100%!important;
+    margin:54px 0 34px!important;
+  }
+  .contact-section>.contact-social-previews>.footer-socials{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:24px!important;
+    width:100%!important;
+  }
+  .contact-section>.contact-social-previews .social-preview,
+  .contact-section>.contact-social-previews .social-card{
+    width:100%!important;
+    max-width:100%!important;
+    flex:1 1 auto!important;
+  }
+}

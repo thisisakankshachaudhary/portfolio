@@ -1495,3 +1495,29 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
     line-height: 1.45 !important;
   }
 }
+
+
+/* FINAL OVERRIDE — six expertise cards across on wide desktop screens */
+@media screen and (min-width: 1100px) {
+  body .expertise-grid {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
+  body .expertise-grid > .expertise-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 250px !important;
+  }
+  body .expertise-grid .expertise-front { padding: 12px !important; }
+  body .expertise-grid .expertise-front h3 {
+    font-size: clamp(12px, 1vw, 16px) !important;
+    line-height: 1.15 !important;
+  }
+  body .expertise-grid .expertise-back { padding: 13px !important; }
+  body .expertise-grid .expertise-back p {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+}

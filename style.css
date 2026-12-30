@@ -1546,3 +1546,50 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 @keyframes expertiseFloatTag{0%,100%{translate:0 0}50%{translate:0 -3px}}
 @media(hover:none){.expertise-section .expertise-card{opacity:1;transform:none;transition:filter .25s ease}.expertise-section .expertise-card.is-entered{transform:none}.expertise-section .expertise-card.is-flipped{z-index:6}.expertise-section .expertise-card::after{display:none}}
 @media(prefers-reduced-motion:reduce){.expertise-section .expertise-card,.expertise-section .expertise-card *{animation:none!important;transition:none!important}.expertise-section .expertise-card{opacity:1;transform:none}}
+
+
+/* ALWAYS-ON EXPERTISE MOTION — visible even before hover */
+@media (prefers-reduced-motion: no-preference) {
+  .expertise-section .expertise-card.is-entered {
+    animation: expertiseIdleFloat 5.2s ease-in-out infinite;
+    animation-delay: calc(var(--card-index, 0) * -0.38s);
+  }
+  .expertise-section .expertise-card:nth-child(3n+2) { --card-index: 1; }
+  .expertise-section .expertise-card:nth-child(3n) { --card-index: 2; }
+  .expertise-section .expertise-card:nth-child(3n+1) { --card-index: 0; }
+  .expertise-section .expertise-card-inner {
+    animation: expertiseIdleTilt 7s ease-in-out infinite;
+    animation-delay: calc(var(--card-index, 0) * -0.55s);
+  }
+  .expertise-section .expertise-card:hover .expertise-card-inner,
+  .expertise-section .expertise-card:focus .expertise-card-inner,
+  .expertise-section .expertise-card:focus-within .expertise-card-inner,
+  .expertise-section .expertise-card.is-flipped .expertise-card-inner {
+    animation-play-state: paused;
+  }
+  .expertise-section .expertise-front img {
+    animation: expertiseImageBreathe 6s ease-in-out infinite;
+    animation-delay: calc(var(--card-index, 0) * -.7s);
+  }
+  .expertise-section .expertise-card:hover .expertise-front img {
+    animation-play-state: paused;
+  }
+  .expertise-section .expertise-card::before {
+    opacity: .35;
+    animation: expertiseBorderSpin 9s linear infinite;
+  }
+  .expertise-section .expertise-card:hover::before,
+  .expertise-section .expertise-card:focus-visible::before { opacity: 1; }
+}
+@keyframes expertiseIdleFloat {
+  0%,100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+@keyframes expertiseIdleTilt {
+  0%,100% { transform: rotateZ(0deg); }
+  50% { transform: rotateZ(.35deg); }
+}
+@keyframes expertiseImageBreathe {
+  0%,100% { scale: 1; }
+  50% { scale: 1.035; }
+}

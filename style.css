@@ -1593,3 +1593,48 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   0%,100% { scale: 1; }
   50% { scale: 1.035; }
 }
+
+
+/* EXPERTISE MOTION FIX v3 — use independent properties so flip/hover remain intact */
+@media (prefers-reduced-motion: no-preference) {
+  .expertise-section .expertise-card.is-entered {
+    animation: expertiseCardBob 3.2s ease-in-out infinite !important;
+    animation-delay: calc((var(--card-index, 0)) * -0.42s) !important;
+  }
+  .expertise-section .expertise-card:nth-child(6n+1) { --card-index: 0; }
+  .expertise-section .expertise-card:nth-child(6n+2) { --card-index: 1; }
+  .expertise-section .expertise-card:nth-child(6n+3) { --card-index: 2; }
+  .expertise-section .expertise-card:nth-child(6n+4) { --card-index: 3; }
+  .expertise-section .expertise-card:nth-child(6n+5) { --card-index: 4; }
+  .expertise-section .expertise-card:nth-child(6n) { --card-index: 5; }
+
+  .expertise-section .expertise-card.is-entered .expertise-front img {
+    animation: expertiseArtPulse 4.4s ease-in-out infinite !important;
+    animation-delay: calc((var(--card-index, 0)) * -0.5s) !important;
+  }
+  .expertise-section .expertise-card.is-entered::before {
+    opacity: .7 !important;
+    animation: expertiseGlowSweep 4s linear infinite !important;
+  }
+  .expertise-section .expertise-card:hover,
+  .expertise-section .expertise-card:focus-visible {
+    animation-play-state: paused !important;
+  }
+  .expertise-section .expertise-card:hover .expertise-front img,
+  .expertise-section .expertise-card:focus-visible .expertise-front img {
+    animation-play-state: paused !important;
+  }
+}
+@keyframes expertiseCardBob {
+  0%,100% { top: 0; }
+  50% { top: -11px; }
+}
+@keyframes expertiseArtPulse {
+  0%,100% { transform: scale(1.015); filter:saturate(1); }
+  50% { transform: scale(1.075); filter:saturate(1.18) brightness(1.06); }
+}
+@keyframes expertiseGlowSweep {
+  0% { filter:hue-rotate(0deg); opacity:.42; }
+  50% { filter:hue-rotate(150deg); opacity:.95; }
+  100% { filter:hue-rotate(360deg); opacity:.42; }
+}

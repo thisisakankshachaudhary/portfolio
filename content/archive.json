@@ -167,7 +167,8 @@
     "description": "A selected social media visual from a brand campaign.",
     "alt": "Brand campaign social media creative 1",
     "date": "2026-12-30",
-    "featured": false
+    "featured": false,
+    "brand": "TATA"
   },
   {
     "title": "Brand campaign creative 02",
@@ -176,7 +177,8 @@
     "description": "A selected social media visual from a brand campaign.",
     "alt": "Brand campaign social media creative 2",
     "date": "2026-12-30",
-    "featured": false
+    "featured": false,
+    "brand": "TATA"
   },
   {
     "title": "Brand campaign creative 03",
@@ -185,7 +187,8 @@
     "description": "A selected social media visual from a brand campaign.",
     "alt": "Brand campaign social media creative 3",
     "date": "2026-12-30",
-    "featured": false
+    "featured": false,
+    "brand": "TATA"
   },
   {
     "title": "Brand campaign creative 04",
@@ -194,7 +197,8 @@
     "description": "A selected social media visual from a brand campaign.",
     "alt": "Brand campaign social media creative 4",
     "date": "2026-12-30",
-    "featured": false
+    "featured": false,
+    "brand": "TATA"
   },
   {
     "title": "Brand campaign creative 05",
@@ -203,7 +207,8 @@
     "description": "A selected social media visual from a brand campaign.",
     "alt": "Brand campaign social media creative 5",
     "date": "2026-12-30",
-    "featured": false
+    "featured": false,
+    "brand": "TATA"
   },
   {
     "title": "Brand campaign creative 06",
@@ -212,7 +217,8 @@
     "description": "A selected social media visual from a brand campaign.",
     "alt": "Brand campaign social media creative 6",
     "date": "2026-12-30",
-    "featured": false
+    "featured": false,
+    "brand": "TATA"
   },
   {
     "title": "Brand campaign creative 07",
@@ -221,7 +227,8 @@
     "description": "A selected social media visual from a brand campaign.",
     "alt": "Brand campaign social media creative 7",
     "date": "2026-12-30",
-    "featured": false
+    "featured": false,
+    "brand": "TATA"
   },
   {
     "title": "Brand campaign creative 08",
@@ -230,7 +237,8 @@
     "description": "A selected social media visual from a brand campaign.",
     "alt": "Brand campaign social media creative 8",
     "date": "2026-12-30",
-    "featured": false
+    "featured": false,
+    "brand": "TATA"
   },
   {
     "title": "Brand campaign creative 09",
@@ -239,7 +247,8 @@
     "description": "A selected social media visual from a brand campaign.",
     "alt": "Brand campaign social media creative 9",
     "date": "2026-12-30",
-    "featured": false
+    "featured": false,
+    "brand": "TATA"
   },
   {
     "title": "Brand campaign creative 10",
@@ -248,7 +257,8 @@
     "description": "A selected social media visual from a brand campaign.",
     "alt": "Brand campaign social media creative 10",
     "date": "2026-12-30",
-    "featured": false
+    "featured": false,
+    "brand": "TATA"
   },
   {
     "title": "Brand campaign creative 11",
@@ -257,7 +267,8 @@
     "description": "A selected social media visual from a brand campaign.",
     "alt": "Brand campaign social media creative 11",
     "date": "2026-12-30",
-    "featured": false
+    "featured": false,
+    "brand": "TATA"
   },
   {
     "title": "Brand campaign creative 12",
@@ -266,7 +277,8 @@
     "description": "A selected social media visual from a brand campaign.",
     "alt": "Brand campaign social media creative 12",
     "date": "2026-12-30",
-    "featured": false
+    "featured": false,
+    "brand": "TATA"
   },
   {
     "title": "Brand campaign creative 13",
@@ -275,7 +287,8 @@
     "description": "A selected social media visual from a brand campaign.",
     "alt": "Brand campaign social media creative 13",
     "date": "2026-12-30",
-    "featured": false
+    "featured": false,
+    "brand": "TATA"
   },
   {
     "title": "Brand campaign creative 14",
@@ -284,7 +297,8 @@
     "description": "A selected social media visual from a brand campaign.",
     "alt": "Brand campaign social media creative 14",
     "date": "2026-12-30",
-    "featured": false
+    "featured": false,
+    "brand": "WoofTreats"
   },
   {
     "title": "Brand campaign creative 15",
@@ -293,7 +307,8 @@
     "description": "A selected social media visual from a brand campaign.",
     "alt": "Brand campaign social media creative 15",
     "date": "2026-12-30",
-    "featured": false
+    "featured": false,
+    "brand": "WoofTreats"
   },
   {
     "title": "Brand campaign creative 16",
@@ -302,7 +317,8 @@
     "description": "A selected social media visual from a brand campaign.",
     "alt": "Brand campaign social media creative 16",
     "date": "2026-12-30",
-    "featured": false
+    "featured": false,
+    "brand": "WoofTreats"
   },
   {
     "title": "Brand campaign creative 17",
@@ -311,7 +327,8 @@
     "description": "A selected social media visual from a brand campaign.",
     "alt": "Brand campaign social media creative 17",
     "date": "2026-12-30",
-    "featured": false
+    "featured": false,
+    "brand": "WoofTreats"
   },
   {
     "title": "Brand campaign creative 18",
@@ -320,7 +337,8 @@
     "description": "A selected social media visual from a brand campaign.",
     "alt": "Brand campaign social media creative 18",
     "date": "2026-12-30",
-    "featured": false
+    "featured": false,
+    "brand": "Retouch"
   },
   {
     "title": "Brand campaign creative 19",
@@ -329,6 +347,7 @@
     "description": "A selected social media visual from a brand campaign.",
     "alt": "Brand campaign social media creative 19",
     "date": "2026-12-30",
-    "featured": false
+    "featured": false,
+    "brand": "Retouch"
   }
 ]

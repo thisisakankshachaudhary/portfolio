@@ -46,8 +46,8 @@
     }, { once: true }));
   }
 
-  function setDeckPose() {
-    deck.querySelectorAll(".social-creative-card").forEach((card, index) => {
+  function setDeckPose(activeDeck) {
+    activeDeck.querySelectorAll(".social-creative-card").forEach((card, index) => {
       const offsets = [
         [-34, 12, -8], [34, 7, 7], [-22, 1, -4], [22, -3, 5],
         [-13, 5, -6], [13, 9, 6], [-7, -5, -3], [8, 2, 4]
@@ -73,7 +73,8 @@
 
     deck.innerHTML = socialItems.map((item, index) => cardMarkup(item, index, true)).join("");
     brandDeck.innerHTML = brandItems.map((item, index) => cardMarkup(item, index, true)).join("");
-    setDeckPose();
+    setDeckPose(deck);
+    setDeckPose(brandDeck);
     grid.innerHTML = otherItems.length
       ? otherItems.map((item, index) => cardMarkup(item, index, false)).join("")
       : '<p class="archive-empty archive-other-empty">The rest of the camera roll is still developing. ✳</p>';

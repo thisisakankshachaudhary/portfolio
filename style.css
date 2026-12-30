@@ -2993,3 +2993,41 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
     margin-top:48px!important;
   }
 }
+
+
+/* Keep the social preview pair comfortably inside the section margins */
+@media(min-width:801px){
+  .contact-section>.contact-social-previews{
+    right:6%!important;
+    left:auto!important;
+    width:482px!important;
+    max-width:calc(100% - 12%)!important;
+    box-sizing:border-box!important;
+  }
+  .contact-section>.contact-social-previews>.footer-socials{
+    width:100%!important;
+    justify-content:flex-start!important;
+    gap:22px!important;
+  }
+  .contact-section>.contact-social-previews .social-preview{
+    width:230px!important;
+    flex:0 0 230px!important;
+    min-width:0!important;
+  }
+  .contact-section>.contact-social-previews .social-card{
+    width:230px!important;
+    max-width:100%!important;
+  }
+}
+@media(min-width:801px) and (max-width:1200px){
+  .contact-section>.contact-social-previews{
+    right:4%!important;
+    width:460px!important;
+    max-width:52%!important;
+  }
+  .contact-section>.contact-social-previews .social-preview,
+  .contact-section>.contact-social-previews .social-card{
+    width:219px!important;
+    flex-basis:219px!important;
+  }
+}

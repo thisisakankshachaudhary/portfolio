@@ -218,3 +218,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+/* Ensure paper reveal listeners bind whether script loads before or after DOM ready */
+(function bindPaperRevealImmediately(){
+ const bind=()=>{
+  document.querySelectorAll('.expertise-section .expertise-card').forEach(card=>{
+   if(card.dataset.paperRevealV2==='1')return;
+   card.dataset.paperRevealV2='1';
+   card.addEventListener('mouseenter',()=>card.classList.add('is-open'));
+   card.addEventListener('mouseleave',()=>card.classList.remove('is-open'));
+   card.addEventListener('focusin',()=>card.classList.add('is-open'));
+   card.addEventListener('focusout',e=>{if(!card.contains(e.relatedTarget))card.classList.remove('is-open')});
+   card.addEventListener('click',e=>{
+    if(e.target.closest('a,button'))return;
+    card.classList.toggle('is-open');
+   });
+  });
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
+})();

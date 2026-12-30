@@ -148,6 +148,17 @@
     brandDeck.addEventListener("focusout", event => {
       if (!brandDeck.contains(event.relatedTarget)) brandDeck.classList.remove("is-unfolded");
     });
+    // On touch devices, tapping anywhere outside the open brand deck closes it.
+    document.addEventListener("pointerdown", event => {
+      if (!brandDeck.contains(event.target)) {
+        brandDeck.classList.remove("is-expanded", "is-unfolded");
+      }
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        brandDeck.classList.remove("is-expanded", "is-unfolded");
+      }
+    });
     wireMedia(brandDeck);
     wireMedia(grid);
   }

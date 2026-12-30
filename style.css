@@ -1100,3 +1100,9 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 #showcase .watch-meta>*{display:block}
 #showcase .watch-foot{display:flex!important;justify-content:space-between!important;gap:12px}
 @media(max-width:650px){#showcase .watch-heading{align-items:flex-start!important;flex-direction:column!important;gap:12px}#showcase .watch-card{flex-basis:210px!important;width:210px!important}#showcase .watch-art{height:245px!important}}
+
+
+/* Real poster artwork for the Now Watching rail */
+#showcase .watch-art{padding:0!important;background:#101421!important}
+#showcase .watch-poster{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;z-index:0!important}
+#showcase .watch-art:after{z-index:1!important;background:linear-gradient(180deg,rgba(0,0,0,.02),transparent 48%,rgba(0,0,0,.22))!important}

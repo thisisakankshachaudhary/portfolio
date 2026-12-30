@@ -3112,13 +3112,51 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 @media(max-width:600px){.social-creative-section{margin:52px 0 36px;padding:20px 14px}.social-creative-heading{display:block}.social-creative-heading>p{margin-top:16px}.social-creative-deck:not(.is-expanded){height:290px;min-height:290px}.social-creative-deck:not(.is-expanded) .social-creative-card{width:min(66%,245px);height:275px}.social-creative-deck:not(.is-expanded) .social-creative-card:nth-child(1){--stack-x:-45px}.social-creative-deck:not(.is-expanded) .social-creative-card:nth-child(2){--stack-x:45px}.social-creative-deck:not(.is-expanded) .social-creative-card:nth-child(n+5){opacity:0}.social-creative-deck.is-expanded{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.social-creative-card .archive-visual{height:190px}.social-creative-card .archive-card-copy{padding:9px 5px}.social-creative-card .archive-card-copy h3{font-size:16px}.social-creative-card .archive-card-copy p{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.social-creative-card,.social-creative-deck{transition:none!important}}
 
-/* Hover unfolds the complete collection into its responsive grid. */
-.social-creative-deck:not(.is-expanded):hover{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:auto;min-height:0;max-width:none;margin:0;gap:18px}
-.social-creative-deck:not(.is-expanded):hover .social-creative-card{position:relative;left:auto;top:auto;width:auto;height:auto;transform:rotate(0);overflow:visible}
-.social-creative-deck:not(.is-expanded):hover .social-creative-card:nth-child(n){--stack-x:0px;--stack-y:0px;--stack-rotation:0deg;opacity:1;pointer-events:auto}
-.social-creative-deck:not(.is-expanded):hover .social-creative-card .archive-card-copy{opacity:1}
-@media(max-width:850px){.social-creative-deck:not(.is-expanded):hover{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.social-creative-deck:not(.is-expanded):hover{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.social-creative-deck:not(.is-expanded):hover .social-creative-card{height:auto}}
 
-/* Safety net: design items belong only in the interactive creative deck. */
-#archiveGrid > .archive-card[data-archive-type="design"]{display:none!important}
+/* SOCIAL CREATIVE DECK — one overlapping pile, unfolding into a grid. */
+.social-creative-deck:not(.is-expanded):not(.is-unfolded){
+  display:block!important;position:relative!important;
+  width:min(100%,760px)!important;height:370px!important;min-height:370px!important;
+  margin:0 auto!important;overflow:visible!important;
+}
+.social-creative-deck:not(.is-expanded):not(.is-unfolded)>.social-creative-card{
+  position:absolute!important;left:50%!important;top:10px!important;
+  width:min(44%,300px)!important;height:340px!important;
+  margin:0!important;transform:translateX(-50%) rotate(var(--pile-rotation)) translate(var(--pile-x),var(--pile-y))!important;
+  opacity:1!important;pointer-events:auto!important;overflow:hidden!important;
+  transition:transform .62s cubic-bezier(.2,.8,.2,1),opacity .35s,box-shadow .35s!important;
+}
+.social-creative-deck:not(.is-expanded):not(.is-unfolded)>.social-creative-card:nth-child(1){--pile-rotation:-9deg;--pile-x:-38px;--pile-y:12px;z-index:1}
+.social-creative-deck:not(.is-expanded):not(.is-unfolded)>.social-creative-card:nth-child(2){--pile-rotation:8deg;--pile-x:40px;--pile-y:4px;z-index:2}
+.social-creative-deck:not(.is-expanded):not(.is-unfolded)>.social-creative-card:nth-child(3){--pile-rotation:-4deg;--pile-x:-22px;--pile-y:0px;z-index:3}
+.social-creative-deck:not(.is-expanded):not(.is-unfolded)>.social-creative-card:nth-child(4){--pile-rotation:5deg;--pile-x:22px;--pile-y:0px;z-index:4}
+.social-creative-deck:not(.is-expanded):not(.is-unfolded)>.social-creative-card:nth-child(n+5){--pile-rotation:0deg;--pile-x:0px;--pile-y:0px;z-index:5;opacity:1!important}
+.social-creative-deck:not(.is-expanded):not(.is-unfolded)>.social-creative-card .archive-card-copy{opacity:0!important}
+.social-creative-deck:not(.is-expanded):not(.is-unfolded)>.social-creative-card:first-child .archive-card-copy{opacity:1!important}
+.social-creative-deck.is-unfolded,
+.social-creative-deck.is-expanded{
+  display:grid!important;position:relative!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:18px!important;width:100%!important;height:auto!important;min-height:0!important;
+  max-width:none!important;margin:0!important;overflow:visible!important;
+}
+.social-creative-deck.is-unfolded>.social-creative-card,
+.social-creative-deck.is-expanded>.social-creative-card{
+  position:relative!important;inset:auto!important;width:auto!important;height:auto!important;
+  min-width:0!important;margin:0!important;transform:rotate(0deg)!important;
+  opacity:1!important;pointer-events:auto!important;overflow:visible!important;
+}
+.social-creative-deck.is-unfolded>.social-creative-card .archive-card-copy,
+.social-creative-deck.is-expanded>.social-creative-card .archive-card-copy{opacity:1!important}
+.social-creative-deck[hidden]{display:none!important}
+@media(max-width:850px){
+ .social-creative-deck.is-unfolded,.social-creative-deck.is-expanded{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:600px){
+ .social-creative-deck:not(.is-expanded):not(.is-unfolded){height:300px!important;min-height:300px!important}
+ .social-creative-deck:not(.is-expanded):not(.is-unfolded)>.social-creative-card{width:min(66%,245px)!important;height:280px!important}
+ .social-creative-deck.is-unfolded,.social-creative-deck.is-expanded{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .social-creative-deck.is-unfolded>.social-creative-card,.social-creative-deck.is-expanded>.social-creative-card{height:auto!important}
+ .social-creative-deck.is-unfolded .social-creative-card .archive-card-copy,.social-creative-deck.is-expanded .social-creative-card .archive-card-copy{opacity:1!important}
+}
+@media(prefers-reduced-motion:reduce){.social-creative-deck,.social-creative-card{transition:none!important}}

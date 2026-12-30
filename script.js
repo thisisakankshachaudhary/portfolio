@@ -176,3 +176,20 @@ $$(".archive-card").forEach(card=>{
   });
  }
 })();
+
+
+/* Reliable click/tap flip for expertise cards on every device. */
+(function bindExpertiseFlip(){
+ const bind=()=>{
+  document.querySelectorAll('.expertise-section .expertise-card').forEach(card=>{
+   if(card.dataset.flipBound==='1')return;
+   card.dataset.flipBound='1';
+   card.addEventListener('click',()=>{
+    const shouldFlip=!card.classList.contains('is-flipped');
+    document.querySelectorAll('.expertise-section .expertise-card.is-flipped').forEach(c=>c.classList.remove('is-flipped'));
+    card.classList.toggle('is-flipped',shouldFlip);
+   });
+  });
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
+})();

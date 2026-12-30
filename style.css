@@ -1275,3 +1275,13 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 .client-brand:nth-child(2){animation-delay:.4s!important}.client-brand:nth-child(3){animation-delay:.8s!important}.client-brand:nth-child(4){animation-delay:1.2s!important}.client-brand:nth-child(5){animation-delay:1.6s!important}.client-brand:nth-child(6){animation-delay:2s!important}.client-brand:nth-child(7){animation-delay:2.4s!important}.client-brand:nth-child(8){animation-delay:2.8s!important}.client-brand:nth-child(9){animation-delay:3.2s!important}.client-brand:nth-child(10){animation-delay:3.6s!important}.client-brand:nth-child(11){animation-delay:4s!important}
 @media(max-width:750px){.client-cloud{gap:12px!important}.client-marquee{height:34px!important}.client-track{height:34px!important;gap:24px!important}.client-brand{font-size:10px!important}.client-brand img{width:16px!important;height:16px!important;max-width:16px!important}.client-monogram{width:16px!important;height:16px!important;min-width:16px!important}}
 @media(prefers-reduced-motion:reduce){.client-track,.client-brand{animation:none!important}.client-track[aria-hidden="true"]{display:none!important}}
+
+
+/* Single-row continuous marquee: the brand sequence is duplicated inside one track. */
+.client-marquee{display:block!important;position:relative!important;height:38px!important;overflow:hidden!important;min-width:0!important}
+.client-track{position:relative!important;left:auto!important;top:auto!important;height:38px!important;width:max-content!important;min-width:max-content!important;display:flex!important;flex-flow:row nowrap!important;align-items:center!important;gap:clamp(28px,4vw,58px)!important;animation:clientBelt 46s linear infinite!important}
+@keyframes clientBelt{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.client-cloud:hover .client-track{animation-play-state:paused!important}
+.client-brand{flex:0 0 auto!important;white-space:nowrap!important}
+.client-brand img{width:16px!important;height:16px!important;max-width:16px!important;object-fit:contain!important}
+@media(max-width:750px){.client-marquee,.client-track{height:34px!important}.client-track{gap:24px!important}}

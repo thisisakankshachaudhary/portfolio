@@ -59,6 +59,18 @@
       ? otherItems.map((item, index) => cardMarkup(item, index, false)).join("")
       : '<p class="archive-empty archive-other-empty">The rest of the camera roll is still developing. ✳</p>';
 
+    // Desktop: unfold the entire stack only while the pointer is over the deck.
+    deck.addEventListener("mouseenter", () => {
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        deck.classList.add("is-unfolded");
+      }
+    });
+    deck.addEventListener("mouseleave", () => {
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        deck.classList.remove("is-unfolded");
+      }
+    });
+
     deck.querySelectorAll(".social-creative-card").forEach(card => {
       card.setAttribute("tabindex", "0");
       card.addEventListener("click", event => {
@@ -90,6 +102,7 @@
       });
       if (category === "design") deck.classList.add("is-expanded");
       else if (category === "all") deck.classList.remove("is-expanded");
+      deck.classList.remove("is-unfolded");
     });
   });
 

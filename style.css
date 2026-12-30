@@ -1393,9 +1393,9 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
     margin:0!important;
     transform:translateX(-50%) rotate(var(--deck-tilt,0deg)) scale(.91)!important;
     transform-origin:center center!important;
-    opacity:.55!important;
+    opacity:1!important;
     z-index:1!important;
-    transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .75s ease,filter .75s ease!important;
+    transition:transform .75s cubic-bezier(.2,.8,.2,1)!important;
     pointer-events:none!important;
   }
   .personal-gallery .dump-photo:nth-child(1){--deck-tilt:-7deg}
@@ -1411,9 +1411,9 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
     pointer-events:auto!important;
   }
   .personal-gallery .dump-photo.is-deck-behind{
-    opacity:.48!important;
+    opacity:1!important;
     z-index:2!important;
-    transform:translateX(calc(-50% + var(--deck-x,0px))) translateY(var(--deck-y,0px)) rotate(var(--deck-tilt)) scale(.91)!important;
+    transform:translateX(calc(-50% + var(--deck-x,0px))) translateY(var(--deck-y,0px)) rotate(var(--deck-tilt)) scale(.94)!important;
   }
   .personal-gallery .dump-photo img{height:clamp(210px,58vw,280px)!important}
 }

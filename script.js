@@ -140,98 +140,25 @@ $$(".archive-card").forEach(card=>{
   else setup();
 })();
 
-/* Expertise cards: scroll reveal, desktop magnetic spotlight/tilt, mobile tap-to-flip. */
-(function initExpertisePlayground(){
- const cards=[...document.querySelectorAll('.expertise-section .expertise-card')];
- if(!cards.length)return;
- const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
- const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(entry.isIntersecting){entry.target.classList.add('is-entered');reveal.unobserve(entry.target);}
- }),{threshold:.12});
- cards.forEach((card,i)=>{card.style.transitionDelay=reduce?'0ms':((i%6)*75)+'ms';reveal.observe(card);});
- if(fine&&!reduce){
-  cards.forEach(card=>{
-   card.addEventListener('pointermove',e=>{
-    const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-    card.style.setProperty('--tilt-y',((x-.5)*7)+'deg');
-    card.style.setProperty('--tilt-x',((.5-y)*6)+'deg');
-    card.style.setProperty('--mag-x',((x-.5)*5)+'px');
-    card.style.setProperty('--mag-y',((y-.5)*5-4)+'px');
-    card.style.setProperty('--spot-x',(x*100)+'%');card.style.setProperty('--spot-y',(y*100)+'%');
-   });
-   card.addEventListener('pointerleave',()=>{
-    ['--tilt-x','--tilt-y','--mag-x','--mag-y'].forEach(p=>card.style.removeProperty(p));
-    card.style.setProperty('--spot-x','50%');card.style.setProperty('--spot-y','50%');
-   });
-  });
- }else{
-  cards.forEach(card=>{
-   card.addEventListener('click',()=>{
-    const next=!card.classList.contains('is-flipped');
-    cards.forEach(other=>other.classList.remove('is-flipped'));
-    card.classList.toggle('is-flipped',next);
-   });
-   card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click();}});
-  });
- }
-})();
 
-
-/* Reliable click/tap flip for expertise cards on every device. */
-(function bindExpertiseFlip(){
+/* EXPERTISE CARDS — single event controller */
+(function initExpertiseCards(){
  const bind=()=>{
-  document.querySelectorAll('.expertise-section .expertise-card').forEach(card=>{
-   if(card.dataset.flipBound==='1')return;
-   card.dataset.flipBound='1';
-   card.addEventListener('click',()=>{
-    const shouldFlip=!card.classList.contains('is-flipped');
-    document.querySelectorAll('.expertise-section .expertise-card.is-flipped').forEach(c=>c.classList.remove('is-flipped'));
-    card.classList.toggle('is-flipped',shouldFlip);
-   });
-  });
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
-})();
-
-/* Accessible explicit open state for rectangular expertise paper cards */
-document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('.expertise-section .expertise-card').forEach((card) => {
-    if (card.dataset.paperRevealBound === '1') return;
-    card.dataset.paperRevealBound = '1';
-    const closeOthers = () => {
-      document.querySelectorAll('.expertise-section .expertise-card.is-open').forEach((other) => {
-        if (other !== card) other.classList.remove('is-open');
-      });
-    };
-    card.addEventListener('mouseenter', () => { closeOthers(); card.classList.add('is-open'); });
-    card.addEventListener('mouseleave', () => card.classList.remove('is-open'));
-    card.addEventListener('focusin', () => { closeOthers(); card.classList.add('is-open'); });
-    card.addEventListener('focusout', (event) => {
-      if (!card.contains(event.relatedTarget)) card.classList.remove('is-open');
-    });
-    card.addEventListener('click', (event) => {
-      if (event.target.closest('a,button')) return;
-      const opening = !card.classList.contains('is-open');
-      closeOthers();
-      card.classList.toggle('is-open', opening);
-    });
-  });
-});
-
-/* Ensure paper reveal listeners bind whether script loads before or after DOM ready */
-(function bindPaperRevealImmediately(){
- const bind=()=>{
-  document.querySelectorAll('.expertise-section .expertise-card').forEach(card=>{
-   if(card.dataset.paperRevealV2==='1')return;
-   card.dataset.paperRevealV2='1';
-   card.addEventListener('mouseenter',()=>card.classList.add('is-open'));
-   card.addEventListener('mouseleave',()=>card.classList.remove('is-open'));
-   card.addEventListener('focusin',()=>card.classList.add('is-open'));
-   card.addEventListener('focusout',e=>{if(!card.contains(e.relatedTarget))card.classList.remove('is-open')});
+  const cards=[...document.querySelectorAll('#work .expertise-card')];
+  if(!cards.length)return;
+  cards.forEach((card,i)=>{
+   if(card.dataset.expertiseController==='1')return;
+   card.dataset.expertiseController='1';
+   card.style.transitionDelay=((i%6)*65)+'ms';
    card.addEventListener('click',e=>{
     if(e.target.closest('a,button'))return;
-    card.classList.toggle('is-open');
+    const opening=!card.classList.contains('is-flipped');
+    cards.forEach(c=>c.classList.remove('is-flipped'));
+    if(opening)card.classList.add('is-flipped');
+   });
+   card.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click();}
+    if(e.key==='Escape'){card.classList.remove('is-flipped');card.blur();}
    });
   });
  };

@@ -1037,3 +1037,18 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 .archive-empty{grid-column:1/-1;width:100%;padding:3rem 1.5rem;border:1px dashed rgba(150,190,255,.35);border-radius:18px;color:rgba(235,235,255,.72);text-align:center;font-size:.95rem}
 .archive-visual img,.archive-visual video{display:block;width:100%;height:100%;object-fit:cover}
 .archive-open-link{display:inline-block;position:relative;z-index:2}
+
+/* Recent obsessions: keep all five Polaroids on one row */
+.personal-gallery .photo-dump-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:clamp(8px,1.2vw,17px);width:100%;align-items:start}
+.personal-gallery .dump-photo{min-width:0;width:100%;margin-top:0!important}
+.personal-gallery .dump-photo:nth-child(2){transform:rotate(2deg)}
+.personal-gallery .dump-photo:nth-child(3){transform:rotate(-1deg)}
+.personal-gallery .dump-photo:nth-child(4){transform:rotate(1.5deg)}
+.personal-gallery .dump-photo:nth-child(5){transform:rotate(-1deg)}
+.personal-gallery .dump-photo img{width:100%;height:clamp(125px,15vw,230px);object-fit:cover}
+.personal-gallery .gallery-counter::before,.personal-gallery .gallery-counter::after{content:none!important}
+@media(max-width:750px){
+.personal-gallery .photo-dump-grid{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;padding:8px 4px 18px;scroll-snap-type:x mandatory}
+.personal-gallery .dump-photo{flex:0 0 68vw;scroll-snap-align:start}
+.personal-gallery .dump-photo img{height:210px}
+}

@@ -1,6 +1,7 @@
 (() => {
   const grid = document.getElementById("archiveGrid");
-  if (!grid) return;
+  const deck = document.getElementById("socialCreativeDeck");
+  if (!grid || !deck) return;
 
   const labels = {
     design: "DESIGN", video: "SHORT-FORM", photo: "PHOTOGRAPHY",
@@ -10,56 +11,71 @@
     "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
   }[ch]));
 
+  function cardMarkup(item, index, stacked = false) {
+    const category = labels[item.category] ? item.category : "other";
+    const asset = String(item.asset || "");
+    const safeAsset = escapeHTML(asset);
+    const title = escapeHTML(item.title || "Untitled creative");
+    const description = escapeHTML(item.description || "");
+    const alt = escapeHTML(item.alt || item.title || "Creative archive upload");
+    const video = /\.(mp4|webm|mov|m4v)(?:[?#].*)?$/i.test(asset);
+    const media = video
+      ? '<video src="' + safeAsset + '" muted playsinline preload="metadata" controls aria-label="' + alt + '"></video>'
+      : '<img src="' + safeAsset + '" alt="' + alt + '" loading="lazy">';
+    const destination = item.link || asset;
+    const linkLabel = item.link ? "OPEN PROJECT ↗" : "VIEW CREATIVE ↗";
+    const link = destination
+      ? '<a class="asset-note archive-open-link" href="' + escapeHTML(destination) + '" target="_blank" rel="noopener noreferrer">' + linkLabel + '</a>'
+      : "";
+    return '<article class="' + (stacked ? 'social-creative-card' : 'archive-card') + '" data-archive-type="' + category + '">' +
+      '<div class="archive-visual">' + media +
+      '<span class="archive-sticker">' + String(index + 1).padStart(2, "0") + ' / ' + labels[category] + '</span></div>' +
+      '<div class="archive-card-copy"><span class="archive-meta">' + labels[category] + '</span><h3>' + title + '</h3><p>' +
+      description + '</p>' + link + '</div></article>';
+  }
+
+  function wireMedia(root) {
+    root.querySelectorAll("img").forEach(image => image.addEventListener("error", () => {
+      image.alt = "This creative could not be displayed.";
+      image.style.display = "none";
+      const note = document.createElement("p");
+      note.className = "archive-empty";
+      note.textContent = "Preview unavailable — please refresh to try again.";
+      image.parentElement.appendChild(note);
+    }, { once: true }));
+  }
+
   function render(items) {
     if (!Array.isArray(items) || !items.length) {
       grid.innerHTML = '<p class="archive-empty">Nothing in the camera roll just yet. Check back soon. ✳</p>';
+      deck.innerHTML = "";
       return;
     }
-    grid.innerHTML = items.map((item, index) => {
-      const category = labels[item.category] ? item.category : "other";
-      const asset = String(item.asset || "");
-      const safeAsset = escapeHTML(asset);
-      const title = escapeHTML(item.title || "Untitled creative");
-      const description = escapeHTML(item.description || "");
-      const alt = escapeHTML(item.alt || item.title || "Creative archive upload");
-      const video = /\.(mp4|webm|mov|m4v)(?:[?#].*)?$/i.test(asset);
-      const media = video
-        ? '<video src="' + safeAsset + '" muted playsinline preload="metadata" controls aria-label="' + alt + '"></video>'
-        : '<img src="' + safeAsset + '" alt="' + alt + '" loading="lazy">';
-      const destination = item.link || asset;
-      const linkLabel = item.link ? "OPEN PROJECT ↗" : "VIEW CREATIVE ↗";
-      const link = destination
-        ? '<a class="asset-note archive-open-link" href="' + escapeHTML(destination) + '" target="_blank" rel="noopener noreferrer">' + linkLabel + '</a>'
-        : "";
-      return '<article class="archive-card ' + (item.featured ? "archive-card-large" : "") +
-        '" data-archive-type="' + category + '"><div class="archive-visual">' + media +
-        '<span class="archive-sticker">' + String(index + 1).padStart(2, "0") + ' / ' +
-        labels[category] + '</span></div><div class="archive-card-copy"><span class="archive-meta">' +
-        labels[category] + '</span><h3>' + title + '</h3><p>' + description +
-        '</p>' + link + '</div></article>';
-    }).join("");
+    const socialItems = items.filter(item => item.category === "design");
+    const otherItems = items.filter(item => item.category !== "design");
 
-    grid.querySelectorAll(".archive-card").forEach(card => {
-      card.addEventListener("pointermove", event => {
-        if (!matchMedia("(hover:hover) and (pointer:fine)").matches ||
-            matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        const rect = card.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width;
-        const y = (event.clientY - rect.top) / rect.height;
-        card.style.transform = "perspective(900px) rotateX(" + ((0.5-y)*5) +
-          "deg) rotateY(" + ((x-0.5)*6) + "deg) translateY(-4px)";
+    deck.innerHTML = socialItems.map((item, index) => cardMarkup(item, index, true)).join("");
+    grid.innerHTML = otherItems.length
+      ? otherItems.map((item, index) => cardMarkup(item, index, false)).join("")
+      : '<p class="archive-empty archive-other-empty">The rest of the camera roll is still developing. ✳</p>';
+
+    deck.querySelectorAll(".social-creative-card").forEach(card => {
+      card.setAttribute("tabindex", "0");
+      card.addEventListener("click", event => {
+        if (event.target.closest("a,video,button")) return;
+        if (window.matchMedia("(hover: none), (pointer: coarse)").matches) {
+          deck.classList.toggle("is-expanded");
+        }
       });
-      card.addEventListener("pointerleave", () => { card.style.transform = ""; });
-      const image = card.querySelector("img");
-      if (image) image.addEventListener("error", () => {
-        image.alt = "This creative could not be displayed.";
-        image.style.display = "none";
-        const note = document.createElement("p");
-        note.className = "archive-empty";
-        note.textContent = "Preview unavailable — open the creative to view it.";
-        image.parentElement.appendChild(note);
-      }, { once: true });
+      card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          deck.classList.toggle("is-expanded");
+        }
+      });
     });
+    wireMedia(deck);
+    wireMedia(grid);
   }
 
   document.querySelectorAll(".archive-tab").forEach(button => {
@@ -67,9 +83,13 @@
       const category = button.dataset.archive;
       document.querySelectorAll(".archive-tab").forEach(tab =>
         tab.classList.toggle("active", tab === button));
+      deck.hidden = category !== "all" && category !== "design";
+      grid.hidden = category === "design";
       grid.querySelectorAll(".archive-card").forEach(card => {
         card.hidden = category !== "all" && card.dataset.archiveType !== category;
       });
+      if (category === "design") deck.classList.add("is-expanded");
+      else if (category === "all") deck.classList.remove("is-expanded");
     });
   });
 
@@ -82,6 +102,7 @@
     .then(render)
     .catch(error => {
       console.error("Creative Archive failed:", error);
-      grid.innerHTML = '<p class="archive-empty">The archive could not load. Please refresh in a moment. ✳</p>';
+      deck.innerHTML = '<p class="archive-empty">The creative stack could not load. Please refresh in a moment. ✳</p>';
+      grid.innerHTML = "";
     });
 })();

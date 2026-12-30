@@ -45,6 +45,20 @@
     }, { once: true }));
   }
 
+  function setDeckPose() {
+    deck.querySelectorAll(".social-creative-card").forEach((card, index) => {
+      const offsets = [
+        [-34, 12, -8], [34, 7, 7], [-22, 1, -4], [22, -3, 5],
+        [-13, 5, -6], [13, 9, 6], [-7, -5, -3], [8, 2, 4]
+      ];
+      const [x, y, rotation] = offsets[index % offsets.length];
+      card.style.setProperty("--pile-x", x + "px");
+      card.style.setProperty("--pile-y", y + "px");
+      card.style.setProperty("--pile-rotation", rotation + "deg");
+      card.style.setProperty("--pile-z", String(index + 1));
+    });
+  }
+
   function render(items) {
     if (!Array.isArray(items) || !items.length) {
       grid.innerHTML = '<p class="archive-empty">Nothing in the camera roll just yet. Check back soon. ✳</p>';
@@ -55,20 +69,21 @@
     const otherItems = items.filter(item => item.category !== "design");
 
     deck.innerHTML = socialItems.map((item, index) => cardMarkup(item, index, true)).join("");
+    setDeckPose();
     grid.innerHTML = otherItems.length
       ? otherItems.map((item, index) => cardMarkup(item, index, false)).join("")
       : '<p class="archive-empty archive-other-empty">The rest of the camera roll is still developing. ✳</p>';
 
-    // Desktop: unfold the entire stack only while the pointer is over the deck.
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     deck.addEventListener("mouseenter", () => {
-      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        deck.classList.add("is-unfolded");
-      }
+      if (finePointer.matches) deck.classList.add("is-unfolded");
     });
     deck.addEventListener("mouseleave", () => {
-      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        deck.classList.remove("is-unfolded");
-      }
+      if (finePointer.matches) deck.classList.remove("is-unfolded");
+    });
+    deck.addEventListener("focusin", () => deck.classList.add("is-unfolded"));
+    deck.addEventListener("focusout", event => {
+      if (!deck.contains(event.relatedTarget)) deck.classList.remove("is-unfolded");
     });
 
     deck.querySelectorAll(".social-creative-card").forEach(card => {
@@ -95,14 +110,14 @@
       const category = button.dataset.archive;
       document.querySelectorAll(".archive-tab").forEach(tab =>
         tab.classList.toggle("active", tab === button));
-      deck.hidden = category !== "all" && category !== "design";
+      const showSocial = category === "all" || category === "design";
+      deck.hidden = !showSocial;
       grid.hidden = category === "design";
       grid.querySelectorAll(".archive-card").forEach(card => {
         card.hidden = category !== "all" && card.dataset.archiveType !== category;
       });
-      if (category === "design") deck.classList.add("is-expanded");
-      else if (category === "all") deck.classList.remove("is-expanded");
-      deck.classList.remove("is-unfolded");
+      deck.classList.remove("is-expanded", "is-unfolded");
+      if (category === "design") deck.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   });
 

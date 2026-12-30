@@ -178,7 +178,7 @@
     "alt": "Brand campaign social media creative 2",
     "date": "2026-12-30",
     "featured": false,
-    "brand": "TATA"
+    "brand": "Retouch"
   },
   {
     "title": "Brand campaign creative 03",
@@ -271,26 +271,6 @@
     "brand": "TATA"
   },
   {
-    "title": "Brand campaign creative 12",
-    "category": "brand",
-    "asset": "/portfolio/a06bd24d-8e9e-4c66-901e-0a6b689b2751_rw_1920.png",
-    "description": "A selected social media visual from a brand campaign.",
-    "alt": "Brand campaign social media creative 12",
-    "date": "2026-12-30",
-    "featured": false,
-    "brand": "TATA"
-  },
-  {
-    "title": "Brand campaign creative 13",
-    "category": "brand",
-    "asset": "/portfolio/a453e4d5-c709-483f-8f07-296205245134_rw_1920.png",
-    "description": "A selected social media visual from a brand campaign.",
-    "alt": "Brand campaign social media creative 13",
-    "date": "2026-12-30",
-    "featured": false,
-    "brand": "TATA"
-  },
-  {
     "title": "Brand campaign creative 14",
     "category": "brand",
     "asset": "/portfolio/b80b7cd6-b911-446a-ad6a-6ba446502c5d_rw_600.png",
@@ -298,7 +278,7 @@
     "alt": "Brand campaign social media creative 14",
     "date": "2026-12-30",
     "featured": false,
-    "brand": "WoofTreats"
+    "brand": "TATA"
   },
   {
     "title": "Brand campaign creative 15",
@@ -338,7 +318,7 @@
     "alt": "Brand campaign social media creative 18",
     "date": "2026-12-30",
     "featured": false,
-    "brand": "Retouch"
+    "brand": "TATA"
   },
   {
     "title": "Brand campaign creative 19",
@@ -348,6 +328,6 @@
     "alt": "Brand campaign social media creative 19",
     "date": "2026-12-30",
     "featured": false,
-    "brand": "Retouch"
+    "brand": "WoofTreats"
   }
 ]

@@ -3111,3 +3111,11 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 @media(max-width:850px){.social-creative-deck.is-expanded{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.social-creative-section{margin:52px 0 36px;padding:20px 14px}.social-creative-heading{display:block}.social-creative-heading>p{margin-top:16px}.social-creative-deck:not(.is-expanded){height:290px;min-height:290px}.social-creative-deck:not(.is-expanded) .social-creative-card{width:min(66%,245px);height:275px}.social-creative-deck:not(.is-expanded) .social-creative-card:nth-child(1){--stack-x:-45px}.social-creative-deck:not(.is-expanded) .social-creative-card:nth-child(2){--stack-x:45px}.social-creative-deck:not(.is-expanded) .social-creative-card:nth-child(n+5){opacity:0}.social-creative-deck.is-expanded{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.social-creative-card .archive-visual{height:190px}.social-creative-card .archive-card-copy{padding:9px 5px}.social-creative-card .archive-card-copy h3{font-size:16px}.social-creative-card .archive-card-copy p{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.social-creative-card,.social-creative-deck{transition:none!important}}
+
+/* Hover unfolds the complete collection into its responsive grid. */
+.social-creative-deck:not(.is-expanded):hover{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:auto;min-height:0;max-width:none;margin:0;gap:18px}
+.social-creative-deck:not(.is-expanded):hover .social-creative-card{position:relative;left:auto;top:auto;width:auto;height:auto;transform:rotate(0);overflow:visible}
+.social-creative-deck:not(.is-expanded):hover .social-creative-card:nth-child(n){--stack-x:0px;--stack-y:0px;--stack-rotation:0deg;opacity:1;pointer-events:auto}
+.social-creative-deck:not(.is-expanded):hover .social-creative-card .archive-card-copy{opacity:1}
+@media(max-width:850px){.social-creative-deck:not(.is-expanded):hover{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.social-creative-deck:not(.is-expanded):hover{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.social-creative-deck:not(.is-expanded):hover .social-creative-card{height:auto}}

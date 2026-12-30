@@ -1714,3 +1714,123 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   .expertise-section .expertise-front h3{font-size:14px!important;margin:7px 0 35px!important}
   .expertise-section .expertise-front .flip-hint{font-size:7px!important;right:7px!important;bottom:7px!important}
 }
+
+
+/* FOUR-PART Y2K REVEAL: hologram + glitch + 3D + portal */
+.expertise-section .expertise-card{
+  transform-style:preserve-3d!important;
+  isolation:isolate!important;
+}
+.expertise-section .expertise-card-inner{
+  transform-style:preserve-3d!important;
+  will-change:transform;
+}
+.expertise-section .expertise-card:hover .expertise-card-inner,
+.expertise-section .expertise-card:focus .expertise-card-inner,
+.expertise-section .expertise-card:focus-within .expertise-card-inner,
+.expertise-section .expertise-card.is-flipped .expertise-card-inner{
+  transform:rotateY(180deg) scale(1.025)!important;
+}
+.expertise-section .expertise-card::before{
+  content:""!important;
+  position:absolute!important;
+  inset:-3px!important;
+  z-index:8!important;
+  border-radius:8px!important;
+  padding:2px!important;
+  opacity:0!important;
+  pointer-events:none!important;
+  background:conic-gradient(from 0deg,#fff 0deg,#54eaff 65deg,#b45cff 145deg,#ff4fa3 220deg,#ffe9a1 290deg,#54eaff 360deg)!important;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  -webkit-mask-composite:xor!important;
+  mask-composite:exclude!important;
+  filter:drop-shadow(0 0 8px #54dfff) drop-shadow(0 0 17px #e65aff)!important;
+  transition:opacity .18s ease!important;
+}
+.expertise-section .expertise-card:hover::before,
+.expertise-section .expertise-card:focus-visible::before,
+.expertise-section .expertise-card.is-flipped::before{
+  opacity:1!important;
+  animation:holoOrbit 1.8s linear infinite!important;
+}
+.expertise-section .expertise-front::before{
+  content:""!important;
+  position:absolute!important;
+  inset:-80% -45%!important;
+  z-index:2!important;
+  pointer-events:none!important;
+  opacity:0!important;
+  background:linear-gradient(112deg,transparent 38%,rgba(255,255,255,.08) 43%,rgba(255,255,255,.72) 49%,rgba(91,235,255,.28) 53%,transparent 60%)!important;
+  transform:translateX(-70%) rotate(12deg)!important;
+}
+.expertise-section .expertise-card:hover .expertise-front::before,
+.expertise-section .expertise-card:focus-visible .expertise-front::before{
+  opacity:1!important;
+  animation:holoSweep .85s ease-out both!important;
+}
+.expertise-section .expertise-card:hover .expertise-front img{
+  transform:scale(1.13)!important;
+  filter:saturate(1.35) contrast(1.08)!important;
+}
+.expertise-section .expertise-card:hover .expertise-front h3,
+.expertise-section .expertise-card:focus-visible .expertise-front h3{
+  animation:glitchTitle .42s steps(2,end) both!important;
+  text-shadow:2px 0 #ff4fa3,-2px 0 #54eaff,0 0 14px rgba(255,255,255,.7)!important;
+}
+.expertise-section .expertise-back{
+  overflow:hidden!important;
+  isolation:isolate!important;
+}
+.expertise-section .expertise-back::before{
+  content:""!important;
+  position:absolute!important;
+  width:10px!important;height:10px!important;
+  left:50%!important;top:50%!important;
+  border-radius:50%!important;
+  z-index:0!important;
+  opacity:0!important;
+  pointer-events:none!important;
+  background:radial-gradient(circle,#fff 0 2%,#bdfaff 8%,#9a55ff 28%,#ff4da6 48%,rgba(20,12,45,.92) 72%)!important;
+  box-shadow:0 0 24px 12px rgba(113,95,255,.65),0 0 65px 30px rgba(255,71,174,.35)!important;
+  transform:translate(-50%,-50%) scale(.05)!important;
+}
+.expertise-section .expertise-card:hover .expertise-back::before,
+.expertise-section .expertise-card:focus-visible .expertise-back::before,
+.expertise-section .expertise-card.is-flipped .expertise-back::before{
+  animation:portalBloom .82s cubic-bezier(.12,.7,.2,1) both!important;
+}
+.expertise-section .expertise-back > *{
+  position:relative!important;
+  z-index:1!important;
+  animation:portalTextIn .65s .18s both!important;
+}
+.expertise-section .expertise-card:hover .expertise-back h3,
+.expertise-section .expertise-card.is-flipped .expertise-back h3{
+  text-shadow:0 0 16px rgba(255,126,215,.65)!important;
+}
+@keyframes holoOrbit{to{filter:hue-rotate(360deg) drop-shadow(0 0 8px #54dfff) drop-shadow(0 0 17px #e65aff)}}
+@keyframes holoSweep{0%{transform:translateX(-70%) rotate(12deg)}100%{transform:translateX(70%) rotate(12deg)}}
+@keyframes glitchTitle{
+  0%{transform:translateX(0);clip-path:inset(0)}
+  20%{transform:translateX(-2px);clip-path:inset(12% 0 58% 0)}
+  40%{transform:translateX(2px);clip-path:inset(55% 0 18% 0)}
+  60%{transform:translateX(-1px);clip-path:inset(0)}
+  100%{transform:translateX(0);clip-path:none}
+}
+@keyframes portalBloom{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.05)}
+  35%{opacity:1;transform:translate(-50%,-50%) scale(12)}
+  100%{opacity:.2;transform:translate(-50%,-50%) scale(28)}
+}
+@keyframes portalTextIn{
+  from{opacity:0;transform:translateY(13px) scale(.97);filter:blur(7px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@media(hover:none){
+ .expertise-section .expertise-card.is-flipped .expertise-card-inner{transform:rotateY(180deg) scale(1.015)!important}
+ .expertise-section .expertise-card.is-flipped .expertise-front h3{animation:glitchTitle .42s steps(2,end) both!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .expertise-section .expertise-card::before,.expertise-section .expertise-front::before,
+ .expertise-section .expertise-back::before,.expertise-section .expertise-back > *{animation:none!important}
+}

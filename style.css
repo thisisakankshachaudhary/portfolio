@@ -2836,3 +2836,44 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   }
   .contact-section .contact-social-previews .social-card{width:100%!important}
 }
+
+
+/* Final desktop placement: profile previews in the right-hand open area */
+@media(min-width:1051px){
+  .contact-section{position:relative!important;min-height:760px!important}
+  .contact-section>.contact-social-previews{
+    position:absolute!important;
+    top:225px!important;
+    right:3.5%!important;
+    left:auto!important;
+    width:480px!important;
+    margin:0!important;
+    display:flex!important;
+    justify-content:flex-end!important;
+    z-index:4!important;
+  }
+  .contact-section>.contact-social-previews>.footer-socials{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    align-items:flex-end!important;
+    justify-content:flex-end!important;
+    gap:22px!important;
+    width:100%!important;
+  }
+  .contact-section>.contact-social-previews .social-preview{
+    display:flex!important;
+    flex:0 0 230px!important;
+    width:230px!important;
+    flex-direction:column-reverse!important;
+    align-items:flex-start!important;
+  }
+  .contact-section>.contact-social-previews .social-card{
+    position:relative!important;
+    inset:auto!important;
+    width:230px!important;
+    opacity:1!important;
+    visibility:visible!important;
+    transform:none!important;
+  }
+}

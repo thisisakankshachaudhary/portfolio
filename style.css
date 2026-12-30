@@ -1285,3 +1285,88 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 .client-brand{flex:0 0 auto!important;white-space:nowrap!important}
 .client-brand img{width:16px!important;height:16px!important;max-width:16px!important;object-fit:contain!important}
 @media(max-width:750px){.client-marquee,.client-track{height:34px!important}.client-track{gap:24px!important}}
+
+ 
+/* Mobile viewport repair: keep the page inside the screen and make the photo
+   strip swipeable inside its own section rather than widening the document. */
+@media (max-width: 700px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip !important;
+  }
+  body { position: relative; }
+  main, main > section, .section-pad, #showcase, .personal-gallery {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .personal-gallery {
+    width: 100% !important;
+    padding-left: clamp(18px, 5vw, 28px) !important;
+    padding-right: clamp(18px, 5vw, 28px) !important;
+    overflow: hidden !important;
+  }
+  .personal-gallery .gallery-title {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 22px !important;
+  }
+  .personal-gallery .gallery-title > div { min-width: 0 !important; }
+  .personal-gallery .gallery-title h2 {
+    max-width: 100% !important;
+    font-size: clamp(34px, 9vw, 52px) !important;
+    line-height: 1.02 !important;
+    overflow-wrap: anywhere;
+  }
+  .personal-gallery .gallery-counter {
+    max-width: 100% !important;
+    font-size: 8px !important;
+    line-height: 1.5 !important;
+    overflow-wrap: anywhere;
+  }
+  .personal-gallery .photo-dump-grid {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    gap: 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    padding: 12px 5px 24px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .personal-gallery .dump-photo {
+    flex: 0 0 min(76vw, 330px) !important;
+    width: min(76vw, 330px) !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    scroll-snap-align: center;
+    margin: 0 !important;
+  }
+  .personal-gallery .dump-photo img {
+    display: block !important;
+    width: 100% !important;
+    height: clamp(210px, 58vw, 280px) !important;
+    object-fit: cover !important;
+  }
+  .personal-gallery .dump-photo span {
+    font-size: 10px !important;
+    line-height: 1.4 !important;
+  }
+  .personal-gallery .gallery-note {
+    max-width: 100% !important;
+    font-size: 11px !important;
+    line-height: 1.7 !important;
+    overflow-wrap: anywhere;
+  }
+  /* Stop decorative transforms from expanding the page's layout bounds. */
+  .personal-gallery .dump-photo:hover,
+  .personal-gallery .dump-photo:focus-visible {
+    transform: none !important;
+  }
+}

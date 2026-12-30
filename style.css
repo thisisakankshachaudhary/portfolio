@@ -2791,3 +2791,48 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
  .contact-section .contact-bottom{align-items:flex-start!important;flex-direction:column!important;gap:18px}
  .contact-section .footer-social-links{flex-wrap:wrap}
 }
+
+
+/* Position the two social preview cards in the open space beside the contact CTA */
+.contact-section{position:relative;min-height:760px}
+.contact-section .contact-social-previews{
+  position:absolute!important;
+  left:32%!important;
+  right:auto!important;
+  top:225px!important;
+  width:auto!important;
+  margin:0!important;
+  justify-content:flex-start!important;
+  z-index:3;
+}
+.contact-section .contact-social-previews .footer-socials{
+  justify-content:flex-start!important;
+  gap:22px!important;
+}
+.contact-section .contact-social-previews .social-preview{
+  width:230px!important;
+  flex:0 0 230px!important;
+}
+@media(max-width:1050px){
+  .contact-section{min-height:900px}
+  .contact-section .contact-social-previews{left:6%!important;top:390px!important}
+}
+@media(max-width:650px){
+  .contact-section{min-height:0}
+  .contact-section .contact-social-previews{
+    position:relative!important;
+    left:auto!important;right:auto!important;top:auto!important;
+    width:100%!important;
+    margin:34px 0 26px!important;
+    justify-content:flex-start!important;
+  }
+  .contact-section .contact-social-previews .footer-socials{
+    flex-direction:column!important;
+    align-items:stretch!important;
+    width:100%!important;
+  }
+  .contact-section .contact-social-previews .social-preview{
+    width:100%!important;max-width:100%!important;flex:1 1 auto!important;
+  }
+  .contact-section .contact-social-previews .social-card{width:100%!important}
+}

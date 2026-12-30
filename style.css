@@ -1052,3 +1052,34 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 .personal-gallery .dump-photo{flex:0 0 68vw;scroll-snap-align:start}
 .personal-gallery .dump-photo img{height:210px}
 }
+/* NOW WATCHING — streaming-inspired moving poster rail */
+.now-watching{margin:clamp(70px,9vw,130px) 0 75px;overflow:hidden}
+.watch-heading{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:30px}
+.watch-heading h2{font-size:clamp(42px,6vw,76px);line-height:.95;letter-spacing:-.06em;margin:12px 0 0;color:#fff}
+.watch-heading h2 span{color:#ff315d}
+.watch-heading>p{max-width:300px;color:rgba(235,230,247,.68);font-size:13px;line-height:1.7;margin:0 0 5px}
+.watch-window{width:100%;overflow:hidden;padding:8px 0 22px}
+.watch-track{display:flex;gap:18px;width:max-content;animation:watchRail 48s linear infinite}
+.watch-window:hover .watch-track,.watch-window:focus-within .watch-track{animation-play-state:paused}
+.watch-card{width:clamp(190px,19vw,270px);flex:0 0 auto;background:#111629;border:1px solid rgba(174,168,220,.28);border-radius:7px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.22);transition:transform .25s ease,border-color .25s ease}
+.watch-card:hover{transform:translateY(-8px) scale(1.025);border-color:rgba(255,65,105,.8)}
+.watch-art{height:clamp(220px,24vw,320px);padding:18px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;color:#fff}
+.watch-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),transparent 35%,rgba(0,0,0,.52));pointer-events:none}
+.watch-art>*{position:relative;z-index:1}
+.watch-art strong{font-size:clamp(29px,3.2vw,44px);line-height:.92;letter-spacing:-.06em;text-shadow:0 3px 18px rgba(0,0,0,.35)}
+.watch-art strong i{font-style:normal;color:#ffe19a}
+.watch-eyebrow,.watch-mark{font-size:8px;letter-spacing:2px;font-weight:800}
+.watch-mark{align-self:flex-start;padding:6px 8px;border:1px solid rgba(255,255,255,.5);background:rgba(5,8,20,.25)}
+.watch-mentalist .watch-art{background:radial-gradient(ellipse at 65% 32%,#d9a66d 0,#794d42 24%,#222b3d 58%,#101827 100%)}
+.watch-magic .watch-art{background:radial-gradient(circle at 70% 30%,#ffd879 0 7%,transparent 8%),linear-gradient(145deg,#193d39,#5d8b72 48%,#d9a45e)}
+.watch-dhurandhar .watch-art{background:linear-gradient(135deg,#161b29,#7c292c 48%,#d18b52);filter:saturate(.9)}
+.watch-tanmay .watch-art{background:radial-gradient(circle at 75% 25%,#ffcb55,transparent 20%),linear-gradient(145deg,#3c2464,#d14d69 55%,#f1a35d)}
+.watch-dexter .watch-art{background:radial-gradient(ellipse at 50% 28%,#9b2535,transparent 38%),linear-gradient(150deg,#101421,#38202e 58%,#8d2e3d)}
+.watch-meta{padding:13px 15px 16px;display:flex;flex-direction:column;gap:5px}
+.watch-meta>span{font-size:8px;letter-spacing:1.6px;color:#9deeff}
+.watch-meta b{font-size:15px;color:#fff}
+.watch-meta small{font-size:10px;color:rgba(255,255,255,.55)}
+.watch-foot{display:flex;justify-content:space-between;color:rgba(202,196,224,.55);font-size:8px;letter-spacing:1.6px}
+@keyframes watchRail{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:650px){.watch-heading{align-items:start;flex-direction:column;gap:12px}.watch-card{width:210px}.watch-art{height:245px}.watch-foot{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.watch-track{animation:none}.watch-window{overflow-x:auto}.watch-track{transform:none}}

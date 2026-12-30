@@ -2491,3 +2491,13 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 #work .expertise-card .expertise-back h3{margin:0!important;color:#49245f!important;line-height:1.2!important}
 #work .expertise-card .expertise-back p{margin:0!important;color:#45364f!important;font-size:12px!important;line-height:1.5!important;white-space:normal!important}
 @media(max-width:700px){#work .expertise-card-inner{grid-template-rows:minmax(235px,auto)!important;min-height:235px!important}#work .expertise-card .expertise-front,#work .expertise-card .expertise-back{min-height:235px!important}#work .expertise-card .expertise-back{padding:14px!important;gap:7px!important}#work .expertise-card .expertise-back h3{font-size:15px!important}#work .expertise-card .expertise-back p{font-size:10px!important;line-height:1.4!important}}
+
+
+/* Section-specific conversation buttons */
+.section-hello{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:30px;padding:19px 22px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 78%,transparent);box-shadow:4px 5px 0 rgba(36,27,43,.09)}
+.section-hello p{margin:0;max-width:570px;color:var(--muted);font-size:13px;line-height:1.65}
+.hello-button{display:inline-flex;align-items:center;justify-content:center;gap:13px;flex:0 0 auto;padding:13px 17px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);font:10px var(--mono);letter-spacing:.06em;text-decoration:none;transition:transform .22s,box-shadow .22s,background .22s}
+.hello-button span{font-size:16px;color:var(--pink)}
+.hello-button:hover{transform:translate(-2px,-3px);box-shadow:5px 6px 0 var(--hot);background:var(--hot);color:#241b2b}
+.spotify-copy .hello-button{margin-top:22px}
+@media(max-width:650px){.section-hello{align-items:flex-start;flex-direction:column;padding:17px}.hello-button{max-width:100%;white-space:normal}.spotify-copy .hello-button{margin-top:18px}}

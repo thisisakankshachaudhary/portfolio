@@ -76,15 +76,23 @@
     const otherItems = items.filter(item => item.category !== "design" && item.category !== "brand");
 
     deck.innerHTML = socialItems.map((item, index) => cardMarkup(item, index, true)).join("");
-    brandDeck.innerHTML = brandItems.map((item, index) => cardMarkup(item, index, true)).join("");
+    const brandGroups = ["TATA", "WoofTreats", "Retouch"].map(name => ({
+      name,
+      items: brandItems.filter(item => item.brand === name)
+    })).filter(group => group.items.length);
+    brandDeck.innerHTML = brandGroups.map((group, groupIndex) =>
+      '<section class="brand-campaign-group brand-group-' + groupIndex + '" aria-label="' + group.name + ' campaigns">' +
+        '<header class="brand-group-heading"><span>BRAND COLLECTION</span><h4>' + group.name + '</h4><small>' + String(group.items.length).padStart(2, "0") + ' CREATIVES</small></header>' +
+        '<div class="brand-group-grid">' + group.items.map((item, index) => cardMarkup(item, index, true)).join("") + '</div>' +
+      '</section>'
+    ).join("");
     setDeckPose(deck);
-    setDeckPose(brandDeck);
     grid.innerHTML = otherItems.length
       ? otherItems.map((item, index) => cardMarkup(item, index, false)).join("")
       : '<p class="archive-empty archive-other-empty">The rest of the camera roll is still developing. ✳</p>';
 
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-    [deck, brandDeck].forEach(activeDeck => {
+    [deck].forEach(activeDeck => {
       activeDeck.addEventListener("mouseenter", () => {
         if (finePointer.matches) activeDeck.classList.add("is-unfolded");
       });
@@ -112,6 +120,35 @@
       });
       wireMedia(activeDeck);
     });
+    // Brand campaigns are three collections inside one shared deck.
+    const brandGroups = Array.from(brandDeck.querySelectorAll(".brand-campaign-group"));
+    brandGroups.forEach((group, index) => {
+      group.style.setProperty("--brand-stack-index", String(index + 1));
+      group.addEventListener("click", event => {
+        if (event.target.closest("a,video,button")) return;
+        if (window.matchMedia("(hover: none), (pointer: coarse)").matches) {
+          brandDeck.classList.toggle("is-expanded");
+        }
+      });
+      group.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          brandDeck.classList.toggle("is-expanded");
+        }
+      });
+      group.setAttribute("tabindex", "0");
+    });
+    brandDeck.addEventListener("mouseenter", () => {
+      if (finePointer.matches) brandDeck.classList.add("is-unfolded");
+    });
+    brandDeck.addEventListener("mouseleave", () => {
+      if (finePointer.matches) brandDeck.classList.remove("is-unfolded");
+    });
+    brandDeck.addEventListener("focusin", () => brandDeck.classList.add("is-unfolded"));
+    brandDeck.addEventListener("focusout", event => {
+      if (!brandDeck.contains(event.relatedTarget)) brandDeck.classList.remove("is-unfolded");
+    });
+    wireMedia(brandDeck);
     wireMedia(grid);
   }
 

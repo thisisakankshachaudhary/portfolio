@@ -1370,3 +1370,54 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
     transform: none !important;
   }
 }
+
+/* Mobile Polaroid deck: cards are stacked, never swipe-scrolled. */
+@media (max-width:700px){
+  .personal-gallery .photo-dump-grid{
+    display:block!important;
+    position:relative!important;
+    width:100%!important;
+    height:clamp(330px,105vw,440px)!important;
+    overflow:hidden!important;
+    padding:12px 8px 24px!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+    scroll-snap-type:none!important;
+  }
+  .personal-gallery .dump-photo{
+    position:absolute!important;
+    left:50%!important;
+    top:18px!important;
+    width:min(76vw,330px)!important;
+    max-width:330px!important;
+    margin:0!important;
+    transform:translateX(-50%) rotate(var(--deck-tilt,0deg)) scale(.91)!important;
+    transform-origin:center center!important;
+    opacity:.55!important;
+    z-index:1!important;
+    transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .75s ease,filter .75s ease!important;
+    pointer-events:none!important;
+  }
+  .personal-gallery .dump-photo:nth-child(1){--deck-tilt:-7deg}
+  .personal-gallery .dump-photo:nth-child(2){--deck-tilt:6deg}
+  .personal-gallery .dump-photo:nth-child(3){--deck-tilt:-4deg}
+  .personal-gallery .dump-photo:nth-child(4){--deck-tilt:5deg}
+  .personal-gallery .dump-photo:nth-child(5){--deck-tilt:-2deg}
+  .personal-gallery .dump-photo.is-deck-active{
+    opacity:1!important;
+    z-index:10!important;
+    transform:translateX(-50%) translateY(0) rotate(0deg) scale(1)!important;
+    filter:none!important;
+    pointer-events:auto!important;
+  }
+  .personal-gallery .dump-photo.is-deck-behind{
+    opacity:.48!important;
+    z-index:2!important;
+    transform:translateX(calc(-50% + var(--deck-x,0px))) translateY(var(--deck-y,0px)) rotate(var(--deck-tilt)) scale(.91)!important;
+  }
+  .personal-gallery .dump-photo img{height:clamp(210px,58vw,280px)!important}
+}
+@media(min-width:701px){
+  .personal-gallery .photo-dump-grid{display:grid!important;position:relative!important;overflow:visible!important;height:auto!important}
+  .personal-gallery .dump-photo{position:relative!important;left:auto!important;top:auto!important;opacity:1!important;pointer-events:auto!important}
+}

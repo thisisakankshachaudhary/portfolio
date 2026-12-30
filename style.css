@@ -1248,3 +1248,16 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 .client-cloud:hover .client-track{animation-play-state:paused}
 @media(max-width:750px){.client-cloud{gap:18px}.client-cloud>span{font-size:8px}.client-track{gap:30px}.client-track b{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.client-track,.client-track b{animation:none!important}}
+
+/* Client belt: keep the two duplicated tracks side-by-side, never stacked. */
+.client-cloud{display:flex;align-items:center;flex-wrap:nowrap;overflow:hidden}
+.client-cloud>span{flex:0 0 auto}
+.client-marquee{display:flex;flex:1 1 auto;min-width:0;overflow:hidden;position:relative;align-items:center;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.client-track{display:flex!important;align-items:center;gap:clamp(34px,5vw,76px);width:max-content;min-width:max-content;flex:0 0 auto;padding:12px 0;animation:clientBelt 42s linear infinite}
+.client-track[aria-hidden="true"]{margin-left:0}
+.client-brand{display:inline-flex!important;align-items:center;justify-content:center;gap:10px;min-width:max-content;white-space:nowrap;font:600 15px var(--display);letter-spacing:-.04em;color:#fff;transform-origin:center;animation:clientPulse 4.4s ease-in-out infinite}
+.client-brand img{display:block;max-width:92px;width:auto;height:32px;object-fit:contain;background:#fff;border-radius:3px;padding:2px}
+.client-monogram{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid rgba(84,223,255,.65);border-radius:50%;font:700 10px var(--mono);letter-spacing:0;color:#54dfff}
+.client-brand:nth-child(2){animation-delay:.4s}.client-brand:nth-child(3){animation-delay:.8s}.client-brand:nth-child(4){animation-delay:1.2s}.client-brand:nth-child(5){animation-delay:1.6s}.client-brand:nth-child(6){animation-delay:2s}.client-brand:nth-child(7){animation-delay:2.4s}.client-brand:nth-child(8){animation-delay:2.8s}.client-brand:nth-child(9){animation-delay:3.2s}.client-brand:nth-child(10){animation-delay:3.6s}.client-brand:nth-child(11){animation-delay:4s}
+@keyframes clientBelt{to{transform:translateX(-100%)}}
+@media(max-width:750px){.client-cloud{gap:16px}.client-marquee{min-width:0}.client-track{gap:28px}.client-brand{font-size:12px}.client-brand img{height:25px;max-width:70px}.client-monogram{width:25px;height:25px}}

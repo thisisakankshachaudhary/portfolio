@@ -2501,3 +2501,60 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 .hello-button:hover{transform:translate(-2px,-3px);box-shadow:5px 6px 0 var(--hot);background:var(--hot);color:#241b2b}
 .spotify-copy .hello-button{margin-top:22px}
 @media(max-width:650px){.section-hello{align-items:flex-start;flex-direction:column;padding:17px}.hello-button{max-width:100%;white-space:normal}.spotify-copy .hello-button{margin-top:18px}}
+
+
+/* Casual floating contact links — no enclosing callout box */
+.section-hello{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:18px;
+  margin:12px 2% 0 auto;
+  padding:0;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  width:max-content;
+  max-width:100%;
+}
+.section-hello p{
+  max-width:230px;
+  font:italic 12px/1.55 Georgia,serif;
+  color:var(--muted);
+  text-align:right;
+}
+.hello-button{
+  width:116px;
+  height:116px;
+  min-width:116px;
+  padding:14px;
+  border:1px solid var(--hot);
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  text-align:center;
+  white-space:normal;
+  background:var(--pink);
+  color:var(--ink);
+  font:9px/1.35 var(--mono);
+  letter-spacing:.035em;
+  box-shadow:4px 5px 0 var(--hot);
+  transform:rotate(-7deg);
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+}
+.hello-button span{font-size:17px;color:var(--ink)}
+.hello-button:hover{
+  transform:rotate(3deg) translateY(-5px) scale(1.04);
+  box-shadow:7px 8px 0 var(--hot);
+  background:var(--yellow);
+  color:var(--ink);
+}
+.spotify-copy .hello-button{margin-top:24px}
+@media(max-width:650px){
+  .section-hello{gap:12px;margin:15px 0 0 auto}
+  .section-hello p{max-width:165px;font-size:11px}
+  .hello-button{width:96px;height:96px;min-width:96px;padding:10px;font-size:8px}
+}

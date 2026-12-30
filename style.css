@@ -3447,3 +3447,62 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   #brandCampaignDeck.is-unfolded .brand-group-grid .archive-visual,
   #brandCampaignDeck.is-expanded .brand-group-grid .archive-visual{height:195px!important}
 }
+
+
+/* Closed brand pile: use the front TATA folder surface instead of leaving it blank. */
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-group-0{
+  width:min(430px,78vw)!important;
+  height:440px!important;
+  padding:18px 18px 16px!important;
+}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-group-0 .brand-group-heading{
+  margin-bottom:12px!important;
+  padding:5px 5px 12px!important;
+}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-group-0 .brand-group-heading span,
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-group-0 .brand-group-heading small{
+  display:block!important;
+}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-group-0 .brand-group-heading h4{
+  font-size:19px!important;
+}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-group-0 .brand-group-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-auto-rows:132px!important;
+  gap:9px!important;
+  max-height:360px!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  padding:2px 3px 10px!important;
+  opacity:1!important;
+}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-group-0 .brand-group-grid>.social-creative-card{
+  display:block!important;
+  width:100%!important;
+  height:132px!important;
+  min-width:0!important;
+  padding:3px!important;
+  overflow:hidden!important;
+}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-group-0 .brand-group-grid .archive-visual{
+  height:124px!important;
+}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-group-0 .brand-group-grid .archive-sticker{
+  font-size:7px!important;
+  padding:3px 4px!important;
+}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-group-0 .brand-group-grid .archive-card-copy{
+  display:none!important;
+}
+@media(max-width:600px){
+  #brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-group-0{
+    width:min(82vw,340px)!important;height:360px!important;padding:13px!important;
+  }
+  #brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-group-0 .brand-group-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-rows:118px!important;max-height:295px!important;gap:7px!important;
+  }
+  #brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-group-0 .brand-group-grid>.social-creative-card{height:118px!important}
+  #brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-group-0 .brand-group-grid .archive-visual{height:110px!important}
+}

@@ -1521,3 +1521,28 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
     line-height: 1.4 !important;
   }
 }
+
+/* EXPERTISE PLAYGROUND — motion, spotlight, magnetic tilt and sparkles */
+.expertise-section .expertise-grid{perspective:1200px}
+.expertise-section .expertise-card{position:relative;isolation:isolate;overflow:visible;opacity:0;transform:translate3d(0,34px,0) scale(.975);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.25,1),filter .35s ease;will-change:transform}
+.expertise-section .expertise-card.is-entered{opacity:1;transform:translate3d(0,0,0) scale(1)}
+.expertise-section .expertise-card.is-entered:hover{transform:perspective(900px) translate3d(var(--mag-x,0px),var(--mag-y,-5px),0) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) scale(1.025);z-index:5;filter:drop-shadow(0 12px 22px rgba(0,0,0,.28))}
+.expertise-section .expertise-card::before{content:"";position:absolute;inset:-2px;border-radius:inherit;z-index:4;pointer-events:none;opacity:0;padding:1.5px;background:conic-gradient(from var(--glow-angle,0deg),#54dfff,#c77bff,#ff5ca8,#ffe08a,#54dfff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;transition:opacity .25s ease}
+.expertise-section .expertise-card:hover::before,.expertise-section .expertise-card:focus-visible::before{opacity:1;animation:expertiseBorderSpin 2.8s linear infinite}
+.expertise-section .expertise-card::after{content:"✦  ✧  ✳";position:absolute;right:12px;top:10px;z-index:8;color:#fff3a8;font-size:15px;letter-spacing:7px;text-shadow:0 0 12px #ff75c8,0 0 20px #54dfff;opacity:0;transform:scale(.35) rotate(-18deg);pointer-events:none}
+.expertise-section .expertise-card:hover::after,.expertise-section .expertise-card:focus-visible::after{animation:expertiseStarBurst .75s ease-out both}
+.expertise-section .expertise-card .expertise-front{position:relative;overflow:hidden;background:radial-gradient(circle at var(--spot-x,50%) var(--spot-y,50%),rgba(255,255,255,.22),transparent 42%),#17172b}
+.expertise-section .expertise-card .expertise-front img{transition:transform .65s cubic-bezier(.2,.75,.25,1),filter .4s ease;transform:scale(1.015)}
+.expertise-section .expertise-card:hover .expertise-front img{transform:scale(1.075);filter:saturate(1.12) brightness(1.04)}
+.expertise-section .expertise-card .expertise-number{transition:transform .35s ease,background .35s ease;animation:expertiseFloatTag 3.8s ease-in-out infinite}
+.expertise-section .expertise-card:hover .expertise-number{transform:translateY(-3px);background:rgba(84,223,255,.22)}
+.expertise-section .expertise-card:nth-child(3n) .expertise-number{animation-delay:-1.2s}
+.expertise-section .expertise-card:nth-child(3n+2) .expertise-number{animation-delay:-2.1s}
+.expertise-section .expertise-card .expertise-card-inner{transform-style:preserve-3d}
+.expertise-section .expertise-card .expertise-back{backface-visibility:hidden}
+.expertise-section .expertise-card.is-flipped .expertise-card-inner{transform:rotateY(180deg)}
+@keyframes expertiseBorderSpin{to{--glow-angle:360deg}}
+@keyframes expertiseStarBurst{0%{opacity:0;transform:scale(.25) rotate(-30deg)}35%{opacity:1;transform:scale(1.25) rotate(12deg)}100%{opacity:0;transform:scale(.85) rotate(35deg)}}
+@keyframes expertiseFloatTag{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@media(hover:none){.expertise-section .expertise-card{opacity:1;transform:none;transition:filter .25s ease}.expertise-section .expertise-card.is-entered{transform:none}.expertise-section .expertise-card.is-flipped{z-index:6}.expertise-section .expertise-card::after{display:none}}
+@media(prefers-reduced-motion:reduce){.expertise-section .expertise-card,.expertise-section .expertise-card *{animation:none!important;transition:none!important}.expertise-section .expertise-card{opacity:1;transform:none}}

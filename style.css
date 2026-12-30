@@ -1083,3 +1083,20 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 @keyframes watchRail{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:650px){.watch-heading{align-items:start;flex-direction:column;gap:12px}.watch-card{width:210px}.watch-art{height:245px}.watch-foot{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.watch-track{animation:none}.watch-window{overflow-x:auto}.watch-track{transform:none}}
+
+/* NOW WATCHING layout correction — scoped to archive section */
+#showcase .now-watching{display:block!important;position:relative;width:100%;max-width:100%;margin:clamp(70px,9vw,130px) 0 75px;overflow:hidden;grid-column:1/-1}
+#showcase .watch-heading{display:flex!important;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:30px;margin:0 0 30px}
+#showcase .watch-heading>div{display:block!important}
+#showcase .watch-heading h2{display:block!important;font-size:clamp(42px,6vw,76px)!important;line-height:.95!important;letter-spacing:-.06em!important;margin:12px 0 0!important;color:#fff!important}
+#showcase .watch-heading h2 span{color:#ff315d!important}
+#showcase .watch-heading>p{max-width:300px;color:rgba(235,230,247,.68);font-size:13px;line-height:1.7;margin:0 0 5px}
+#showcase .watch-window{display:block!important;width:100%;overflow:hidden;padding:8px 0 22px}
+#showcase .watch-track{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:18px!important;width:max-content!important;max-width:none!important;animation:watchRail 48s linear infinite!important}
+#showcase .watch-card{display:flex!important;flex-direction:column!important;flex:0 0 clamp(190px,19vw,270px)!important;width:clamp(190px,19vw,270px)!important;min-width:0!important;padding:0!important;margin:0!important;background:#111629!important;border:1px solid rgba(174,168,220,.28)!important;border-radius:7px!important;overflow:hidden!important;box-shadow:0 12px 32px rgba(0,0,0,.22)!important}
+#showcase .watch-art{display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:flex-start!important;box-sizing:border-box!important;width:100%!important;height:clamp(220px,24vw,320px)!important;min-height:0!important;padding:18px!important;position:relative!important;overflow:hidden!important;color:#fff!important}
+#showcase .watch-art strong{display:block!important;font-size:clamp(29px,3.2vw,44px)!important;line-height:.92!important;letter-spacing:-.06em!important}
+#showcase .watch-meta{display:flex!important;flex-direction:column!important;gap:5px!important;padding:13px 15px 16px!important}
+#showcase .watch-meta>*{display:block}
+#showcase .watch-foot{display:flex!important;justify-content:space-between!important;gap:12px}
+@media(max-width:650px){#showcase .watch-heading{align-items:flex-start!important;flex-direction:column!important;gap:12px}#showcase .watch-card{flex-basis:210px!important;width:210px!important}#showcase .watch-art{height:245px!important}}

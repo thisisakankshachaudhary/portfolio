@@ -2253,3 +2253,21 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
  .expertise-section .expertise-card:focus-within .expertise-back,
  .expertise-section .expertise-card.is-flipped .expertise-back{transform:translateY(-145px) scale(1)!important}
 }
+
+/* FINAL ENVELOPE STACKING + PROPORTION CORRECTION */
+.expertise-section .expertise-card{position:relative!important;overflow:visible!important;isolation:isolate!important}
+.expertise-section .expertise-card-inner{position:relative!important;overflow:visible!important;transform:none!important}
+.expertise-section .expertise-front{position:absolute!important;inset:0!important;z-index:5!important;overflow:hidden!important}
+.expertise-section .expertise-front img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;z-index:0!important}
+.expertise-section .expertise-front::after{z-index:1!important;background:linear-gradient(180deg,transparent 45%,rgba(12,8,28,.78))!important}
+.expertise-section .envelope-flap{display:none!important}
+.expertise-section .envelope-pocket{left:0!important;right:0!important;bottom:0!important;height:24%!important;z-index:6!important;clip-path:polygon(0 0,50% 42%,100% 0,100% 100%,0 100%)!important;background:linear-gradient(135deg,#ffe0f5,#c9a5ff 55%,#83eaff)!important}
+.expertise-section .envelope-pocket::after{top:65%!important;font-size:19px!important}
+.expertise-section .expertise-front .expertise-number{z-index:8!important;position:absolute!important;top:14px!important;left:14px!important}
+.expertise-section .expertise-front h3{position:absolute!important;left:16px!important;right:16px!important;bottom:52px!important;margin:0!important;padding:0!important;z-index:8!important;color:white!important;text-shadow:0 2px 8px #130d2b!important}
+.expertise-section .expertise-front .flip-hint{position:absolute!important;right:10px!important;bottom:10px!important;z-index:9!important}
+.expertise-section .expertise-back{position:absolute!important;left:7%!important;right:7%!important;top:0!important;bottom:auto!important;width:86%!important;height:auto!important;min-height:190px!important;max-height:260px!important;z-index:2!important;display:flex!important;visibility:hidden!important;opacity:0!important;overflow:auto!important;transform:translateY(90px) scale(.92)!important;padding:22px!important;transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .25s ease,visibility .25s ease!important}
+.expertise-section .expertise-card:hover .expertise-back,.expertise-section .expertise-card:focus-within .expertise-back,.expertise-section .expertise-card.is-flipped .expertise-back{z-index:20!important;visibility:visible!important;opacity:1!important;transform:translateY(-145px) scale(1)!important}
+.expertise-section .expertise-card:hover .envelope-pocket,.expertise-section .expertise-card:focus-within .envelope-pocket,.expertise-section .expertise-card.is-flipped .envelope-pocket{z-index:6!important}
+@media(max-width:950px){.expertise-section .expertise-card:hover .expertise-back,.expertise-section .expertise-card:focus-within .expertise-back,.expertise-section .expertise-card.is-flipped .expertise-back{transform:translateY(-125px) scale(1)!important}}
+@media(max-width:700px){.expertise-section .expertise-front h3{bottom:45px!important}.expertise-section .expertise-back{min-height:150px!important;max-height:190px!important;padding:15px!important}.expertise-section .expertise-card:hover .expertise-back,.expertise-section .expertise-card:focus-within .expertise-back,.expertise-section .expertise-card.is-flipped .expertise-back{transform:translateY(-105px) scale(1)!important}}

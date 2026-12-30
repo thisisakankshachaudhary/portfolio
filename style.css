@@ -2420,3 +2420,31 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 @media(max-width:700px){
   .expertise-section .expertise-grid{row-gap:20px!important;padding-top:12px!important}
 }
+
+/* EXPERTISE: compact stacked-rectangle flip cards — replaces the broken rising-paper layout */
+.expertise-section .expertise-grid{display:grid!important;overflow:visible!important;row-gap:34px!important;column-gap:18px!important;padding:12px 0 30px!important;align-items:start!important}
+.expertise-section .expertise-card{position:relative!important;height:360px!important;min-height:360px!important;overflow:visible!important;perspective:1200px!important;isolation:isolate!important;z-index:1!important}
+.expertise-section .expertise-card-inner{position:relative!important;width:100%!important;height:100%!important;overflow:visible!important;transform:rotateY(0deg)!important;transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;transition:transform .78s cubic-bezier(.2,.75,.2,1)!important}
+.expertise-section .expertise-card:hover .expertise-card-inner,.expertise-section .expertise-card:focus-within .expertise-card-inner,.expertise-section .expertise-card.is-open .expertise-card-inner,.expertise-section .expertise-card.is-flipped .expertise-card-inner{transform:rotateY(180deg)!important}
+.expertise-section .paper-stack{position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important}
+.expertise-section .paper-stack span{position:absolute!important;display:block!important;inset:0!important;width:100%!important;height:100%!important;opacity:1!important;border:1px solid #e9c9f4!important;border-radius:14px!important;box-shadow:0 7px 18px #07031355!important;transform:none!important;transition:none!important}
+.expertise-section .paper-stack span:nth-child(1){background:#c9a7e7!important;transform:translate(9px,-9px) rotate(2deg)!important;z-index:1!important}
+.expertise-section .paper-stack span:nth-child(2){background:#d9f4f5!important;transform:translate(5px,-5px) rotate(-1deg)!important;z-index:2!important}
+.expertise-section .paper-stack span:nth-child(3){background:#f4d8ec!important;transform:translate(2px,-2px)!important;z-index:3!important}
+.expertise-section .expertise-front,.expertise-section .expertise-back{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;box-sizing:border-box!important;border:2px solid #efc8fa!important;border-radius:14px!important;overflow:hidden!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
+.expertise-section .expertise-front{z-index:5!important;transform:rotateY(0deg)!important;display:block!important;background:#21182f!important}
+.expertise-section .expertise-front img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;z-index:0!important}
+.expertise-section .expertise-front::after{z-index:1!important;background:linear-gradient(180deg,rgba(15,9,27,.08) 35%,rgba(15,9,27,.82) 100%)!important}
+.expertise-section .expertise-front .expertise-number{position:absolute!important;z-index:4!important;top:14px!important;left:14px!important}
+.expertise-section .expertise-front h3{position:absolute!important;z-index:4!important;left:16px!important;right:14px!important;bottom:42px!important;margin:0!important;color:#fff!important;text-shadow:0 2px 8px #0008!important}
+.expertise-section .expertise-front .flip-hint{position:absolute!important;z-index:4!important;right:12px!important;bottom:12px!important}
+.expertise-section .expertise-front .envelope-flap,.expertise-section .expertise-front .envelope-pocket{display:none!important}
+.expertise-section .expertise-back{z-index:6!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:10px!important;padding:26px 23px!important;background:linear-gradient(145deg,#fffafc 0%,#f4e3ff 58%,#ddf7ff 100%)!important;color:#352443!important;transform:rotateY(180deg)!important;visibility:visible!important;opacity:1!important;box-shadow:inset 0 0 0 5px #fff8,0 10px 24px #08041a55!important}
+.expertise-section .expertise-back::before{content:"✦  A LITTLE NOTE FOR YOU  ✦"!important;display:block!important;position:relative!important;margin:0 0 7px!important;color:#a34899!important;font:700 9px 'DM Mono',monospace!important;letter-spacing:1.1px!important}
+.expertise-section .expertise-back .expertise-number{display:none!important}
+.expertise-section .expertise-back h3{display:block!important;margin:0 0 5px!important;color:#49245f!important;font-size:clamp(18px,1.5vw,22px)!important;line-height:1.2!important;text-shadow:none!important}
+.expertise-section .expertise-back p{display:block!important;margin:0!important;color:#45364f!important;font-size:13px!important;line-height:1.55!important;white-space:normal!important}
+.expertise-section .expertise-card:hover,.expertise-section .expertise-card:focus-within,.expertise-section .expertise-card.is-open,.expertise-section .expertise-card.is-flipped{z-index:20!important}
+@media(max-width:950px){.expertise-section .expertise-card{height:320px!important;min-height:320px!important}.expertise-section .expertise-back{padding:21px 18px!important}.expertise-section .expertise-back p{font-size:12px!important}}
+@media(max-width:700px){.expertise-section .expertise-grid{row-gap:26px!important;column-gap:14px!important}.expertise-section .expertise-card{height:285px!important;min-height:285px!important}.expertise-section .expertise-back{padding:17px 14px!important;gap:7px!important}.expertise-section .expertise-back h3{font-size:17px!important}.expertise-section .expertise-back p{font-size:11px!important;line-height:1.4!important}.expertise-section .expertise-front h3{font-size:16px!important}}
+@media(hover:none){.expertise-section .expertise-card:hover .expertise-card-inner{transform:none!important}.expertise-section .expertise-card.is-open .expertise-card-inner,.expertise-section .expertise-card.is-flipped .expertise-card-inner{transform:rotateY(180deg)!important}}

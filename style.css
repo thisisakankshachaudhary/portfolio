@@ -2476,3 +2476,18 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 #work .expertise-card .expertise-back p{margin:0!important;color:#45364f!important;font-size:12px!important;line-height:1.5!important;white-space:normal!important}
 #work .expertise-card .paper-stack{display:none!important}
 @media(max-width:700px){#work .expertise-card{height:235px!important;min-height:235px!important}#work .expertise-card .expertise-back{padding:14px!important;gap:7px!important}#work .expertise-card .expertise-back h3{font-size:15px!important}#work .expertise-card .expertise-back p{font-size:10px!important;line-height:1.4!important}}
+
+
+/* FINAL EXPERTISE FIX v2 — grid-layer faces, no absolute positioning or 3D */
+#work .expertise-card{height:auto!important;min-height:260px!important;overflow:visible!important;transform:none!important;opacity:1!important}
+#work .expertise-card-inner{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(260px,auto)!important;position:relative!important;width:100%!important;height:auto!important;min-height:260px!important;transform:none!important;transform-style:flat!important;-webkit-transform-style:flat!important;overflow:visible!important}
+#work .expertise-card .expertise-front,#work .expertise-card .expertise-back{grid-area:1/1!important;position:relative!important;inset:auto!important;width:100%!important;height:100%!important;min-height:260px!important;box-sizing:border-box!important;border-radius:14px!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important;transform:none!important;transition:opacity .2s ease!important}
+#work .expertise-card .expertise-front{display:flex!important;opacity:1!important;visibility:visible!important;z-index:2!important}
+#work .expertise-card .expertise-back{display:none!important;opacity:1!important;visibility:visible!important;z-index:3!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:10px!important;padding:20px!important;overflow-y:auto!important;background:linear-gradient(145deg,#fffafc,#f4e3ff 58%,#ddf7ff)!important;border:1px solid #efc8fa!important;color:#352443!important}
+#work .expertise-card:hover .expertise-front,#work .expertise-card:focus-within .expertise-front,#work .expertise-card.is-flipped .expertise-front{display:none!important}
+#work .expertise-card:hover .expertise-back,#work .expertise-card:focus-within .expertise-back,#work .expertise-card.is-flipped .expertise-back{display:flex!important}
+#work .expertise-card .expertise-back .expertise-number,#work .expertise-card .expertise-back h3,#work .expertise-card .expertise-back p{display:block!important;position:static!important;opacity:1!important;visibility:visible!important;text-shadow:none!important}
+#work .expertise-card .expertise-back .expertise-number{color:#8b4c9b!important;font-size:9px!important;letter-spacing:1px!important}
+#work .expertise-card .expertise-back h3{margin:0!important;color:#49245f!important;line-height:1.2!important}
+#work .expertise-card .expertise-back p{margin:0!important;color:#45364f!important;font-size:12px!important;line-height:1.5!important;white-space:normal!important}
+@media(max-width:700px){#work .expertise-card-inner{grid-template-rows:minmax(235px,auto)!important;min-height:235px!important}#work .expertise-card .expertise-front,#work .expertise-card .expertise-back{min-height:235px!important}#work .expertise-card .expertise-back{padding:14px!important;gap:7px!important}#work .expertise-card .expertise-back h3{font-size:15px!important}#work .expertise-card .expertise-back p{font-size:10px!important;line-height:1.4!important}}

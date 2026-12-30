@@ -3506,3 +3506,81 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   #brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-group-0 .brand-group-grid>.social-creative-card{height:118px!important}
   #brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-group-0 .brand-group-grid .archive-visual{height:110px!important}
 }
+
+
+/* Definitive closed-state TATA preview: show all 12 creatives in the front folder. */
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-campaign-group.brand-group-0{
+  width:min(430px,78vw)!important;
+  height:365px!important;
+  min-height:365px!important;
+  padding:12px 14px!important;
+  box-sizing:border-box!important;
+}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-campaign-group.brand-group-0>.brand-group-heading{
+  display:flex!important;
+  height:30px!important;
+  justify-content:center!important;
+  align-items:center!important;
+  margin:0 0 8px!important;
+  padding:0 0 8px!important;
+  border-bottom:1px solid var(--line)!important;
+}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-campaign-group.brand-group-0>.brand-group-heading span,
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-campaign-group.brand-group-0>.brand-group-heading small{
+  display:none!important;
+}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-campaign-group.brand-group-0>.brand-group-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:repeat(4,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;
+  gap:7px!important;
+  height:292px!important;
+  max-height:292px!important;
+  overflow:hidden!important;
+  opacity:1!important;
+  padding:0!important;
+}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-campaign-group.brand-group-0>.brand-group-grid>.social-creative-card,
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-campaign-group.brand-group-0>.brand-group-grid>.social-creative-card:first-child{
+  display:block!important;
+  position:relative!important;
+  width:100%!important;
+  height:68px!important;
+  min-width:0!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:2px!important;
+  overflow:hidden!important;
+  transform:none!important;
+  opacity:1!important;
+}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-campaign-group.brand-group-0>.brand-group-grid>.social-creative-card .archive-visual{
+  width:100%!important;
+  height:62px!important;
+  min-height:0!important;
+  margin:0!important;
+  overflow:hidden!important;
+}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-campaign-group.brand-group-0>.brand-group-grid>.social-creative-card .archive-card-copy{
+  display:none!important;
+}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-campaign-group.brand-group-0>.brand-group-grid>.social-creative-card .archive-sticker{
+  display:none!important;
+}
+@media(max-width:600px){
+ #brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-campaign-group.brand-group-0{
+   width:min(82vw,340px)!important;height:290px!important;min-height:290px!important;
+ }
+ #brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-campaign-group.brand-group-0>.brand-group-grid{
+   grid-template-columns:repeat(3,minmax(0,1fr))!important;
+   grid-template-rows:repeat(4,minmax(0,1fr))!important;
+   height:225px!important;max-height:225px!important;gap:5px!important;
+ }
+ #brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-campaign-group.brand-group-0>.brand-group-grid>.social-creative-card{
+   height:53px!important;
+ }
+ #brandCampaignDeck:not(.is-unfolded):not(.is-expanded)>.brand-campaign-group.brand-group-0>.brand-group-grid>.social-creative-card .archive-visual{
+   height:49px!important;
+ }
+}

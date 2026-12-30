@@ -3031,3 +3031,21 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
     flex-basis:219px!important;
   }
 }
+
+
+/* Footer sign-off: keep the tabs line in the actual footer row */
+.contact-section .contact-bottom .footer-signoff{
+  color:var(--muted);
+  font:9px/1.5 var(--mono);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  opacity:.82;
+}
+@media(max-width:800px){
+  .contact-section .contact-bottom .footer-signoff{
+    white-space:normal;
+    margin-top:2px;
+    align-self:flex-start;
+  }
+}

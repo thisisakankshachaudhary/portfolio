@@ -102,3 +102,55 @@ $$(".archive-card").forEach(card=>{
 });
 
 // The homepage Polaroid now flips with CSS hover/focus only. No click handler needed.
+
+
+/* Mobile-only auto-rolling Polaroid gallery. Desktop remains a still,
+   floating five-card row; on narrow screens one card advances at a time. */
+(function initMobilePolaroidRoll(){
+  function setup(){
+    const gallery = document.querySelector('.personal-gallery .photo-dump-grid');
+    if (!gallery || gallery.dataset.autoRollReady === 'true') return;
+    gallery.dataset.autoRollReady = 'true';
+    const cards = Array.from(gallery.querySelectorAll('.dump-photo'));
+    if (cards.length < 2) return;
+
+    let timer = null;
+    let index = 0;
+    const mobile = window.matchMedia('(max-width: 700px)');
+
+    function stop(){
+      if (timer) window.clearInterval(timer);
+      timer = null;
+    }
+    function advance(){
+      if (!mobile.matches) return;
+      index = (index + 1) % cards.length;
+      if (index === 0) {
+        gallery.scrollTo({left: 0, behavior: 'smooth'});
+      } else {
+        gallery.scrollTo({left: cards[index].offsetLeft - gallery.offsetLeft - 5, behavior: 'smooth'});
+      }
+    }
+    function start(){
+      stop();
+      if (mobile.matches) timer = window.setInterval(advance, 3000);
+    }
+    gallery.addEventListener('touchstart', stop, {passive:true});
+    gallery.addEventListener('touchend', () => {
+      if (mobile.matches) window.setTimeout(start, 1800);
+    }, {passive:true});
+    gallery.addEventListener('mouseenter', stop);
+    gallery.addEventListener('mouseleave', start);
+    gallery.addEventListener('focusin', stop);
+    gallery.addEventListener('focusout', start);
+    mobile.addEventListener?.('change', () => {
+      index = 0;
+      gallery.scrollTo({left:0, behavior:'auto'});
+      start();
+    });
+    start();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setup, {once:true});
+  } else setup();
+})();

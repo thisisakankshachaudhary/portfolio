@@ -1638,3 +1638,23 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   50% { filter:hue-rotate(150deg); opacity:.95; }
   100% { filter:hue-rotate(360deg); opacity:.42; }
 }
+
+
+/* FLIP RESTORE — idle animation must never animate the 3D flip transform */
+.expertise-section .expertise-card .expertise-card-inner {
+  animation: none !important;
+  transform: rotateY(0deg);
+  transition: transform .75s cubic-bezier(.2,.75,.25,1) !important;
+}
+.expertise-section .expertise-card:hover .expertise-card-inner,
+.expertise-section .expertise-card:focus .expertise-card-inner,
+.expertise-section .expertise-card:focus-within .expertise-card-inner,
+.expertise-section .expertise-card.is-flipped .expertise-card-inner {
+  animation: none !important;
+  transform: rotateY(180deg) !important;
+}
+.expertise-section .expertise-card .expertise-front,
+.expertise-section .expertise-card .expertise-back {
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+}

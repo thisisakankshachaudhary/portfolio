@@ -2558,3 +2558,31 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   .section-hello p{max-width:165px;font-size:11px}
   .hello-button{width:96px;height:96px;min-width:96px;padding:10px;font-size:8px}
 }
+
+/* Keep LinkedIn and Instagram profile previews visible in the footer */
+.contact-section .contact-bottom,
+.contact-section .footer-socials,
+.contact-section .social-preview{overflow:visible!important}
+.contact-section .social-preview{position:relative;display:flex;flex-direction:column;align-items:center}
+.contact-section .social-card{
+  position:absolute!important;
+  left:50%!important;
+  bottom:calc(100% + 18px)!important;
+  top:auto!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+  transform:translate(-50%,0) scale(1)!important;
+  display:flex!important;
+  z-index:20!important;
+}
+.contact-section .social-preview:hover .social-card,
+.contact-section .social-preview:focus-within .social-card{
+  opacity:1!important;
+  visibility:visible!important;
+  transform:translate(-50%,0) scale(1)!important;
+}
+@media(max-width:600px){
+  .contact-section .footer-socials{gap:12px;flex-wrap:wrap;justify-content:flex-end}
+  .contact-section .social-card{width:210px!important}
+}

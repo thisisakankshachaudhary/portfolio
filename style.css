@@ -3252,3 +3252,109 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 @media(max-width:600px){
  #brandCampaignDeck.is-unfolded,#brandCampaignDeck.is-expanded{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+
+/* BRAND CAMPAIGNS: one pile that opens into three independent brand collections. */
+#brandCampaignDeck{
+  display:block!important;position:relative!important;
+  width:min(100%,820px)!important;height:410px!important;min-height:410px!important;
+  max-width:820px!important;margin:0 auto!important;overflow:visible!important;
+}
+#brandCampaignDeck>.brand-campaign-group{
+  position:absolute!important;left:50%!important;top:10px!important;
+  width:min(46%,340px)!important;height:365px!important;
+  padding:12px!important;box-sizing:border-box!important;
+  background:var(--card)!important;border:1px solid var(--line)!important;
+  box-shadow:var(--shadow)!important;border-radius:5px!important;
+  overflow:hidden!important;
+  transform:translateX(-50%) rotate(var(--brand-tilt,0deg)) translate(var(--brand-x,0px),var(--brand-y,0px))!important;
+  transform-origin:50% 85%!important;z-index:var(--brand-stack-index)!important;
+  transition:transform .72s cubic-bezier(.2,.8,.2,1),width .55s,height .55s,opacity .35s!important;
+}
+#brandCampaignDeck>.brand-group-0{--brand-tilt:-8deg;--brand-x:-42px;--brand-y:12px;z-index:1!important}
+#brandCampaignDeck>.brand-group-1{--brand-tilt:7deg;--brand-x:38px;--brand-y:4px;z-index:2!important}
+#brandCampaignDeck>.brand-group-2{--brand-tilt:-3deg;--brand-x:-8px;--brand-y:-3px;z-index:3!important}
+#brandCampaignDeck .brand-group-heading{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:5px 5px 12px;border-bottom:1px solid var(--line);margin-bottom:10px;
+}
+#brandCampaignDeck .brand-group-heading span,
+#brandCampaignDeck .brand-group-heading small{
+  font:8px var(--mono);letter-spacing:.1em;color:var(--muted)
+}
+#brandCampaignDeck .brand-group-heading h4{
+  margin:0;font:700 21px/1 var(--display);letter-spacing:-.04em;color:var(--ink)
+}
+#brandCampaignDeck .brand-group-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+  opacity:0;transition:opacity .25s ease;
+}
+#brandCampaignDeck .brand-group-grid>.social-creative-card{
+  position:relative!important;inset:auto!important;width:auto!important;height:auto!important;
+  min-width:0!important;margin:0!important;padding:5px!important;
+  transform:none!important;opacity:1!important;overflow:hidden!important;
+  pointer-events:auto!important;box-shadow:none!important;
+}
+#brandCampaignDeck .brand-group-grid .archive-visual{height:190px!important}
+#brandCampaignDeck .brand-group-grid .archive-card-copy{padding:7px 4px!important;opacity:1!important}
+#brandCampaignDeck .brand-group-grid .archive-card-copy h3{font-size:13px!important}
+#brandCampaignDeck .brand-group-grid .archive-card-copy p{font-size:10px!important}
+#brandCampaignDeck .brand-group-grid .archive-meta{font-size:8px!important}
+#brandCampaignDeck .brand-group-grid .brand-creative-tag{display:none!important}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded) .brand-group-heading{
+  justify-content:center;border:0;margin:0;padding:6px 0;
+}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded) .brand-group-heading span,
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded) .brand-group-heading small{display:none}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded) .brand-group-heading h4{
+  font-size:15px;letter-spacing:.02em;text-transform:uppercase;
+}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded) .brand-group-grid{opacity:1}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded) .brand-group-grid>.social-creative-card{
+  display:none!important;
+}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded) .brand-group-grid>.social-creative-card:first-child{
+  display:block!important;width:100%!important;height:300px!important;
+}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded) .brand-group-grid>.social-creative-card:first-child .archive-visual{height:255px!important}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded) .brand-group-grid>.social-creative-card:first-child .archive-card-copy{display:none!important}
+#brandCampaignDeck.is-unfolded,
+#brandCampaignDeck.is-expanded{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:start!important;gap:16px!important;width:100%!important;max-width:none!important;
+  height:auto!important;min-height:0!important;margin:0!important;
+}
+#brandCampaignDeck.is-unfolded>.brand-campaign-group,
+#brandCampaignDeck.is-expanded>.brand-campaign-group{
+  position:relative!important;left:auto!important;top:auto!important;
+  width:auto!important;height:auto!important;min-width:0!important;
+  transform:none!important;overflow:visible!important;padding:12px!important;
+}
+#brandCampaignDeck.is-unfolded .brand-group-heading,
+#brandCampaignDeck.is-expanded .brand-group-heading{
+  justify-content:space-between!important;border-bottom:1px solid var(--line)!important;
+  margin-bottom:12px!important;padding:5px 3px 12px!important;
+}
+#brandCampaignDeck.is-unfolded .brand-group-heading span,
+#brandCampaignDeck.is-unfolded .brand-group-heading small,
+#brandCampaignDeck.is-expanded .brand-group-heading span,
+#brandCampaignDeck.is-expanded .brand-group-heading small{display:block!important}
+#brandCampaignDeck.is-unfolded .brand-group-heading h4,
+#brandCampaignDeck.is-expanded .brand-group-heading h4{font-size:clamp(17px,2vw,25px)!important}
+#brandCampaignDeck.is-unfolded .brand-group-grid,
+#brandCampaignDeck.is-expanded .brand-group-grid{opacity:1!important}
+@media(max-width:850px){
+ #brandCampaignDeck.is-unfolded,#brandCampaignDeck.is-expanded{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #brandCampaignDeck.is-unfolded>.brand-campaign-group:last-child,
+ #brandCampaignDeck.is-expanded>.brand-campaign-group:last-child{grid-column:1/-1}
+}
+@media(max-width:600px){
+ #brandCampaignDeck{height:315px!important;min-height:315px!important}
+ #brandCampaignDeck>.brand-campaign-group{width:min(68%,255px)!important;height:290px!important}
+ #brandCampaignDeck:not(.is-unfolded):not(.is-expanded) .brand-group-grid>.social-creative-card:first-child .archive-visual{height:205px!important}
+ #brandCampaignDeck.is-unfolded,#brandCampaignDeck.is-expanded{grid-template-columns:1fr!important;gap:12px!important}
+ #brandCampaignDeck.is-unfolded>.brand-campaign-group:last-child,
+ #brandCampaignDeck.is-expanded>.brand-campaign-group:last-child{grid-column:auto}
+ #brandCampaignDeck .brand-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #brandCampaignDeck .brand-group-grid .archive-visual{height:180px!important}
+}

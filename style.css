@@ -2487,3 +2487,48 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 .expertise-section .expertise-back p{display:block!important;position:static!important;margin:0!important;color:#45364f!important;font-size:clamp(10px,.78vw,12px)!important;line-height:1.45!important;white-space:normal!important;opacity:1!important;visibility:visible!important}
 .expertise-section .expertise-card:hover,.expertise-section .expertise-card:focus-within,.expertise-section .expertise-card.is-flipped{z-index:10!important}
 @media(max-width:700px){.expertise-section .expertise-card{height:235px!important;min-height:235px!important}.expertise-section .expertise-back{padding:13px!important;gap:6px!important}.expertise-section .expertise-back h3{font-size:15px!important}.expertise-section .expertise-back p{font-size:10px!important;line-height:1.4!important}}
+
+/* Flip rendering repair: keep the card shell flat; rotate only its inner faces */
+.expertise-section .expertise-card,
+.expertise-section .expertise-card.is-entered:hover,
+.expertise-section .expertise-card:focus-within{
+  transform:none!important;filter:none!important;opacity:1!important;overflow:visible!important;
+}
+.expertise-section .expertise-card-inner{
+  position:relative!important;display:block!important;width:100%!important;height:100%!important;
+  transform:translateZ(0) rotateY(0deg)!important;
+  transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;
+  transition:transform .72s cubic-bezier(.2,.75,.25,1)!important;
+}
+.expertise-section .expertise-card:hover .expertise-card-inner,
+.expertise-section .expertise-card:focus .expertise-card-inner,
+.expertise-section .expertise-card:focus-within .expertise-card-inner,
+.expertise-section .expertise-card.is-flipped .expertise-card-inner{
+  transform:translateZ(0) rotateY(180deg)!important;
+}
+.expertise-section .expertise-card .expertise-front,
+.expertise-section .expertise-card .expertise-back{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  display:flex!important;box-sizing:border-box!important;overflow:hidden!important;
+  backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;
+}
+.expertise-section .expertise-card .expertise-front{
+  transform:rotateY(0deg) translateZ(1px)!important;z-index:2!important;
+  opacity:1!important;visibility:visible!important;
+}
+.expertise-section .expertise-card .expertise-back{
+  transform:rotateY(180deg) translateZ(1px)!important;z-index:1!important;
+  opacity:1!important;visibility:visible!important;flex-direction:column!important;
+  justify-content:center!important;align-items:flex-start!important;gap:8px!important;
+  padding:18px!important;background:linear-gradient(145deg,#fffafc 0%,#f4e3ff 58%,#ddf7ff 100%)!important;
+}
+.expertise-section .expertise-card .expertise-back .expertise-number{display:block!important;position:static!important;color:#8b4c9b!important}
+.expertise-section .expertise-card .expertise-back h3{display:block!important;position:static!important;margin:0!important;color:#49245f!important;text-shadow:none!important}
+.expertise-section .expertise-card .expertise-back p{display:block!important;position:static!important;margin:0!important;color:#45364f!important;opacity:1!important;visibility:visible!important;white-space:normal!important}
+.expertise-section .expertise-card .paper-stack{display:none!important}
+@media(max-width:700px){
+ .expertise-section .expertise-card{height:235px!important;min-height:235px!important}
+ .expertise-section .expertise-card .expertise-back{padding:13px!important;gap:6px!important}
+ .expertise-section .expertise-card .expertise-back h3{font-size:15px!important}
+ .expertise-section .expertise-card .expertise-back p{font-size:10px!important;line-height:1.4!important}
+}

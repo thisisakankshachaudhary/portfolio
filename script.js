@@ -154,3 +154,40 @@ $$(".archive-card").forEach(card=>{
     document.addEventListener('DOMContentLoaded', setup, {once:true});
   } else setup();
 })();
+
+
+/* Layered mobile deck controller: bring each Polaroid to the front in turn. */
+(function initPolaroidDeck(){
+  function setup(){
+    const grid=document.querySelector('.personal-gallery .photo-dump-grid');
+    if(!grid || grid.dataset.deckReady==='true') return;
+    grid.dataset.deckReady='true';
+    const cards=Array.from(grid.querySelectorAll('.dump-photo'));
+    if(!cards.length) return;
+    let active=0, timer=null;
+    const mq=window.matchMedia('(max-width:700px)');
+    function paint(){
+      cards.forEach((card,i)=>{
+        card.classList.toggle('is-deck-active',i===active);
+        card.classList.toggle('is-deck-behind',i!==active);
+        card.style.setProperty('--deck-y',((i-active+cards.length)%cards.length)*5+'px');
+        card.style.setProperty('--deck-x',((i-active+cards.length)%cards.length)*3+'px');
+        card.style.zIndex=i===active?'10':String(5-((i-active+cards.length)%cards.length));
+      });
+    }
+    function stop(){if(timer) clearInterval(timer);timer=null;}
+    function start(){
+      stop();
+      if(mq.matches){
+        paint();
+        timer=setInterval(()=>{active=(active+1)%cards.length;paint();},2800);
+      }else{
+        cards.forEach(c=>c.classList.remove('is-deck-active','is-deck-behind'));
+      }
+    }
+    mq.addEventListener?.('change',start);
+    start();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',setup,{once:true});
+  else setup();
+})();

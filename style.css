@@ -2964,3 +2964,32 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
     padding-top:28px!important;
   }
 }
+
+
+/* Anchor the footer to the bottom of the taller contact section.
+   The social cards are absolutely positioned, so normal flow cannot push the footer down. */
+@media(min-width:801px){
+  .contact-section{
+    min-height:1220px!important;
+    padding-bottom:190px!important;
+    box-sizing:border-box!important;
+  }
+  .contact-section>.contact-bottom{
+    position:absolute!important;
+    left:6%!important;
+    right:6%!important;
+    bottom:105px!important;
+    margin:0!important;
+    width:auto!important;
+  }
+  .contact-section>.contact-social-previews{
+    top:410px!important;
+  }
+}
+@media(max-width:800px){
+  .contact-section>.contact-bottom{
+    position:relative!important;
+    left:auto!important;right:auto!important;bottom:auto!important;
+    margin-top:48px!important;
+  }
+}

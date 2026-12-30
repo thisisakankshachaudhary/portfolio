@@ -2532,3 +2532,26 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
  .expertise-section .expertise-card .expertise-back h3{font-size:15px!important}
  .expertise-section .expertise-card .expertise-back p{font-size:10px!important;line-height:1.4!important}
 }
+
+/* Robust expertise flip: avoid preserve-3d/backface rendering; switch faces visibly */
+#work .expertise-card{position:relative!important;perspective:none!important;transform:none!important;overflow:visible!important}
+#work .expertise-card-inner{position:relative!important;width:100%!important;height:100%!important;transform:none!important;transform-style:flat!important;-webkit-transform-style:flat!important;transition:none!important}
+#work .expertise-card .expertise-front,
+#work .expertise-card .expertise-back{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;box-sizing:border-box!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important;transition:opacity .22s ease,transform .42s ease!important}
+#work .expertise-card .expertise-front{display:block!important;opacity:1!important;visibility:visible!important;transform:rotateY(0deg)!important;z-index:2!important}
+#work .expertise-card .expertise-back{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:9px!important;padding:20px!important;overflow:auto!important;opacity:0!important;visibility:hidden!important;transform:rotateY(12deg)!important;z-index:1!important;background:linear-gradient(145deg,#fffafc,#f4e3ff 58%,#ddf7ff)!important;border:1px solid #efc8fa!important;border-radius:14px!important;color:#352443!important}
+#work .expertise-card:hover .expertise-front,
+#work .expertise-card:focus .expertise-front,
+#work .expertise-card:focus-within .expertise-front,
+#work .expertise-card.is-flipped .expertise-front{opacity:0!important;visibility:hidden!important;transform:rotateY(-12deg)!important;z-index:1!important}
+#work .expertise-card:hover .expertise-back,
+#work .expertise-card:focus .expertise-back,
+#work .expertise-card:focus-within .expertise-back,
+#work .expertise-card.is-flipped .expertise-back{opacity:1!important;visibility:visible!important;transform:rotateY(0deg)!important;z-index:5!important}
+#work .expertise-card .expertise-back .expertise-number,
+#work .expertise-card .expertise-back h3,
+#work .expertise-card .expertise-back p{display:block!important;position:static!important;inset:auto!important;opacity:1!important;visibility:visible!important;text-shadow:none!important}
+#work .expertise-card .expertise-back h3{margin:0!important;color:#49245f!important;line-height:1.2!important}
+#work .expertise-card .expertise-back p{margin:0!important;color:#45364f!important;white-space:normal!important;line-height:1.5!important;font-size:12px!important}
+#work .expertise-card .paper-stack{display:none!important}
+@media(max-width:700px){#work .expertise-card .expertise-back{padding:14px!important;gap:7px!important}#work .expertise-card .expertise-back p{font-size:10px!important;line-height:1.4!important}}

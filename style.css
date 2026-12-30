@@ -1658,3 +1658,25 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   backface-visibility: hidden !important;
   -webkit-backface-visibility: hidden !important;
 }
+
+
+/* DEFINITIVE EXPERTISE FLIP OVERRIDE */
+.expertise-section .expertise-grid .expertise-card{perspective:1200px!important;cursor:pointer!important}
+.expertise-section .expertise-grid .expertise-card .expertise-card-inner{
+  position:relative!important;width:100%!important;height:100%!important;
+  transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;
+  transition:transform .72s cubic-bezier(.2,.75,.25,1)!important;
+  animation:none!important;
+}
+.expertise-section .expertise-grid .expertise-card:hover .expertise-card-inner,
+.expertise-section .expertise-grid .expertise-card:focus .expertise-card-inner,
+.expertise-section .expertise-grid .expertise-card:focus-within .expertise-card-inner,
+.expertise-section .expertise-grid .expertise-card.is-flipped .expertise-card-inner{
+  transform:rotateY(180deg)!important;
+}
+.expertise-section .expertise-grid .expertise-card .expertise-front,
+.expertise-section .expertise-grid .expertise-card .expertise-back{
+  position:absolute!important;inset:0!important;
+  backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;
+}
+.expertise-section .expertise-grid .expertise-card .expertise-back{transform:rotateY(180deg)!important}

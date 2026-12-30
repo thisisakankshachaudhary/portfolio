@@ -18,6 +18,8 @@
     const safeAsset = escapeHTML(asset);
     const title = escapeHTML(item.title || "Untitled creative");
     const description = escapeHTML(item.description || "");
+    const brand = item.category === "brand" ? escapeHTML(item.brand || "Brand campaign") : "";
+    const brandTag = brand ? '<span class="brand-creative-tag">' + brand + '</span>' : "";
     const alt = escapeHTML(item.alt || item.title || "Creative archive upload");
     const video = /\.(mp4|webm|mov|m4v)(?:[?#].*)?$/i.test(asset);
     const media = video
@@ -31,7 +33,7 @@
     return '<article class="' + (stacked ? 'social-creative-card' : 'archive-card') + '" data-archive-type="' + category + '">' +
       '<div class="archive-visual">' + media +
       '<span class="archive-sticker">' + String(index + 1).padStart(2, "0") + ' / ' + labels[category] + '</span></div>' +
-      '<div class="archive-card-copy"><span class="archive-meta">' + labels[category] + '</span><h3>' + title + '</h3><p>' +
+      '<div class="archive-card-copy">' + brandTag + '<span class="archive-meta">' + labels[category] + '</span><h3>' + title + '</h3><p>' +
       description + '</p>' + link + '</div></article>';
   }
 
@@ -68,7 +70,9 @@
       return;
     }
     const socialItems = items.filter(item => item.category === "design");
-    const brandItems = items.filter(item => item.category === "brand");
+    const brandOrder = { TATA: 0, WoofTreats: 1, Retouch: 2 };
+    const brandItems = items.filter(item => item.category === "brand").sort((a, b) =>
+      (brandOrder[a.brand] ?? 9) - (brandOrder[b.brand] ?? 9));
     const otherItems = items.filter(item => item.category !== "design" && item.category !== "brand");
 
     deck.innerHTML = socialItems.map((item, index) => cardMarkup(item, index, true)).join("");

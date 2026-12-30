@@ -193,3 +193,28 @@ $$(".archive-card").forEach(card=>{
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
 })();
+
+/* Accessible explicit open state for rectangular expertise paper cards */
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.expertise-section .expertise-card').forEach((card) => {
+    if (card.dataset.paperRevealBound === '1') return;
+    card.dataset.paperRevealBound = '1';
+    const closeOthers = () => {
+      document.querySelectorAll('.expertise-section .expertise-card.is-open').forEach((other) => {
+        if (other !== card) other.classList.remove('is-open');
+      });
+    };
+    card.addEventListener('mouseenter', () => { closeOthers(); card.classList.add('is-open'); });
+    card.addEventListener('mouseleave', () => card.classList.remove('is-open'));
+    card.addEventListener('focusin', () => { closeOthers(); card.classList.add('is-open'); });
+    card.addEventListener('focusout', (event) => {
+      if (!card.contains(event.relatedTarget)) card.classList.remove('is-open');
+    });
+    card.addEventListener('click', (event) => {
+      if (event.target.closest('a,button')) return;
+      const opening = !card.classList.contains('is-open');
+      closeOthers();
+      card.classList.toggle('is-open', opening);
+    });
+  });
+});

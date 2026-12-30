@@ -1421,3 +1421,77 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   .personal-gallery .photo-dump-grid{display:grid!important;position:relative!important;overflow:visible!important;height:auto!important}
   .personal-gallery .dump-photo{position:relative!important;left:auto!important;top:auto!important;opacity:1!important;pointer-events:auto!important}
 }
+
+
+/* Expertise: compact six-across card grid on desktop */
+@media (min-width: 1200px) {
+  .expertise-section .expertise-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    margin-top: 38px !important;
+  }
+  .expertise-section .expertise-card {
+    height: clamp(205px, 18vw, 265px) !important;
+  }
+  .expertise-section .expertise-front {
+    padding: 12px !important;
+  }
+  .expertise-section .expertise-number {
+    font-size: 8px !important;
+    letter-spacing: 1px !important;
+  }
+  .expertise-section .expertise-front h3 {
+    font-size: clamp(13px, 1.05vw, 17px) !important;
+    line-height: 1.12 !important;
+    margin: 8px 0 !important;
+  }
+  .expertise-section .expertise-front .flip-hint {
+    font-size: 8px !important;
+    letter-spacing: 1px !important;
+  }
+  .expertise-section .expertise-back {
+    padding: 14px !important;
+    gap: 7px !important;
+  }
+  .expertise-section .expertise-back h3 {
+    font-size: clamp(15px, 1.15vw, 18px) !important;
+    margin: 4px 0 !important;
+  }
+  .expertise-section .expertise-back p {
+    font-size: clamp(10px, .78vw, 12px) !important;
+    line-height: 1.45 !important;
+  }
+}
+@media (min-width: 701px) and (max-width: 1199px) {
+  .expertise-section .expertise-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+  .expertise-section .expertise-card {
+    height: 300px !important;
+  }
+}
+@media (max-width: 700px) {
+  .expertise-section .expertise-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  .expertise-section .expertise-card {
+    height: 235px !important;
+  }
+  .expertise-section .expertise-front {
+    padding: 12px !important;
+  }
+  .expertise-section .expertise-front h3 {
+    font-size: 15px !important;
+    line-height: 1.12 !important;
+    margin: 8px 0 !important;
+  }
+  .expertise-section .expertise-back {
+    padding: 13px !important;
+  }
+  .expertise-section .expertise-back p {
+    font-size: 10px !important;
+    line-height: 1.45 !important;
+  }
+}

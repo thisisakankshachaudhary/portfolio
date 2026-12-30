@@ -2664,3 +2664,50 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   .section-hello .hello-button,.spotify-copy .hello-button,
   .section-hello .hello-button::after,.spotify-copy .hello-button::after{animation:none!important}
 }
+
+
+/* Footer profile previews: side-by-side cards, each anchored to its own link */
+.contact-section .footer-socials{
+  display:flex!important;
+  align-items:flex-end!important;
+  justify-content:flex-end!important;
+  gap:22px!important;
+  flex-wrap:nowrap!important;
+}
+.contact-section .social-preview{
+  display:flex!important;
+  flex-direction:column-reverse!important;
+  align-items:flex-start!important;
+  flex:0 1 230px!important;
+  width:230px!important;
+  min-width:0!important;
+  gap:12px!important;
+}
+.contact-section .social-card{
+  position:relative!important;
+  inset:auto!important;
+  left:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  top:auto!important;
+  width:230px!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+  transform:none!important;
+  margin:0!important;
+}
+.contact-section .social-preview:hover .social-card,
+.contact-section .social-preview:focus-within .social-card{
+  transform:none!important;
+}
+.contact-section .social-trigger{white-space:nowrap!important}
+@media(max-width:650px){
+  .contact-section .contact-bottom{align-items:flex-start!important;flex-direction:column!important;gap:22px!important}
+  .contact-section .footer-socials{width:100%!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:18px!important}
+  .contact-section .social-preview{width:100%!important;max-width:100%!important;flex:1 1 auto!important;align-items:stretch!important}
+  .contact-section .social-card{width:100%!important;max-width:100%!important}
+  .contact-section .social-trigger{align-self:flex-start!important}
+}

@@ -78,7 +78,7 @@
     deck.innerHTML = socialItems.map((item, index) => cardMarkup(item, index, true)).join("");
     const brandGroups = ["TATA", "WoofTreats", "Retouch"].map(name => ({
       name,
-      items: brandItems.filter(item => item.brand === name)
+      items: brandItems.filter(item => item.brand === name).sort((a, b) => name === "TATA" ? Number(/creative\s*09\b/i.test(b.title || "")) - Number(/creative\s*09\b/i.test(a.title || "")) : 0)
     })).filter(group => group.items.length);
     brandDeck.innerHTML = brandGroups.map((group, groupIndex) =>
       '<section class="brand-campaign-group brand-group-' + groupIndex + '" aria-label="' + group.name + ' campaigns">' +

@@ -3722,3 +3722,23 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   z-index:99999!important;
   isolation:isolate!important;
 }
+
+
+/* Expanded social creatives: keep cards comfortably wide in two columns. */
+#socialCreativeDeck.is-unfolded,
+#socialCreativeDeck.is-expanded{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:18px!important;
+  align-items:start!important;
+}
+@media(max-width:600px){
+  #socialCreativeDeck.is-unfolded,
+  #socialCreativeDeck.is-expanded{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:12px!important;
+  }
+  #socialCreativeDeck.is-unfolded .social-creative-card .archive-visual,
+  #socialCreativeDeck.is-expanded .social-creative-card .archive-visual{
+    height:clamp(150px,32vw,220px)!important;
+  }
+}

@@ -3676,3 +3676,40 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   #brandCampaignDeck .brand-group-story{margin-top:10px!important;padding:12px!important}
   #brandCampaignDeck .brand-group-story p{font-size:12px!important;line-height:1.6!important}
 }
+
+
+/* Keep the two portfolio decks side by side as a paired feature. */
+.creative-decks-row{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:clamp(14px,2.2vw,30px)!important;
+  align-items:start!important;
+  width:100%!important;
+}
+.creative-decks-row>.social-creative-section{
+  width:100%!important;
+  min-width:0!important;
+  margin:42px 0 48px!important;
+  padding:clamp(14px,2vw,28px)!important;
+}
+.creative-decks-row .social-creative-heading{
+  display:block!important;
+  margin-bottom:20px!important;
+}
+.creative-decks-row .social-creative-heading>p{
+  max-width:none!important;
+  margin-top:14px!important;
+  font-size:clamp(10px,1vw,13px)!important;
+}
+.creative-decks-row .social-creative-heading h3{
+  font-size:clamp(28px,3.2vw,48px)!important;
+}
+.creative-decks-row .social-creative-deck:not(.is-expanded):not(.is-unfolded){
+  width:100%!important;
+  max-width:100%!important;
+}
+@media(max-width:650px){
+  .creative-decks-row{grid-template-columns:1fr!important;gap:2px!important}
+  .creative-decks-row>.social-creative-section{margin:28px 0 32px!important;padding:20px 14px!important}
+  .creative-decks-row .social-creative-heading h3{font-size:clamp(36px,9vw,52px)!important}
+}

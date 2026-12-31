@@ -83,6 +83,7 @@
     brandDeck.innerHTML = brandGroups.map((group, groupIndex) =>
       '<section class="brand-campaign-group brand-group-' + groupIndex + '" aria-label="' + group.name + ' campaigns">' +
         '<header class="brand-group-heading"><span>BRAND COLLECTION</span><h4>' + group.name + '</h4><small>' + String(group.items.length).padStart(2, "0") + ' CREATIVES</small></header>' +
+        '<div class="brand-scroll-hint" aria-label="Scroll horizontally to view more creatives">↔ &nbsp; SCROLL TO VIEW MORE</div>' +
         '<div class="brand-group-grid">' + group.items.map((item, index) => cardMarkup(item, index, true)).join("") + '</div>' +
       '</section>'
     ).join("");

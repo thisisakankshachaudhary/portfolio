@@ -3713,3 +3713,12 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   .creative-decks-row>.social-creative-section{margin:28px 0 32px!important;padding:20px 14px!important}
   .creative-decks-row .social-creative-heading h3{font-size:clamp(36px,9vw,52px)!important}
 }
+
+
+/* Keep the sticky navigation above every animated archive/card stack. */
+.nav{
+  position:sticky!important;
+  top:0!important;
+  z-index:99999!important;
+  isolation:isolate!important;
+}

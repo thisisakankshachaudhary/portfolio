@@ -17,7 +17,7 @@
     const asset = String(item.asset || "");
     const safeAsset = escapeHTML(asset);
     const title = escapeHTML(item.title || "Untitled creative");
-    const description = escapeHTML(item.description || "");
+    const description = category === "brand" ? "" : escapeHTML(item.description || "");
     const brand = item.category === "brand" ? escapeHTML(item.brand || "Brand campaign") : "";
     const brandTag = brand ? '<span class="brand-creative-tag">' + brand + '</span>' : "";
     const alt = escapeHTML(item.alt || item.title || "Creative archive upload");
@@ -85,6 +85,7 @@
         '<header class="brand-group-heading"><span>BRAND COLLECTION</span><h4>' + group.name + '</h4><small>' + String(group.items.length).padStart(2, "0") + ' CREATIVES</small></header>' +
         '<div class="brand-scroll-hint" aria-label="Scroll horizontally to view more creatives">↔ &nbsp; SCROLL TO VIEW MORE</div>' +
         '<div class="brand-group-grid">' + group.items.map((item, index) => cardMarkup(item, index, true)).join("") + '</div>' +
+        '<div class="brand-group-story"><span class="brand-story-label">THE CAMPAIGN STORY</span><p>' + escapeHTML(group.items[0].description || "") + '</p></div>' +
       '</section>'
     ).join("");
     setDeckPose(deck);

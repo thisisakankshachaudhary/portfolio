@@ -3633,3 +3633,17 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   #brandCampaignDeck.is-unfolded .brand-group-grid .archive-visual,
   #brandCampaignDeck.is-expanded .brand-group-grid .archive-visual{height:195px!important}
 }
+
+
+/* Visible horizontal scroll affordance for expanded brand collections. */
+#brandCampaignDeck.is-unfolded .brand-scroll-hint,
+#brandCampaignDeck.is-expanded .brand-scroll-hint{display:flex!important;justify-content:flex-end!important;align-items:center!important;margin:-3px 2px 9px!important;color:var(--muted)!important;font:9px var(--mono)!important;letter-spacing:.12em!important}
+#brandCampaignDeck.is-unfolded .brand-group-grid,
+#brandCampaignDeck.is-expanded .brand-group-grid{overflow-x:scroll!important;overflow-y:hidden!important;scrollbar-width:auto!important;scrollbar-color:var(--hot) rgba(255,255,255,.14)!important;padding-bottom:13px!important}
+#brandCampaignDeck.is-unfolded .brand-group-grid::-webkit-scrollbar,
+#brandCampaignDeck.is-expanded .brand-group-grid::-webkit-scrollbar{height:9px!important}
+#brandCampaignDeck.is-unfolded .brand-group-grid::-webkit-scrollbar-track,
+#brandCampaignDeck.is-expanded .brand-group-grid::-webkit-scrollbar-track{background:rgba(255,255,255,.14)!important;border-radius:20px!important}
+#brandCampaignDeck.is-unfolded .brand-group-grid::-webkit-scrollbar-thumb,
+#brandCampaignDeck.is-expanded .brand-group-grid::-webkit-scrollbar-thumb{background:var(--hot)!important;border:2px solid rgba(20,20,38,.75)!important;border-radius:20px!important}
+#brandCampaignDeck:not(.is-unfolded):not(.is-expanded) .brand-scroll-hint{display:none!important}

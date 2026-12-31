@@ -3647,3 +3647,32 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 #brandCampaignDeck.is-unfolded .brand-group-grid::-webkit-scrollbar-thumb,
 #brandCampaignDeck.is-expanded .brand-group-grid::-webkit-scrollbar-thumb{background:var(--hot)!important;border:2px solid rgba(20,20,38,.75)!important;border-radius:20px!important}
 #brandCampaignDeck:not(.is-unfolded):not(.is-expanded) .brand-scroll-hint{display:none!important}
+
+
+/* Brand campaign story stays visible below each horizontally scrolling creative row. */
+#brandCampaignDeck .brand-group-story{
+  display:block!important;
+  margin:14px 2px 2px!important;
+  padding:14px 15px 13px!important;
+  border-top:1px solid var(--line)!important;
+  border-left:3px solid var(--hot)!important;
+  background:color-mix(in srgb,var(--card) 82%,transparent)!important;
+}
+#brandCampaignDeck .brand-story-label{
+  display:block!important;
+  margin:0 0 7px!important;
+  color:var(--hot)!important;
+  font:9px var(--mono)!important;
+  letter-spacing:.14em!important;
+}
+#brandCampaignDeck .brand-group-story p{
+  margin:0!important;
+  max-width:850px!important;
+  color:var(--muted)!important;
+  font:13px/1.65 var(--body)!important;
+}
+#brandCampaignDeck .brand-group-grid .archive-card-copy p{display:none!important}
+@media(max-width:600px){
+  #brandCampaignDeck .brand-group-story{margin-top:10px!important;padding:12px!important}
+  #brandCampaignDeck .brand-group-story p{font-size:12px!important;line-height:1.6!important}
+}

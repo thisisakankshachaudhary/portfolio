@@ -3764,3 +3764,32 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 @keyframes experienceReel{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 @media(max-width:850px){.roles-section .roles-layout{grid-template-columns:1fr;gap:16px}.roles-section .timeline{height:300px;max-height:300px}}
 @media(max-width:600px){.roles-section .timeline{height:300px;max-height:300px}.roles-section .role{grid-template-columns:52px minmax(0,1fr) 12px;gap:7px;height:100px;min-height:100px;flex:0 0 100px;padding:8px 0}.roles-section .role h3{font-size:13px}.roles-section .role li{font-size:7.5px;line-height:1.18}.roles-section .role-date{font-size:7px}}
+
+
+/* Final compact experience viewport: three rows at a time, page-by-page loop. */
+.roles-section{padding-top:58px!important;padding-bottom:55px!important}
+.roles-section .roles-layout{margin-top:22px!important;grid-template-columns:.7fr 1.3fr!important;gap:5%!important;align-items:center!important}
+.roles-section .timeline{height:276px!important;max-height:276px!important;min-height:276px!important;overflow:hidden!important;contain:layout paint!important}
+.roles-section .timeline-track{display:flex!important;flex-direction:column!important;animation:experiencePages 28s steps(2,end) infinite!important}
+.roles-section .role{box-sizing:border-box!important;height:92px!important;min-height:92px!important;max-height:92px!important;flex:0 0 92px!important;padding:7px 0!important;overflow:hidden!important;align-items:start!important}
+.roles-section .role h3{font-size:14px!important;line-height:1.1!important;margin:0 0 2px!important}
+.roles-section .role-title{font-size:8px!important;line-height:1.2!important;margin:0 0 2px!important}
+.roles-section .role ul{margin:2px 0 0!important;padding-left:11px!important}
+.roles-section .role li{font-size:7px!important;line-height:1.15!important;margin:0!important}
+.roles-section .role-date{font-size:7px!important;padding-top:2px!important}
+.roles-section .role-symbol{font-size:13px!important}
+@keyframes experiencePages{
+  0%,42%{transform:translateY(0)}
+  50%,92%{transform:translateY(-276px)}
+  100%{transform:translateY(-552px)}
+}
+.roles-section .client-cloud{margin-top:30px!important}
+@media(max-width:850px){
+ .roles-section{padding-top:50px!important;padding-bottom:45px!important}
+ .roles-section .roles-layout{grid-template-columns:1fr!important;gap:15px!important;margin-top:18px!important}
+ .roles-section .roles-layout h2{font-size:clamp(38px,8vw,52px)!important}
+ .roles-section .timeline{height:276px!important;max-height:276px!important;min-height:276px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .roles-section .timeline-track{animation:none!important}
+}

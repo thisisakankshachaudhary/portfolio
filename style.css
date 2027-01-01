@@ -4011,3 +4011,23 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 @media(max-width:850px){
  #experience .timeline{height:468px!important;min-height:468px!important;max-height:468px!important}
 }
+
+
+/* Remove reveal/animation states that can leave blank gaps in the experience reel. */
+#experience .timeline{overflow-y:auto!important;overflow-x:hidden!important;scroll-behavior:auto!important}
+#experience .timeline-track{display:flex!important;flex-direction:column!important;gap:0!important;transform:none!important;animation:none!important;min-height:max-content!important}
+#experience .timeline-track>.role{
+ display:grid!important;
+ position:relative!important;
+ flex:0 0 156px!important;
+ height:156px!important;
+ min-height:156px!important;
+ max-height:156px!important;
+ margin:0!important;
+ opacity:1!important;
+ visibility:visible!important;
+ transform:none!important;
+ animation:none!important;
+}
+#experience .timeline-track>.role[aria-hidden="true"]{opacity:1!important;visibility:visible!important}
+#experience .timeline-track>.role>div{opacity:1!important;visibility:visible!important}

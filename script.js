@@ -175,3 +175,26 @@ $$(".archive-card").forEach(card=>{
  originals.forEach(node=>{const clone=node.cloneNode(true);clone.setAttribute('aria-hidden','true');clone.querySelectorAll('a,button').forEach(el=>el.setAttribute('tabindex','-1'));track.appendChild(clone);});
  track.style.setProperty('--experience-loop-distance',distance+'px');
 })();
+
+/* Reliable experience reel boot: wait for layout, duplicate once, then start the measured loop. */
+(function bootExperienceAutoScroll(){
+ function start(){
+  const track=document.querySelector('#experience .timeline-track');
+  if(!track||track.dataset.autoScrollReady==='1')return;
+  const originals=Array.from(track.children).filter(node=>!node.hasAttribute('aria-hidden'));
+  if(!originals.length)return;
+  const distance=originals.reduce((sum,node)=>sum+(node.getBoundingClientRect().height||156),0);
+  originals.forEach(node=>{
+   const clone=node.cloneNode(true);
+   clone.setAttribute('aria-hidden','true');
+   clone.querySelectorAll('a,button').forEach(el=>el.setAttribute('tabindex','-1'));
+   track.appendChild(clone);
+  });
+  track.style.setProperty('--experience-loop-distance',distance+'px');
+  track.style.animation='experienceMeasuredLoop 34s linear infinite';
+  track.dataset.autoScrollReady='1';
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
+ else requestAnimationFrame(start);
+ window.addEventListener('load',start,{once:true});
+})();

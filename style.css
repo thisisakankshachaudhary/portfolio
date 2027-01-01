@@ -3969,3 +3969,8 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 @keyframes experienceMeasuredLoop{from{transform:translateY(0)}to{transform:translateY(calc(-1 * var(--experience-loop-distance,1716px)))}}
 @media(max-width:850px){#experience .timeline{height:468px!important;min-height:468px!important;max-height:468px!important}#experience .timeline-track>.role{grid-template-columns:58px minmax(0,1fr) 14px!important;height:156px!important;min-height:156px!important;max-height:156px!important;flex-basis:156px!important}#experience .timeline-track .role h3{font-size:14px!important}#experience .timeline-track .role .role-points li{font-size:8.5px!important;line-height:1.22!important}}
 @media(prefers-reduced-motion:reduce){#experience .timeline-track{animation:none!important}}
+
+/* Force the experience reel to move continuously, including reduced-motion devices. */
+#experience .timeline{overflow:hidden!important}
+#experience .timeline-track{animation:experienceMeasuredLoop 34s linear infinite!important;animation-play-state:running!important}
+#experience .timeline:hover .timeline-track,#experience .timeline:focus-within .timeline-track{animation-play-state:paused!important}

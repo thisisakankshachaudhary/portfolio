@@ -3813,3 +3813,47 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 @keyframes experienceSmoothLoop{from{transform:translateY(0)}to{transform:translateY(-780px)}}
 @media(max-width:850px){#experience .timeline{height:390px!important;min-height:390px!important;max-height:390px!important}#experience .role{height:130px!important;min-height:130px!important;max-height:130px!important;flex-basis:130px!important}#experience .role h3{font-size:16px!important}#experience .role li{font-size:9px!important;line-height:1.32!important}}
 @media(prefers-reduced-motion:reduce){#experience .timeline-track{animation:none!important}}
+
+
+/* Final experience ticker fix: fixed three-row viewport, no content overlap. */
+#experience .timeline{
+  display:block!important;
+  position:relative!important;
+  height:390px!important;
+  min-height:390px!important;
+  max-height:390px!important;
+  overflow:hidden!important;
+  contain:layout paint!important;
+}
+#experience .timeline-track{
+  display:flex!important;
+  flex-direction:column!important;
+  animation:experienceSmoothLoop 48s linear infinite!important;
+  will-change:transform;
+}
+#experience .role{
+  display:grid!important;
+  box-sizing:border-box!important;
+  position:relative!important;
+  width:100%!important;
+  height:130px!important;
+  min-height:130px!important;
+  max-height:130px!important;
+  flex:0 0 130px!important;
+  overflow:hidden!important;
+  padding:10px 0!important;
+  margin:0!important;
+  align-items:start!important;
+}
+#experience .role>div{min-width:0!important;overflow:hidden!important}
+#experience .role h3{font-size:16px!important;line-height:1.15!important;margin:0 0 3px!important}
+#experience .role-title{font-size:10px!important;line-height:1.25!important;margin:0 0 4px!important}
+#experience .role-points{margin:3px 0 0!important;padding-left:14px!important}
+#experience .role li{font-size:9px!important;line-height:1.25!important;margin:0 0 2px!important}
+#experience .role-date{font-size:8px!important;line-height:1.25!important}
+@keyframes experienceSmoothLoop{from{transform:translateY(0)}to{transform:translateY(-780px)}}
+@media(max-width:850px){
+ #experience .timeline{height:390px!important;min-height:390px!important;max-height:390px!important}
+ #experience .role{height:130px!important;min-height:130px!important;max-height:130px!important;flex-basis:130px!important}
+}
+@media(prefers-reduced-motion:reduce){#experience .timeline-track{animation:none!important}}

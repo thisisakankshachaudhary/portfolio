@@ -3974,3 +3974,40 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 #experience .timeline{overflow:hidden!important}
 #experience .timeline-track{animation:experienceMeasuredLoop 34s linear infinite!important;animation-play-state:running!important}
 #experience .timeline:hover .timeline-track,#experience .timeline:focus-within .timeline-track{animation-play-state:paused!important}
+
+
+/* Experience reel: user-scrollable viewport plus gentle auto-scroll. */
+#experience .timeline{
+ display:block!important;
+ height:468px!important;
+ min-height:468px!important;
+ max-height:468px!important;
+ overflow-y:auto!important;
+ overflow-x:hidden!important;
+ position:relative!important;
+ overscroll-behavior:contain;
+ scrollbar-width:thin;
+ scrollbar-color:var(--hot) var(--line);
+ -webkit-overflow-scrolling:touch;
+ touch-action:pan-y;
+ cursor:ns-resize;
+}
+#experience .timeline::-webkit-scrollbar{width:6px}
+#experience .timeline::-webkit-scrollbar-track{background:var(--line);border-radius:8px}
+#experience .timeline::-webkit-scrollbar-thumb{background:var(--hot);border-radius:8px}
+#experience .timeline-track{
+ display:flex!important;
+ flex-direction:column!important;
+ transform:none!important;
+ animation:none!important;
+ will-change:auto!important;
+}
+#experience .timeline-track>.role{
+ flex:0 0 156px!important;
+ height:156px!important;
+ min-height:156px!important;
+ max-height:156px!important;
+}
+@media(max-width:850px){
+ #experience .timeline{height:468px!important;min-height:468px!important;max-height:468px!important}
+}

@@ -165,10 +165,13 @@ $$(".archive-card").forEach(card=>{
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
 })();
 
-/* Duplicate the experience reel once so the vertical auto-scroll loops seamlessly. */
+/* Duplicate the experience reel and measure its real loop distance. */
 (function initExperienceReel(){
  const track=document.querySelector('#experience .timeline-track');
  if(!track||track.dataset.loopReady==='1')return;
  track.dataset.loopReady='1';
- [...track.children].forEach(node=>{const clone=node.cloneNode(true);clone.setAttribute('aria-hidden','true');clone.querySelectorAll('a,button').forEach(el=>el.setAttribute('tabindex','-1'));track.appendChild(clone);});
+ const originals=[...track.children];
+ const distance=originals.reduce((sum,node)=>sum+node.getBoundingClientRect().height,0);
+ originals.forEach(node=>{const clone=node.cloneNode(true);clone.setAttribute('aria-hidden','true');clone.querySelectorAll('a,button').forEach(el=>el.setAttribute('tabindex','-1'));track.appendChild(clone);});
+ track.style.setProperty('--experience-loop-distance',distance+'px');
 })();

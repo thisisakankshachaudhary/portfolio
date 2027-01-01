@@ -3742,3 +3742,10 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
     height:clamp(150px,32vw,220px)!important;
   }
 }
+
+/* Expanded experience timeline */
+.role .role-title{font-size:12px;color:var(--bg);font-weight:600;margin:0 0 8px;max-width:unset}
+.role-points{margin:8px 0 0;padding-left:16px;max-width:650px;color:var(--muted);font-size:11px;line-height:1.65}
+.role-points li{padding-left:3px;margin:0 0 5px}
+.role-points strong{color:var(--bg);font-weight:600}
+@media(max-width:850px){.role-points{font-size:10px;line-height:1.6}.role .role-title{font-size:11px}}

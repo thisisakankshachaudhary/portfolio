@@ -165,34 +165,37 @@ $$(".archive-card").forEach(card=>{
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
 })();
 
-/* Duplicate the experience reel and measure its real loop distance. */
+/* Experience reel: native manual scrolling with gentle automatic movement. */
 (function initExperienceReel(){
- const track=document.querySelector('#experience .timeline-track');
- if(!track||track.dataset.loopReady==='1')return;
- track.dataset.loopReady='1';
- const originals=[...track.children];
- const distance=originals.reduce((sum,node)=>sum+node.getBoundingClientRect().height,0);
- originals.forEach(node=>{const clone=node.cloneNode(true);clone.setAttribute('aria-hidden','true');clone.querySelectorAll('a,button').forEach(el=>el.setAttribute('tabindex','-1'));track.appendChild(clone);});
- track.style.setProperty('--experience-loop-distance',distance+'px');
-})();
-
-/* Reliable experience reel boot: wait for layout, duplicate once, then start the measured loop. */
-(function bootExperienceAutoScroll(){
  function start(){
-  const track=document.querySelector('#experience .timeline-track');
-  if(!track||track.dataset.autoScrollReady==='1')return;
+  const viewport=document.querySelector('#experience .timeline');
+  const track=viewport&&viewport.querySelector('.timeline-track');
+  if(!viewport||!track||track.dataset.nativeReelReady==='1')return;
   const originals=Array.from(track.children).filter(node=>!node.hasAttribute('aria-hidden'));
   if(!originals.length)return;
-  const distance=originals.reduce((sum,node)=>sum+(node.getBoundingClientRect().height||156),0);
+  const loopHeight=originals.reduce((sum,node)=>sum+node.getBoundingClientRect().height,0);
   originals.forEach(node=>{
    const clone=node.cloneNode(true);
    clone.setAttribute('aria-hidden','true');
    clone.querySelectorAll('a,button').forEach(el=>el.setAttribute('tabindex','-1'));
    track.appendChild(clone);
   });
-  track.style.setProperty('--experience-loop-distance',distance+'px');
-  track.style.animation='experienceMeasuredLoop 34s linear infinite';
-  track.dataset.autoScrollReady='1';
+  track.dataset.nativeReelReady='1';
+  track.style.setProperty('--experience-loop-distance',loopHeight+'px');
+  let last=0, pauseUntil=0, frame=0;
+  const pause=()=>{pauseUntil=performance.now()+4500;};
+  ['wheel','touchstart','pointerdown','keydown'].forEach(type=>viewport.addEventListener(type,pause,{passive:true}));
+  viewport.addEventListener('scroll',()=>{if(!frame)pause();},{passive:true});
+  function tick(now){
+   if(!last)last=now;
+   const delta=Math.min(now-last,50);last=now;
+   if(now>pauseUntil){
+    viewport.scrollTop+=delta*0.018;
+    if(viewport.scrollTop>=loopHeight)viewport.scrollTop-=loopHeight;
+   }
+   requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
  else requestAnimationFrame(start);

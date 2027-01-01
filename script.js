@@ -164,3 +164,11 @@ $$(".archive-card").forEach(card=>{
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
 })();
+
+/* Duplicate the experience reel once so the vertical auto-scroll loops seamlessly. */
+(function initExperienceReel(){
+ const track=document.querySelector('#experience .timeline-track');
+ if(!track||track.dataset.loopReady==='1')return;
+ track.dataset.loopReady='1';
+ [...track.children].forEach(node=>{const clone=node.cloneNode(true);clone.setAttribute('aria-hidden','true');clone.querySelectorAll('a,button').forEach(el=>el.setAttribute('tabindex','-1'));track.appendChild(clone);});
+})();

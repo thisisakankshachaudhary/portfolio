@@ -3952,3 +3952,20 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
  #experience .timeline-track .role h3{font-size:13px!important}
  #experience .timeline-track .role .role-title{font-size:7.5px!important}
 }
+
+
+/* Experience reel: three readable listings at a time, with a seamless measured loop. */
+#experience .timeline{display:block!important;height:468px!important;min-height:468px!important;max-height:468px!important;overflow:hidden!important;position:relative!important;isolation:isolate!important}
+#experience .timeline-track{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;animation:experienceMeasuredLoop 62s linear infinite!important;will-change:transform}
+#experience .timeline:hover .timeline-track,#experience .timeline:focus-within .timeline-track{animation-play-state:paused!important}
+#experience .timeline-track>.role{display:grid!important;grid-template-columns:76px minmax(0,1fr) 18px!important;box-sizing:border-box!important;position:relative!important;width:100%!important;height:156px!important;min-height:156px!important;max-height:156px!important;flex:0 0 156px!important;overflow:hidden!important;padding:11px 0!important;margin:0!important;align-items:start!important;border-bottom:1px solid var(--line)!important}
+#experience .timeline-track>.role>div{display:block!important;min-width:0!important;max-height:132px!important;overflow:hidden!important}
+#experience .timeline-track .role h3{font-size:15px!important;line-height:1.15!important;margin:0 0 3px!important;white-space:normal!important}
+#experience .timeline-track .role .role-title{display:block!important;font-size:9.5px!important;line-height:1.25!important;margin:0 0 4px!important;white-space:normal!important}
+#experience .timeline-track .role .role-points{display:block!important;max-height:103px!important;overflow:hidden!important;margin:3px 0 0!important;padding-left:13px!important}
+#experience .timeline-track .role .role-points li{display:list-item!important;overflow:visible!important;font-size:9px!important;line-height:1.25!important;margin:0 0 3px!important;padding:0!important;color:var(--muted)!important}
+#experience .timeline-track .role-date{font-size:8px!important;line-height:1.3!important}
+#experience .timeline-track .role-symbol{font-size:15px!important}
+@keyframes experienceMeasuredLoop{from{transform:translateY(0)}to{transform:translateY(calc(-1 * var(--experience-loop-distance,1716px)))}}
+@media(max-width:850px){#experience .timeline{height:468px!important;min-height:468px!important;max-height:468px!important}#experience .timeline-track>.role{grid-template-columns:58px minmax(0,1fr) 14px!important;height:156px!important;min-height:156px!important;max-height:156px!important;flex-basis:156px!important}#experience .timeline-track .role h3{font-size:14px!important}#experience .timeline-track .role .role-points li{font-size:8.5px!important;line-height:1.22!important}}
+@media(prefers-reduced-motion:reduce){#experience .timeline-track{animation:none!important}}

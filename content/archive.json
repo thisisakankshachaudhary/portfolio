@@ -171,11 +171,11 @@
     "brand": "TATA"
   },
   {
-    "title": "Brand campaign creative 02",
+    "title": "Retouch — Because We Like It Raw 01",
     "category": "brand",
     "asset": "/portfolio/425f348a-7865-4114-962c-cf71c2582c05_rw_600.png",
     "description": "“Because We Like It Raw” challenges the pressure to retouch every wrinkle, acne mark and perceived flaw—especially in photography and the modelling industry. Instead of hiding these details, the campaign celebrates real skin and natural beauty, reminding us that authenticity is worth showing as it is.",
-    "alt": "Brand campaign social media creative 2",
+    "alt": "Retouch campaign creative celebrating unfiltered skin and natural beauty",
     "date": "2026-12-30",
     "featured": false,
     "brand": "Retouch"
@@ -379,5 +379,45 @@
     "date": "2026-12-31",
     "featured": false,
     "brand": "WoofTreats"
+  },
+  {
+    "title": "Retouch — Because We Like It Raw 02",
+    "category": "brand",
+    "asset": "/portfolio/6.png",
+    "description": "“Because We Like It Raw” challenges the pressure to retouch every wrinkle, acne mark and perceived flaw. The campaign celebrates real skin across acne, texture, pigmentation and different skin tones, making space for confidence without filters or unrealistic beauty standards.",
+    "alt": "A real-skin campaign creative featuring men’s skincare, acne and confidence.",
+    "date": "2027-01-02",
+    "featured": false,
+    "brand": "Retouch"
+  },
+  {
+    "title": "Retouch — Because We Like It Raw 03",
+    "category": "brand",
+    "asset": "/portfolio/7.png",
+    "description": "“Because We Like It Raw” challenges the pressure to retouch every wrinkle, acne mark and perceived flaw. The campaign celebrates real skin across acne, texture, pigmentation and different skin tones, making space for confidence without filters or unrealistic beauty standards.",
+    "alt": "A joyful portrait celebrating acne, texture and imperfect smiles.",
+    "date": "2027-01-02",
+    "featured": false,
+    "brand": "Retouch"
+  },
+  {
+    "title": "Retouch — Because We Like It Raw 04",
+    "category": "brand",
+    "asset": "/portfolio/8.png",
+    "description": "“Because We Like It Raw” challenges the pressure to retouch every wrinkle, acne mark and perceived flaw. The campaign celebrates real skin across acne, texture, pigmentation and different skin tones, making space for confidence without filters or unrealistic beauty standards.",
+    "alt": "A friendship-led creative celebrating every skin tone and leaving no shade behind.",
+    "date": "2027-01-02",
+    "featured": false,
+    "brand": "Retouch"
+  },
+  {
+    "title": "Retouch — Because We Like It Raw 05",
+    "category": "brand",
+    "asset": "/portfolio/9.png",
+    "description": "“Because We Like It Raw” challenges the pressure to retouch every wrinkle, acne mark and perceived flaw. The campaign celebrates real skin across acne, texture, pigmentation and different skin tones, making space for confidence without filters or unrealistic beauty standards.",
+    "alt": "A diverse beauty creative celebrating that skin has no single story.",
+    "date": "2027-01-02",
+    "featured": false,
+    "brand": "Retouch"
   }
 ]

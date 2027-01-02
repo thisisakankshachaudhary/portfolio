@@ -617,5 +617,49 @@
     "date": "2027-01-02",
     "featured": false,
     "brand": "WoofTreats"
+  },
+  {
+    "title": "Punch × Dragon Supermart — Holding On to My Cravings",
+    "category": "moment",
+    "momentCampaign": "Punch × Dragon Supermart",
+    "asset": "/portfolio/snapgram.io_qopzeq9wl8ke.webp",
+    "description": "A very relatable reminder that cravings have a way of holding on to us. A playful Punch × Dragon Supermart meme integration.",
+    "alt": "Punch × Dragon Supermart meme about holding on to cravings",
+    "date": "2027-01-02",
+    "featured": false,
+    "brand": "Dragon Supermart"
+  },
+  {
+    "title": "Punch × Dragon Supermart — Emotional Recovery",
+    "category": "moment",
+    "momentCampaign": "Punch × Dragon Supermart",
+    "asset": "/portfolio/snapgram.io_rzy6leuhvh8m.webp",
+    "description": "Because sometimes the snack run is framed as emotional recovery. A cheeky, self-aware moment for snack lovers.",
+    "alt": "Punch × Dragon Supermart meme about emotional recovery and overeating",
+    "date": "2027-01-02",
+    "featured": false,
+    "brand": "Dragon Supermart"
+  },
+  {
+    "title": "Punch × Dragon Supermart — Kal Se Diet Pakka",
+    "category": "moment",
+    "momentCampaign": "Punch × Dragon Supermart",
+    "asset": "/portfolio/snapgram.io_wbtmux2ohdzp.webp",
+    "description": "The classic 'kal se diet pakka' promise, brought to life through a playful snack-time meme.",
+    "alt": "Punch × Dragon Supermart meme about postponing a diet until tomorrow",
+    "date": "2027-01-02",
+    "featured": false,
+    "brand": "Dragon Supermart"
+  },
+  {
+    "title": "Punch × Dragon Supermart — Chaatpata Withdrawal",
+    "category": "moment",
+    "momentCampaign": "Punch × Dragon Supermart",
+    "asset": "/portfolio/snapgram.io_y2kz4diespsa.webp",
+    "description": "A daily dose of chatpate snacks is non-negotiable. A relatable meme-led integration for Dragon Supermart.",
+    "alt": "Punch × Dragon Supermart meme about missing chatpate snacks",
+    "date": "2027-01-02",
+    "featured": false,
+    "brand": "Dragon Supermart"
   }
 ]

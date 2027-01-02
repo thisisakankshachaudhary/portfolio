@@ -4736,3 +4736,13 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   flex-basis:210px!important;width:210px!important;
  }
 }
+
+
+/* Keep the campaign cards tucked inside the closed pile; reveal every rail together on hover/focus. */
+#momentMarketingDeck:not(.is-unfolded):not(.is-expanded) .moment-group-grid{
+  opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+}
+#momentMarketingDeck.is-unfolded .moment-group-grid,
+#momentMarketingDeck.is-expanded .moment-group-grid{
+  opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+}

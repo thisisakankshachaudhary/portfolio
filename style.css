@@ -4675,3 +4675,106 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
     flex-basis:210px!important;width:210px!important;
   }
 }
+
+
+/* FINAL OVERRIDE: moment-marketing deck opens on hover (no click).
+   Keep the three campaign stacks closed initially; hovering the overall deck
+   reveals every creative in each campaign's horizontal scroll rail. */
+#momentMarketingDeck:hover,
+#momentMarketingDeck:focus-within,
+#momentMarketingDeck.is-unfolded,
+#momentMarketingDeck.is-expanded{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:start!important;gap:16px!important;
+  width:100%!important;max-width:none!important;
+  height:auto!important;min-height:0!important;margin:0 auto!important;
+  overflow:visible!important;
+}
+#momentMarketingDeck:hover>.moment-campaign-group,
+#momentMarketingDeck:focus-within>.moment-campaign-group,
+#momentMarketingDeck.is-unfolded>.moment-campaign-group,
+#momentMarketingDeck.is-expanded>.moment-campaign-group{
+  position:relative!important;left:auto!important;top:auto!important;
+  width:auto!important;height:auto!important;min-width:0!important;
+  min-height:0!important;margin:0!important;padding:16px!important;
+  transform:none!important;overflow:visible!important;
+}
+#momentMarketingDeck:hover .moment-group-grid,
+#momentMarketingDeck:focus-within .moment-group-grid,
+#momentMarketingDeck.is-unfolded .moment-group-grid,
+#momentMarketingDeck.is-expanded .moment-group-grid{
+  display:flex!important;flex-flow:row nowrap!important;align-items:stretch!important;
+  gap:12px!important;width:100%!important;height:auto!important;max-height:none!important;
+  min-height:0!important;overflow-x:auto!important;overflow-y:hidden!important;
+  opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+  padding:8px 3px 14px!important;scroll-snap-type:x mandatory!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+#momentMarketingDeck:hover .moment-group-grid>.social-creative-card,
+#momentMarketingDeck:focus-within .moment-group-grid>.social-creative-card,
+#momentMarketingDeck.is-unfolded .moment-group-grid>.social-creative-card,
+#momentMarketingDeck.is-expanded .moment-group-grid>.social-creative-card{
+  display:flex!important;flex:0 0 clamp(190px,22vw,255px)!important;
+  flex-direction:column!important;position:relative!important;inset:auto!important;
+  width:clamp(190px,22vw,255px)!important;max-width:none!important;
+  height:auto!important;min-height:0!important;margin:0!important;padding:7px!important;
+  transform:none!important;opacity:1!important;visibility:visible!important;
+  overflow:hidden!important;pointer-events:auto!important;scroll-snap-align:start!important;
+}
+#momentMarketingDeck:hover .moment-group-grid .archive-visual,
+#momentMarketingDeck:focus-within .moment-group-grid .archive-visual,
+#momentMarketingDeck.is-unfolded .moment-group-grid .archive-visual,
+#momentMarketingDeck.is-expanded .moment-group-grid .archive-visual{
+  display:block!important;width:100%!important;height:auto!important;aspect-ratio:4/5!important;
+}
+#momentMarketingDeck:hover .moment-group-grid .archive-visual img,
+#momentMarketingDeck:focus-within .moment-group-grid .archive-visual img,
+#momentMarketingDeck.is-unfolded .moment-group-grid .archive-visual img,
+#momentMarketingDeck.is-expanded .moment-group-grid .archive-visual img{
+  display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;
+}
+#momentMarketingDeck:hover .moment-group-grid .archive-card-copy,
+#momentMarketingDeck:focus-within .moment-group-grid .archive-card-copy,
+#momentMarketingDeck.is-unfolded .moment-group-grid .archive-card-copy,
+#momentMarketingDeck.is-expanded .moment-group-grid .archive-card-copy{
+  display:block!important;opacity:1!important;visibility:visible!important;
+}
+#momentMarketingDeck:hover .moment-group-story,
+#momentMarketingDeck:focus-within .moment-group-story,
+#momentMarketingDeck.is-unfolded .moment-group-story,
+#momentMarketingDeck.is-expanded .moment-group-story{display:block!important}
+#momentMarketingDeck:hover .moment-group-heading,
+#momentMarketingDeck:focus-within .moment-group-heading{
+  justify-content:space-between!important;border-bottom:1px solid var(--line)!important;
+  margin-bottom:12px!important;padding:5px 3px 12px!important;
+}
+#momentMarketingDeck:hover .moment-group-heading span,
+#momentMarketingDeck:hover .moment-group-heading small,
+#momentMarketingDeck:focus-within .moment-group-heading span,
+#momentMarketingDeck:focus-within .moment-group-heading small{display:block!important}
+@media(max-width:1000px){
+  #momentMarketingDeck:hover,#momentMarketingDeck:focus-within,
+  #momentMarketingDeck.is-unfolded,#momentMarketingDeck.is-expanded{
+    grid-template-columns:1fr!important;gap:14px!important;
+  }
+  #momentMarketingDeck:hover>.moment-campaign-group,
+  #momentMarketingDeck:focus-within>.moment-campaign-group,
+  #momentMarketingDeck.is-unfolded>.moment-campaign-group,
+  #momentMarketingDeck.is-expanded>.moment-campaign-group{width:100%!important}
+  #momentMarketingDeck:hover .moment-group-grid>.social-creative-card,
+  #momentMarketingDeck:focus-within .moment-group-grid>.social-creative-card,
+  #momentMarketingDeck.is-unfolded .moment-group-grid>.social-creative-card,
+  #momentMarketingDeck.is-expanded .moment-group-grid>.social-creative-card{
+    flex-basis:clamp(180px,42vw,240px)!important;width:clamp(180px,42vw,240px)!important;
+  }
+}
+@media(max-width:600px){
+  #momentMarketingDeck{height:340px!important;min-height:340px!important;width:100%!important}
+  #momentMarketingDeck>.moment-campaign-group{width:min(76%,310px)!important;height:310px!important}
+  #momentMarketingDeck:focus-within .moment-group-grid>.social-creative-card,
+  #momentMarketingDeck.is-unfolded .moment-group-grid>.social-creative-card,
+  #momentMarketingDeck.is-expanded .moment-group-grid>.social-creative-card{
+    flex-basis:210px!important;width:210px!important;
+  }
+}

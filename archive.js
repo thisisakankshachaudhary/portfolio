@@ -11,7 +11,7 @@
   const momentGroups = ["RCB", "Labubu", "Lilo & Stitch"].map(name => ({ name, items: momentItems.filter(item => item.momentCampaign === name) })).filter(group => group.items.length);
   momentDeck.innerHTML = momentGroups.map((group, groupIndex) =>
     '<section class="moment-campaign-group moment-group-' + groupIndex + '" aria-label="WoofTreats and ' + escapeHTML(group.name) + ' campaign">' +
-    '<header class="moment-group-heading"><span>WO OFTREAT S / MOMENT MARKETING</span><h4>' + escapeHTML(group.name) + '</h4><small>' + String(group.items.length).padStart(2, "0") + ' CREATIVES</small></header>' +
+    '<header class="moment-group-heading"><span>WOOFTREATS / MOMENT MARKETING</span><h4>' + escapeHTML(group.name) + '</h4><small>' + String(group.items.length).padStart(2, "0") + ' CREATIVES</small></header>' +
     '<p class="moment-group-description">' + (group.name === "RCB" ? "A little match-day madness, a lot of four-legged fandom." : group.name === "Labubu" ? "A playful collectible-culture crossover meets treat time." : "A little Ohana, a little mischief, and lots of love for pets.") + '</p>' +
     '<div class="moment-campaign-track" tabindex="0" aria-label="' + escapeHTML(group.name) + ' creatives, horizontally scrollable">' +
     group.items.map((item, index) => cardMarkup(item, index, true)).join("") +

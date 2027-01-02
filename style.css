@@ -4454,3 +4454,97 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
  #momentMarketingDeck:hover{grid-template-columns:1fr!important;gap:12px!important}
  #momentMarketingDeck:hover>.moment-campaign-group:last-child{grid-column:auto}
 }
+
+
+/* FINAL MOMENT MARKETING FIX — match the Brand Campaigns interaction.
+   Keep every campaign in the layered deck; on hover, reveal each campaign
+   as a horizontal creative rail so none of its uploads are clipped. */
+#momentMarketingDeck:not(.is-unfolded):not(.is-expanded){
+  height:410px!important;min-height:410px!important;overflow:visible!important;
+}
+#momentMarketingDeck:not(.is-unfolded):not(.is-expanded)>.moment-campaign-group{
+  overflow:hidden!important;
+}
+#momentMarketingDeck.is-unfolded,
+#momentMarketingDeck.is-expanded,
+#momentMarketingDeck:hover{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:start!important;gap:16px!important;
+  width:100%!important;max-width:none!important;
+  height:auto!important;min-height:0!important;margin:0 auto!important;
+  overflow:visible!important;
+}
+#momentMarketingDeck.is-unfolded>.moment-campaign-group,
+#momentMarketingDeck.is-expanded>.moment-campaign-group,
+#momentMarketingDeck:hover>.moment-campaign-group{
+  position:relative!important;left:auto!important;top:auto!important;
+  width:auto!important;height:auto!important;min-width:0!important;
+  min-height:0!important;transform:none!important;
+  overflow:visible!important;padding:14px!important;
+}
+#momentMarketingDeck.is-unfolded .moment-group-grid,
+#momentMarketingDeck.is-expanded .moment-group-grid,
+#momentMarketingDeck:hover .moment-group-grid{
+  display:flex!important;flex-wrap:nowrap!important;
+  gap:12px!important;width:100%!important;height:auto!important;
+  min-height:0!important;overflow-x:auto!important;overflow-y:hidden!important;
+  padding:5px 3px 15px!important;
+  scroll-snap-type:x mandatory!important;overscroll-behavior-inline:contain!important;
+  scrollbar-width:thin!important;scrollbar-color:var(--hot) rgba(255,255,255,.12)!important;
+  opacity:1!important;
+}
+#momentMarketingDeck.is-unfolded .moment-group-grid::-webkit-scrollbar,
+#momentMarketingDeck.is-expanded .moment-group-grid::-webkit-scrollbar,
+#momentMarketingDeck:hover .moment-group-grid::-webkit-scrollbar{height:8px!important}
+#momentMarketingDeck.is-unfolded .moment-group-grid::-webkit-scrollbar-thumb,
+#momentMarketingDeck.is-expanded .moment-group-grid::-webkit-scrollbar-thumb,
+#momentMarketingDeck:hover .moment-group-grid::-webkit-scrollbar-thumb{
+  background:var(--hot)!important;border-radius:20px!important;
+}
+#momentMarketingDeck.is-unfolded .moment-group-grid>.social-creative-card,
+#momentMarketingDeck.is-expanded .moment-group-grid>.social-creative-card,
+#momentMarketingDeck:hover .moment-group-grid>.social-creative-card{
+  display:block!important;position:relative!important;inset:auto!important;
+  flex:0 0 clamp(190px,19vw,245px)!important;
+  width:clamp(190px,19vw,245px)!important;max-width:none!important;
+  height:auto!important;min-height:0!important;margin:0!important;
+  transform:none!important;opacity:1!important;overflow:hidden!important;
+  pointer-events:auto!important;scroll-snap-align:start!important;
+  box-shadow:var(--shadow)!important;
+}
+#momentMarketingDeck.is-unfolded .moment-group-grid .archive-visual,
+#momentMarketingDeck.is-expanded .moment-group-grid .archive-visual,
+#momentMarketingDeck:hover .moment-group-grid .archive-visual{
+  height:auto!important;aspect-ratio:4/5!important;
+}
+#momentMarketingDeck.is-unfolded .moment-group-grid .archive-visual img,
+#momentMarketingDeck.is-expanded .moment-group-grid .archive-visual img,
+#momentMarketingDeck:hover .moment-group-grid .archive-visual img{object-fit:contain!important}
+#momentMarketingDeck.is-unfolded .moment-group-grid .archive-card-copy,
+#momentMarketingDeck.is-expanded .moment-group-grid .archive-card-copy,
+#momentMarketingDeck:hover .moment-group-grid .archive-card-copy{
+  display:block!important;opacity:1!important;
+}
+#momentMarketingDeck.is-unfolded .moment-group-story,
+#momentMarketingDeck.is-expanded .moment-group-story,
+#momentMarketingDeck:hover .moment-group-story{display:block!important}
+@media(max-width:850px){
+  #momentMarketingDeck.is-unfolded,
+  #momentMarketingDeck.is-expanded,
+  #momentMarketingDeck:hover{grid-template-columns:1fr!important;gap:14px!important}
+  #momentMarketingDeck.is-unfolded>.moment-campaign-group,
+  #momentMarketingDeck.is-expanded>.moment-campaign-group,
+  #momentMarketingDeck:hover>.moment-campaign-group{width:100%!important}
+  #momentMarketingDeck.is-unfolded .moment-group-grid>.social-creative-card,
+  #momentMarketingDeck.is-expanded .moment-group-grid>.social-creative-card,
+  #momentMarketingDeck:hover .moment-group-grid>.social-creative-card{
+    flex-basis:min(68vw,250px)!important;width:min(68vw,250px)!important;
+  }
+}
+@media(max-width:600px){
+  #momentMarketingDeck:not(.is-unfolded):not(.is-expanded){height:315px!important;min-height:315px!important}
+  #momentMarketingDeck:not(.is-unfolded):not(.is-expanded)>.moment-campaign-group{
+    width:min(68%,255px)!important;height:290px!important;
+  }
+}

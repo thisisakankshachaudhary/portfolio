@@ -4982,3 +4982,93 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
     flex-basis:210px!important;width:210px!important;
   }
 }
+
+
+/* Recognition medal: keep it clear of the campaign title and make every line legible. */
+.moment-group-2 .moment-group-heading{
+  position:relative!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  min-height:148px!important;
+  padding:8px 142px 18px 0!important;
+  overflow:visible!important;
+}
+.moment-group-2 .moment-group-heading>span{
+  display:block!important;
+  max-width:calc(100% - 4px)!important;
+  margin:0 0 8px!important;
+  color:#f4e9d2!important;
+  position:relative!important;
+  z-index:1!important;
+}
+.moment-group-2 .moment-group-heading>h4{
+  display:block!important;
+  max-width:100%!important;
+  margin:0 0 8px!important;
+  position:relative!important;
+  z-index:1!important;
+  color:#fff0d1!important;
+  overflow-wrap:anywhere!important;
+}
+.moment-group-2 .moment-group-heading>small{
+  display:block!important;
+  max-width:100%!important;
+  position:relative!important;
+  z-index:1!important;
+  color:#d8d2e5!important;
+}
+.moment-group-2 .producer-medal{
+  box-sizing:border-box!important;
+  top:8px!important;
+  right:4px!important;
+  bottom:auto!important;
+  width:124px!important;
+  min-height:124px!important;
+  height:124px!important;
+  padding:12px 8px 10px!important;
+  transform:rotate(4deg)!important;
+  z-index:4!important;
+  color:#261a12!important;
+  background:radial-gradient(circle at 35% 25%,#fff8d8 0 7%,#ffe36a 32%,#f5b928 68%,#b97819 100%)!important;
+  border:4px double #fff4bd!important;
+}
+.moment-group-2 .producer-medal .medal-ribbon{
+  color:#382413!important;
+  font-size:6px!important;
+  line-height:1.2!important;
+  margin-bottom:4px!important;
+}
+.moment-group-2 .producer-medal .medal-star{
+  color:#8a4517!important;
+  font-size:15px!important;
+}
+.moment-group-2 .producer-medal strong{
+  color:#24170f!important;
+  font-size:12px!important;
+  line-height:1.05!important;
+  margin:3px 0 4px!important;
+  text-shadow:none!important;
+}
+.moment-group-2 .producer-medal .medal-copy{
+  color:#2d1d12!important;
+  font-size:7px!important;
+  line-height:1.25!important;
+  font-weight:700!important;
+  max-width:105px!important;
+}
+.moment-group-2 .producer-medal .medal-stars{
+  color:#71350f!important;
+  font-size:9px!important;
+  margin-top:4px!important;
+}
+@media(max-width:600px){
+  .moment-group-2 .moment-group-heading{
+    min-height:138px!important;
+    padding:8px 130px 14px 0!important;
+  }
+  .moment-group-2 .producer-medal{
+    width:112px!important;height:112px!important;min-height:112px!important;
+    right:2px!important;top:8px!important;padding:9px 6px!important;
+  }
+  .moment-group-2 .producer-medal .medal-copy{font-size:6px!important}
+}

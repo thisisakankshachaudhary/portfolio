@@ -17,6 +17,7 @@
     '<div class="brand-group-story"><span class="brand-story-label">THE CAMPAIGN STORY</span><p>' + escapeHTML(group.items[0].description || "") + '</p></div></section>'
   ).join("");
   setDeckPose(deck);
+  setDeckPose(momentDeck);
   grid.innerHTML = otherItems.length ? otherItems.map((item, index) => cardMarkup(item, index, false)).join("") : '<p class="archive-empty archive-other-empty">The rest of the camera roll is still developing. ✳</p>';
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   [deck, brandDeck, momentDeck].forEach(activeDeck => {

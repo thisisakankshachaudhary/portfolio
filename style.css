@@ -5233,3 +5233,20 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
     flex-basis:160px!important;width:160px!important;
   }
 }
+
+
+/* Closed Lilo & Stitch preview reserves a real medal column too. */
+#momentMarketingDeck:not(.is-unfolded):not(.is-expanded)>.moment-group-2 .moment-group-heading{
+  display:block!important;position:relative!important;min-height:128px!important;
+  padding:8px 122px 10px 2px!important;margin:0 0 8px!important;
+  border-bottom:1px solid var(--line)!important;text-align:left!important;
+}
+#momentMarketingDeck:not(.is-unfolded):not(.is-expanded)>.moment-group-2 .moment-group-heading>h4{
+  display:block!important;max-width:100%!important;text-align:left!important;
+  font-size:19px!important;line-height:1.02!important;overflow-wrap:normal!important;
+}
+#momentMarketingDeck:not(.is-unfolded):not(.is-expanded)>.moment-group-2 .moment-group-heading>span,
+#momentMarketingDeck:not(.is-unfolded):not(.is-expanded)>.moment-group-2 .moment-group-heading>small{display:block!important}
+#momentMarketingDeck:not(.is-unfolded):not(.is-expanded)>.moment-group-2 .moment-group-grid{
+  height:180px!important;max-height:180px!important;
+}

@@ -28,10 +28,25 @@
   grid.innerHTML = otherItems.length ? otherItems.map((item, index) => cardMarkup(item, index, false)).join("") : '<p class="archive-empty archive-other-empty">The rest of the camera roll is still developing. ✳</p>';
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   [deck, brandDeck, momentDeck].forEach(activeDeck => {
-    activeDeck.addEventListener("mouseenter", () => { if (finePointer.matches) activeDeck.classList.add("is-unfolded"); });
-    activeDeck.addEventListener("mouseleave", () => { if (finePointer.matches) activeDeck.classList.remove("is-unfolded"); });
+    let closeTimer = null;
+    activeDeck.addEventListener("pointerenter", () => {
+      if (!finePointer.matches) return;
+      if (closeTimer) clearTimeout(closeTimer);
+      closeTimer = null;
+      activeDeck.classList.add("is-unfolded");
+    });
+    activeDeck.addEventListener("pointerleave", () => {
+      if (!finePointer.matches) return;
+      if (closeTimer) clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        activeDeck.classList.remove("is-unfolded");
+        closeTimer = null;
+      }, 900);
+    });
     activeDeck.addEventListener("focusin", () => activeDeck.classList.add("is-unfolded"));
-    activeDeck.addEventListener("focusout", event => { if (!activeDeck.contains(event.relatedTarget)) activeDeck.classList.remove("is-unfolded"); });
+    activeDeck.addEventListener("focusout", event => {
+      if (!activeDeck.contains(event.relatedTarget)) activeDeck.classList.remove("is-unfolded");
+    });
     activeDeck.querySelectorAll(".social-creative-card").forEach(card => {
       card.setAttribute("tabindex", "0");
       card.addEventListener("click", event => {
@@ -39,7 +54,10 @@
         if (window.matchMedia("(hover: none), (pointer: coarse)").matches) activeDeck.classList.toggle("is-expanded");
       });
       card.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); activeDeck.classList.toggle("is-expanded"); }
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          if (!finePointer.matches) activeDeck.classList.toggle("is-expanded");
+        }
       });
     });
     wireMedia(activeDeck);

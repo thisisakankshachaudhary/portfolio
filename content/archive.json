@@ -421,26 +421,15 @@
     "brand": "Retouch"
   },
   {
-    "title": "WoofTreats × RCB — For the Pawrties",
+    "title": "WoofTreats × RCB — Partying Hard for RCB",
     "category": "moment",
-    "asset": "/portfolio/10a3a918-5355-4ced-a467-21e3e7140c0c_rw_600.png",
-    "description": "A playful cricket-season integration bringing pets into the match-day excitement.",
-    "alt": "WoofTreats × RCB — For the Pawrties moment marketing creative",
+    "momentCampaign": "RCB",
+    "asset": "/portfolio/f983c7c5-d08c-4be2-bce4-72a53c87d0ad_rw_600.png",
+    "description": "A match-day celebration creative for RCB supporters and their pets.",
+    "alt": "WoofTreats × RCB — Partying Hard for RCB moment marketing creative",
     "date": "2027-01-02",
     "featured": false,
-    "brand": "WoofTreats",
-    "momentCampaign": "RCB"
-  },
-  {
-    "title": "WoofTreats × RCB — Just Get Them",
-    "category": "moment",
-    "asset": "/portfolio/13f15fd7-09d5-4ec4-bce4-a95a86a30d00_rw_600.png",
-    "description": "A match-day creative celebrating the joy of treating the pets who are part of the family.",
-    "alt": "WoofTreats × RCB — Just Get Them moment marketing creative",
-    "date": "2027-01-02",
-    "featured": false,
-    "brand": "WoofTreats",
-    "momentCampaign": "RCB"
+    "brand": "WoofTreats"
   },
   {
     "title": "WoofTreats × RCB — But…",
@@ -452,6 +441,17 @@
     "featured": false,
     "brand": "WoofTreats",
     "momentCampaign": "RCB"
+  },
+  {
+    "title": "WoofTreats × RCB — Furry Fans",
+    "category": "moment",
+    "momentCampaign": "RCB",
+    "asset": "/portfolio/b79fe604-ea4e-4daf-80cb-7c22600e4df2_rw_600.png",
+    "description": "A playful take on the four-legged RCB fan club.",
+    "alt": "WoofTreats × RCB — Furry Fans moment marketing creative",
+    "date": "2027-01-02",
+    "featured": false,
+    "brand": "WoofTreats"
   },
   {
     "title": "WoofTreats × Labubu — Happiness",
@@ -476,15 +476,26 @@
     "momentCampaign": "Labubu"
   },
   {
-    "title": "WoofTreats × RCB — Furry Fans",
+    "title": "WoofTreats × RCB — Just Get Them",
     "category": "moment",
-    "momentCampaign": "RCB",
-    "asset": "/portfolio/b79fe604-ea4e-4daf-80cb-7c22600e4df2_rw_600.png",
-    "description": "A playful take on the four-legged RCB fan club.",
-    "alt": "WoofTreats × RCB — Furry Fans moment marketing creative",
+    "asset": "/portfolio/13f15fd7-09d5-4ec4-bce4-a95a86a30d00_rw_600.png",
+    "description": "A match-day creative celebrating the joy of treating the pets who are part of the family.",
+    "alt": "WoofTreats × RCB — Just Get Them moment marketing creative",
     "date": "2027-01-02",
     "featured": false,
-    "brand": "WoofTreats"
+    "brand": "WoofTreats",
+    "momentCampaign": "RCB"
+  },
+  {
+    "title": "WoofTreats × RCB — For the Pawrties",
+    "category": "moment",
+    "asset": "/portfolio/10a3a918-5355-4ced-a467-21e3e7140c0c_rw_600.png",
+    "description": "A playful cricket-season integration bringing pets into the match-day excitement.",
+    "alt": "WoofTreats × RCB — For the Pawrties moment marketing creative",
+    "date": "2027-01-02",
+    "featured": false,
+    "brand": "WoofTreats",
+    "momentCampaign": "RCB"
   },
   {
     "title": "WoofTreats × RCB — Wishes RCB More Wins",
@@ -493,17 +504,6 @@
     "asset": "/portfolio/ed86c585-3206-45d9-8f35-7997820c446c_rw_600.png",
     "description": "A celebratory RCB creative connecting the team's win with the WoofTreats community.",
     "alt": "WoofTreats × RCB — Wishes RCB More Wins moment marketing creative",
-    "date": "2027-01-02",
-    "featured": false,
-    "brand": "WoofTreats"
-  },
-  {
-    "title": "WoofTreats × RCB — Partying Hard for RCB",
-    "category": "moment",
-    "momentCampaign": "RCB",
-    "asset": "/portfolio/f983c7c5-d08c-4be2-bce4-72a53c87d0ad_rw_600.png",
-    "description": "A match-day celebration creative for RCB supporters and their pets.",
-    "alt": "WoofTreats × RCB — Partying Hard for RCB moment marketing creative",
     "date": "2027-01-02",
     "featured": false,
     "brand": "WoofTreats"

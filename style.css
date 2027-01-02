@@ -3268,7 +3268,7 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   box-shadow:var(--shadow)!important;border-radius:5px!important;
   overflow:hidden!important;
   transform:translateX(-50%) rotate(var(--brand-tilt,0deg)) translate(var(--brand-x,0px),var(--brand-y,0px))!important;
-  transform-origin:50% 85%!important;z-index:var(--brand-stack-index)!important;
+  transform-origin:50% 85%!important;z-index:var(--moment-layer,1)!important;
   transition:transform .72s cubic-bezier(.2,.8,.2,1),width .55s,height .55s,opacity .35s!important;
 }
 #brandCampaignDeck>.brand-group-0{--brand-tilt:-8deg;--brand-x:-42px;--brand-y:12px;z-index:1!important}
@@ -4310,9 +4310,9 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
   transform-origin:50% 85%!important;z-index:var(--brand-stack-index)!important;
   transition:transform .72s cubic-bezier(.2,.8,.2,1),width .55s,height .55s,opacity .35s!important;
 }
-#momentMarketingDeck>.moment-group-0{--moment-tilt:-8deg;--moment-x:-42px;--moment-y:12px;z-index:1!important}
-#momentMarketingDeck>.moment-group-1{--moment-tilt:7deg;--moment-x:38px;--moment-y:4px;z-index:2!important}
-#momentMarketingDeck>.moment-group-2{--moment-tilt:-3deg;--moment-x:-8px;--moment-y:-3px;z-index:3!important}
+#momentMarketingDeck>.moment-group-0{--moment-tilt:-8deg;--moment-x:-42px;--moment-y:12px;--moment-layer:1;z-index:1!important}
+#momentMarketingDeck>.moment-group-1{--moment-tilt:7deg;--moment-x:38px;--moment-y:4px;--moment-layer:2;z-index:2!important}
+#momentMarketingDeck>.moment-group-2{--moment-tilt:-3deg;--moment-x:-8px;--moment-y:-3px;--moment-layer:3;z-index:3!important}
 #momentMarketingDeck .moment-group-heading{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
   padding:5px 5px 12px;border-bottom:1px solid var(--line);margin-bottom:10px;
@@ -4416,4 +4416,41 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
  #momentMarketingDeck.is-unfolded,#momentMarketingDeck.is-expanded{grid-template-columns:1fr!important;gap:12px!important}
  #momentMarketingDeck .moment-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  #momentMarketingDeck .moment-group-grid .archive-visual{height:180px!important}
+}
+
+
+
+/* Keep the moment deck responsive to hover even if its JS class toggle is delayed. */
+#momentMarketingDeck:hover{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ align-items:start!important;gap:16px!important;width:100%!important;max-width:none!important;
+ height:auto!important;min-height:0!important;margin:0!important;
+}
+#momentMarketingDeck:hover>.moment-campaign-group{
+ position:relative!important;left:auto!important;top:auto!important;
+ width:auto!important;height:auto!important;min-width:0!important;
+ transform:none!important;overflow:visible!important;padding:12px!important;
+}
+#momentMarketingDeck:hover .moment-group-heading{
+ justify-content:space-between!important;border-bottom:1px solid var(--line)!important;
+ margin-bottom:12px!important;padding:5px 3px 12px!important;
+}
+#momentMarketingDeck:hover .moment-group-heading span,
+#momentMarketingDeck:hover .moment-group-heading small{display:block!important}
+#momentMarketingDeck:hover .moment-group-grid{opacity:1!important}
+#momentMarketingDeck:hover .moment-group-grid>.social-creative-card{
+ display:block!important;position:relative!important;inset:auto!important;
+ width:auto!important;height:auto!important;min-width:0!important;
+ transform:none!important;opacity:1!important;overflow:hidden!important;
+ pointer-events:auto!important;
+}
+#momentMarketingDeck:hover .moment-group-grid .archive-card-copy{display:block!important;opacity:1!important}
+#momentMarketingDeck:hover .moment-group-story{display:block!important}
+@media(max-width:850px){
+ #momentMarketingDeck:hover{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #momentMarketingDeck:hover>.moment-campaign-group:last-child{grid-column:1/-1}
+}
+@media(max-width:600px){
+ #momentMarketingDeck:hover{grid-template-columns:1fr!important;gap:12px!important}
+ #momentMarketingDeck:hover>.moment-campaign-group:last-child{grid-column:auto}
 }

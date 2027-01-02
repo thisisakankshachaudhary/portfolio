@@ -469,5 +469,82 @@
     "date": "2027-01-02",
     "featured": false,
     "brand": "WoofTreats"
+  },
+  {
+    "title": "WoofTreats × RCB — Furry Fans",
+    "category": "moment",
+    "momentCampaign": "RCB",
+    "asset": "/portfolio/b79fe604-ea4e-4daf-80cb-7c22600e4df2_rw_600.png",
+    "description": "A playful take on the four-legged RCB fan club.",
+    "alt": "WoofTreats × RCB — Furry Fans moment marketing creative",
+    "date": "2027-01-02",
+    "featured": false,
+    "brand": "WoofTreats"
+  },
+  {
+    "title": "WoofTreats × RCB — Wishes RCB More Wins",
+    "category": "moment",
+    "momentCampaign": "RCB",
+    "asset": "/portfolio/ed86c585-3206-45d9-8f35-7997820c446c_rw_600.png",
+    "description": "A celebratory RCB creative connecting the team's win with the WoofTreats community.",
+    "alt": "WoofTreats × RCB — Wishes RCB More Wins moment marketing creative",
+    "date": "2027-01-02",
+    "featured": false,
+    "brand": "WoofTreats"
+  },
+  {
+    "title": "WoofTreats × RCB — Partying Hard for RCB",
+    "category": "moment",
+    "momentCampaign": "RCB",
+    "asset": "/portfolio/f983c7c5-d08c-4be2-bce4-72a53c87d0ad_rw_600.png",
+    "description": "A match-day celebration creative for RCB supporters and their pets.",
+    "alt": "WoofTreats × RCB — Partying Hard for RCB moment marketing creative",
+    "date": "2027-01-02",
+    "featured": false,
+    "brand": "WoofTreats"
+  },
+  {
+    "title": "WoofTreats × Labubu — Dada's Beetroot Bites",
+    "category": "moment",
+    "momentCampaign": "Labubu",
+    "asset": "/portfolio/b64c9d1e-3b88-4e94-9774-2f18c7264d0c_rw_600.png",
+    "description": "A character-led product spotlight for beetroot bites.",
+    "alt": "WoofTreats × Labubu — Dada's Beetroot Bites moment marketing creative",
+    "date": "2027-01-02",
+    "featured": false,
+    "brand": "WoofTreats"
+  },
+  {
+    "title": "WoofTreats × Labubu — Chestnut's Chicken Crackers",
+    "category": "moment",
+    "momentCampaign": "Labubu",
+    "asset": "/portfolio/d5237fbe-8a14-464a-ad3e-bf3f011c4316_rw_600.png",
+    "description": "A character-led product spotlight for chicken crackers.",
+    "alt": "WoofTreats × Labubu — Chestnut's Chicken Crackers moment marketing creative",
+    "date": "2027-01-02",
+    "featured": false,
+    "brand": "WoofTreats"
+  },
+  {
+    "title": "WoofTreats × Lilo & Stitch — The Real MVP",
+    "category": "moment",
+    "momentCampaign": "Lilo & Stitch",
+    "asset": "/portfolio/d53c395a-7fe9-42e7-bed9-0a76aca6d5e8_rw_600.png",
+    "description": "A playful Stitch crossover positioning pets as the real MVPs.",
+    "alt": "WoofTreats × Lilo & Stitch — The Real MVP moment marketing creative",
+    "date": "2027-01-02",
+    "featured": false,
+    "brand": "WoofTreats"
+  },
+  {
+    "title": "WoofTreats × Lilo & Stitch — Lilo's Picture for Feels",
+    "category": "moment",
+    "momentCampaign": "Lilo & Stitch",
+    "asset": "/portfolio/e7c8806f-17cc-4cab-842a-f0b8ed267687_rw_600.png",
+    "description": "An emotional Ohana-inspired creative about the ones you love.",
+    "alt": "WoofTreats × Lilo & Stitch — Lilo's Picture for Feels moment marketing creative",
+    "date": "2027-01-02",
+    "featured": false,
+    "brand": "WoofTreats"
   }
 ]

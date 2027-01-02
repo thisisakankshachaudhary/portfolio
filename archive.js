@@ -8,7 +8,15 @@
   const momentItems = items.filter(item => item.category === "moment"); const otherItems = items.filter(item => item.category !== "design" && item.category !== "brand" && item.category !== "moment");
   deck.innerHTML = socialItems.map((item, index) => cardMarkup(item, index, true)).join("");
   const brandGroups = ["TATA", "WoofTreats", "Retouch"].map(name => ({ name, items: brandItems.filter(item => item.brand === name) })).filter(group => group.items.length);
-  momentDeck.innerHTML = momentItems.map((item, index) => cardMarkup(item, index, true)).join("");
+  const momentGroups = ["RCB", "Labubu", "Lilo & Stitch"].map(name => ({ name, items: momentItems.filter(item => item.momentCampaign === name) })).filter(group => group.items.length);
+  momentDeck.innerHTML = momentGroups.map((group, groupIndex) =>
+    '<section class="moment-campaign-group moment-group-' + groupIndex + '" aria-label="WoofTreats and ' + escapeHTML(group.name) + ' campaign">' +
+    '<header class="moment-group-heading"><span>WO OFTREAT S / MOMENT MARKETING</span><h4>' + escapeHTML(group.name) + '</h4><small>' + String(group.items.length).padStart(2, "0") + ' CREATIVES</small></header>' +
+    '<p class="moment-group-description">' + (group.name === "RCB" ? "A little match-day madness, a lot of four-legged fandom." : group.name === "Labubu" ? "A playful collectible-culture crossover meets treat time." : "A little Ohana, a little mischief, and lots of love for pets.") + '</p>' +
+    '<div class="moment-campaign-track" tabindex="0" aria-label="' + escapeHTML(group.name) + ' creatives, horizontally scrollable">' +
+    group.items.map((item, index) => cardMarkup(item, index, true)).join("") +
+    '</div></section>'
+  ).join("");
   brandDeck.innerHTML = brandGroups.map((group, groupIndex) =>
     '<section class="brand-campaign-group brand-group-' + groupIndex + '" aria-label="' + group.name + ' campaigns">' +
     '<header class="brand-group-heading"><span>BRAND COLLECTION</span><h4>' + group.name + '</h4><small>' + String(group.items.length).padStart(2, "0") + ' CREATIVES</small></header>' +
@@ -17,7 +25,7 @@
     '<div class="brand-group-story"><span class="brand-story-label">THE CAMPAIGN STORY</span><p>' + escapeHTML(group.items[0].description || "") + '</p></div></section>'
   ).join("");
   setDeckPose(deck);
-  setDeckPose(momentDeck);
+
   grid.innerHTML = otherItems.length ? otherItems.map((item, index) => cardMarkup(item, index, false)).join("") : '<p class="archive-empty archive-other-empty">The rest of the camera roll is still developing. ✳</p>';
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   [deck, brandDeck, momentDeck].forEach(activeDeck => {

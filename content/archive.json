@@ -421,54 +421,59 @@
     "brand": "Retouch"
   },
   {
-    "title": "Moment marketing creative 01",
+    "title": "WoofTreats × RCB — For the Pawrties",
     "category": "moment",
     "asset": "/portfolio/10a3a918-5355-4ced-a467-21e3e7140c0c_rw_600.png",
-    "description": "A culture-led WoofTreats integration that turns a timely pop-culture or sporting conversation into playful, social-first brand storytelling.",
-    "alt": "Moment marketing creative 01",
+    "description": "A playful cricket-season integration bringing pets into the match-day excitement.",
+    "alt": "WoofTreats × RCB — For the Pawrties moment marketing creative",
     "date": "2027-01-02",
     "featured": false,
-    "brand": "WoofTreats"
+    "brand": "WoofTreats",
+    "momentCampaign": "RCB"
   },
   {
-    "title": "Moment marketing creative 02",
+    "title": "WoofTreats × RCB — Just Get Them",
     "category": "moment",
     "asset": "/portfolio/13f15fd7-09d5-4ec4-bce4-a95a86a30d00_rw_600.png",
-    "description": "A culture-led WoofTreats integration that turns a timely pop-culture or sporting conversation into playful, social-first brand storytelling.",
-    "alt": "Moment marketing creative 02",
+    "description": "A match-day creative celebrating the joy of treating the pets who are part of the family.",
+    "alt": "WoofTreats × RCB — Just Get Them moment marketing creative",
     "date": "2027-01-02",
     "featured": false,
-    "brand": "WoofTreats"
+    "brand": "WoofTreats",
+    "momentCampaign": "RCB"
   },
   {
-    "title": "Moment marketing creative 03",
+    "title": "WoofTreats × RCB — But…",
     "category": "moment",
     "asset": "/portfolio/4ce37f58-f878-453f-a2c6-5b5f22254cce_rw_600.png",
-    "description": "A culture-led WoofTreats integration that turns a timely pop-culture or sporting conversation into playful, social-first brand storytelling.",
-    "alt": "Moment marketing creative 03",
+    "description": "A teaser creative in the RCB moment-marketing sequence.",
+    "alt": "WoofTreats × RCB — But… moment marketing creative",
     "date": "2027-01-02",
     "featured": false,
-    "brand": "WoofTreats"
+    "brand": "WoofTreats",
+    "momentCampaign": "RCB"
   },
   {
-    "title": "Moment marketing creative 04",
+    "title": "WoofTreats × Labubu — Happiness",
     "category": "moment",
     "asset": "/portfolio/503b766b-450c-4425-b7c7-74cd60bd8af9_rw_600.png",
-    "description": "A culture-led WoofTreats integration that turns a timely pop-culture or sporting conversation into playful, social-first brand storytelling.",
-    "alt": "Moment marketing creative 04",
+    "description": "A playful product-led crossover pairing WoofTreats treats with the Labubu collectible craze.",
+    "alt": "WoofTreats × Labubu — Happiness moment marketing creative",
     "date": "2027-01-02",
     "featured": false,
-    "brand": "WoofTreats"
+    "brand": "WoofTreats",
+    "momentCampaign": "Labubu"
   },
   {
-    "title": "Moment marketing creative 05",
+    "title": "WoofTreats × Labubu — Zizi's Fish Fillets",
     "category": "moment",
     "asset": "/portfolio/5d64075b-8f35-4136-93ff-343de36b17ed_rw_600.png",
-    "description": "A culture-led WoofTreats integration that turns a timely pop-culture or sporting conversation into playful, social-first brand storytelling.",
-    "alt": "Moment marketing creative 05",
+    "description": "A character-led product spotlight for Kitty Chow fish fillets.",
+    "alt": "WoofTreats × Labubu — Zizi's Fish Fillets moment marketing creative",
     "date": "2027-01-02",
     "featured": false,
-    "brand": "WoofTreats"
+    "brand": "WoofTreats",
+    "momentCampaign": "Labubu"
   },
   {
     "title": "WoofTreats × RCB — Furry Fans",

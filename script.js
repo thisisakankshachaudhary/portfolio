@@ -6,7 +6,7 @@ function ping(){tone(660,.06,"sine",.028);setTimeout(()=>tone(880,.08,"sine",.02
 function cameraSound(){if(!soundOn)return;tone(1250,.035,"triangle",.035);setTimeout(()=>tone(520,.11,"triangle",.026),45);setTimeout(()=>tone(1650,.16,"sine",.012),80)}
 function flipSound(){if(!soundOn)return;tone(260,.12,"sawtooth",.012);setTimeout(()=>tone(520,.10,"sine",.018),70);setTimeout(()=>tone(780,.14,"sine",.014),130)}
 soundToggle.addEventListener("click",()=>{soundOn=!soundOn;soundToggle.setAttribute("aria-pressed",String(soundOn));soundToggle.innerHTML=soundOn?'♫ <span>sound on</span>':'♫ <span>sound off</span>';if(soundOn){ping();showToast("little sounds are on ♫")}else showToast("quiet mode activated")});
-themeToggle.addEventListener("click",()=>{document.body.classList.toggle("night");tone(440,.08,"triangle");showToast(document.body.classList.contains("night")?"after-hours mode ✦":"back to the pink side ♡")});
+themeToggle.addEventListener("click",()=>{document.body.classList.toggle("night");tone(440,.08,"triangle");showToast(document.body.classList.contains("night")?"after hours mode ✦":"back to the pink side ♡")});
 menuToggle.addEventListener("click",()=>{navLinks.classList.toggle("open");tone(520,.05)});
 $$(".nav-links a").forEach(a=>a.addEventListener("click",()=>navLinks.classList.remove("open")));
 function showToast(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2200)}
@@ -30,53 +30,22 @@ const glow=$(".cursor-glow");window.addEventListener("pointermove",e=>{glow.styl
 // Tiny easter egg: click the logo 5 times
 let logoClicks=0;$(".brand").addEventListener("click",e=>{logoClicks++;if(logoClicks>=5){e.preventDefault();showToast("you have excellent clicking instincts ✨");ping();logoClicks=0}});
 // Subtle interface sounds on interactive elements when enabled
-$$("a,button,.pin-card").forEach(el=>el.addEventListener("mouseenter",()=>tone(340,.025,"sine",.012)));
-
-
-// Extra interaction layer: scroll progress, magnetic tilt, sparkle clicks and photo lightbox.
+$$("a,button,.pin-card").forEach(el=>el.addEventListener("mouseenter",()=>tone(340,.025,"sine",.012))); // Extra interaction layer: scroll progress, magnetic tilt, sparkle clicks and photo lightbox.
 const progressBar = $("#scrollProgress");
-function updateProgress(){
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  progressBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+function updateProgress(){ const max = document.documentElement.scrollHeight - window.innerHeight; progressBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
 }
 window.addEventListener("scroll", updateProgress, {passive:true});
-updateProgress();
-
-// Gentle pointer tilt on cards. Disabled on touch devices and reduced-motion preferences.
+updateProgress(); // Gentle pointer tilt on cards. Disabled on touch devices and reduced-motion preferences.
 const canTilt = matchMedia("(hover:hover) and (pointer:fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(canTilt){
-  $$(".archive-card,.tool-card,.pin-card").forEach(card=>{
-    card.addEventListener("pointermove", e=>{
-      const r=card.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
-      card.style.transform=`perspective(900px) rotateX(${(0.5-y)*5}deg) rotateY(${(x-0.5)*6}deg) translateY(-4px)`;
-    });
-    card.addEventListener("pointerleave",()=>{card.style.transform="";});
-  });
-}
-
-// Tiny sparkle burst on deliberate clicks (not on every scroll/hover).
+if(canTilt){ $$(".archive-card,.tool-card,.pin-card").forEach(card=>{ card.addEventListener("pointermove", e=>{ const r=card.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height; card.style.transform=`perspective(900px) rotateX(${(0.5-y)*5}deg) rotateY(${(x-0.5)*6}deg) translateY(-4px)`; }); card.addEventListener("pointerleave",()=>{card.style.transform="";}); });
+} // Tiny sparkle burst on deliberate clicks (not on every scroll/hover).
 const sparkleLayer=$("#sparkleLayer");
-document.addEventListener("click", e=>{
-  if(e.target.closest("button,a,.pin-card,.archive-card")){
-    const symbols=["✳","✦","♡","✧"];
-    for(let i=0;i<5;i++){
-      const s=document.createElement("span");s.className="sparkle";s.textContent=symbols[i%symbols.length];
-      s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";
-      s.style.setProperty("--dx",(Math.random()*100-50)+"px");s.style.setProperty("--dy",(Math.random()*-100-15)+"px");
-      sparkleLayer.appendChild(s);setTimeout(()=>s.remove(),850);
-    }
-  }
-});
-
-// Photo dump lightbox with keyboard navigation.
+document.addEventListener("click", e=>{ if(e.target.closest("button,a,.pin-card,.archive-card")){ const symbols=["✳","✦","♡","✧"]; for(let i=0;i<5;i++){ const s=document.createElement("span");s.className="sparkle";s.textContent=symbols[i%symbols.length]; s.style.left=e.clientX+"px";s.style.top=e.clientY+"px"; s.style.setProperty("--dx",(Math.random()*100-50)+"px");s.style.setProperty("--dy",(Math.random()*-100-15)+"px"); sparkleLayer.appendChild(s);setTimeout(()=>s.remove(),850); } }
+}); // Photo dump lightbox with keyboard navigation.
 const lightbox=$("#lightbox"), lightboxImage=$("#lightboxImage"), lightboxCaption=$("#lightboxCaption");
 const galleryPhotos=$$(".lightbox-trigger");
 let activePhoto=0;
-function showPhoto(index){
-  if(!galleryPhotos.length)return;
-  activePhoto=(index+galleryPhotos.length)%galleryPhotos.length;
-  const a=galleryPhotos[activePhoto], img=$("img",a);
-  lightboxImage.src=img.src;lightboxImage.alt=img.alt;lightboxCaption.textContent=a.querySelector("span")?.textContent||img.alt;
+function showPhoto(index){ if(!galleryPhotos.length)return; activePhoto=(index+galleryPhotos.length)%galleryPhotos.length; const a=galleryPhotos[activePhoto], img=$("img",a); lightboxImage.src=img.src;lightboxImage.alt=img.alt;lightboxCaption.textContent=a.querySelector("span")?.textContent||img.alt;
 }
 function openPhoto(index){showPhoto(index);lightbox.classList.add("open");lightbox.setAttribute("aria-hidden","false");document.body.classList.add("lightbox-open");ping();}
 function closePhoto(){lightbox.classList.remove("open");lightbox.setAttribute("aria-hidden","true");document.body.classList.remove("lightbox-open");}
@@ -85,119 +54,13 @@ $("#lightboxClose").addEventListener("click",closePhoto);
 $("#lightboxPrev").addEventListener("click",()=>showPhoto(activePhoto-1));
 $("#lightboxNext").addEventListener("click",()=>showPhoto(activePhoto+1));
 lightbox.addEventListener("click",e=>{if(e.target===lightbox)closePhoto()});
-document.addEventListener("keydown",e=>{
-  if(!lightbox.classList.contains("open"))return;
-  if(e.key==="Escape")closePhoto();
-  if(e.key==="ArrowLeft")showPhoto(activePhoto-1);
-  if(e.key==="ArrowRight")showPhoto(activePhoto+1);
-});
-
-// Archive tiles react as interactive destinations and reveal a small contextual toast.
-$$(".archive-card").forEach(card=>{
-  card.setAttribute("tabindex","0");
-  card.setAttribute("role","button");
-  const title=card.querySelector("h3")?.textContent||"creative archive";
-  card.addEventListener("click",()=>showToast("the "+title+" folder is ready for your work ✳"));
-  card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showToast("the "+title+" folder is ready for your work ✳")}});
-});
-
-// The homepage Polaroid now flips with CSS hover/focus only. No click handler needed.
-
-
-/* Layered mobile deck controller: bring each Polaroid to the front in turn. */
-(function initPolaroidDeck(){
-  function setup(){
-    const grid=document.querySelector('.personal-gallery .photo-dump-grid');
-    if(!grid || grid.dataset.deckReady==='true') return;
-    grid.dataset.deckReady='true';
-    const cards=Array.from(grid.querySelectorAll('.dump-photo'));
-    if(!cards.length) return;
-    let active=0, timer=null;
-    const mq=window.matchMedia('(max-width:700px)');
-    function paint(){
-      cards.forEach((card,i)=>{
-        card.classList.toggle('is-deck-active',i===active);
-        card.classList.toggle('is-deck-behind',i!==active);
-        card.style.setProperty('--deck-y',((i-active+cards.length)%cards.length)*5+'px');
-        card.style.setProperty('--deck-x',((i-active+cards.length)%cards.length)*3+'px');
-        card.style.zIndex=i===active?'10':String(5-((i-active+cards.length)%cards.length));
-      });
-    }
-    function stop(){if(timer) clearInterval(timer);timer=null;}
-    function start(){
-      stop();
-      if(mq.matches){
-        paint();
-        timer=setInterval(()=>{active=(active+1)%cards.length;paint();},2800);
-      }else{
-        cards.forEach(c=>c.classList.remove('is-deck-active','is-deck-behind'));
-      }
-    }
-    mq.addEventListener?.('change',start);
-    start();
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',setup,{once:true});
-  else setup();
-})();
-
-
-/* EXPERTISE CARDS — single event controller */
-(function initExpertiseCards(){
- const bind=()=>{
-  const cards=[...document.querySelectorAll('#work .expertise-card')];
-  if(!cards.length)return;
-  cards.forEach((card,i)=>{
-   if(card.dataset.expertiseController==='1')return;
-   card.dataset.expertiseController='1';
-   card.style.transitionDelay=((i%6)*65)+'ms';
-   card.addEventListener('click',e=>{
-    if(e.target.closest('a,button'))return;
-    const opening=!card.classList.contains('is-flipped');
-    cards.forEach(c=>c.classList.remove('is-flipped'));
-    if(opening)card.classList.add('is-flipped');
-   });
-   card.addEventListener('keydown',e=>{
-    if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click();}
-    if(e.key==='Escape'){card.classList.remove('is-flipped');card.blur();}
-   });
-  });
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
-})();
-
-/* Experience reel: native manual scrolling with gentle automatic movement. */
-(function initExperienceReel(){
- function start(){
-  const viewport=document.querySelector('#experience .timeline');
-  const track=viewport&&viewport.querySelector('.timeline-track');
-  if(!viewport||!track||track.dataset.nativeReelReady==='1')return;
-  const originals=Array.from(track.children).filter(node=>!node.hasAttribute('aria-hidden'));
-  if(!originals.length)return;
-  const loopHeight=originals.reduce((sum,node)=>sum+node.getBoundingClientRect().height,0);
-  originals.forEach(node=>{
-   const clone=node.cloneNode(true);
-   clone.setAttribute('aria-hidden','true');
-   clone.querySelectorAll('a,button').forEach(el=>el.setAttribute('tabindex','-1'));
-   track.appendChild(clone);
-  });
-  track.dataset.nativeReelReady='1';
-  track.style.setProperty('--experience-loop-distance',loopHeight+'px');
-  let last=0, pauseUntil=0, frame=0;
-  const pause=()=>{pauseUntil=performance.now()+4500;};
-  ['wheel','touchstart','pointerdown','keydown'].forEach(type=>viewport.addEventListener(type,pause,{passive:true}));
-  viewport.addEventListener('scroll',()=>{if(!frame)pause();},{passive:true});
-  function tick(now){
-   if(!last)last=now;
-   const delta=Math.min(now-last,50);last=now;
-   if(now>pauseUntil){
-    viewport.scrollTop+=delta*0.018;
-    if(viewport.scrollTop>=loopHeight)viewport.scrollTop-=loopHeight;
-   }
-   requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
- else requestAnimationFrame(start);
- window.addEventListener('load',start,{once:true});
+document.addEventListener("keydown",e=>{ if(!lightbox.classList.contains("open"))return; if(e.key==="Escape")closePhoto(); if(e.key==="ArrowLeft")showPhoto(activePhoto-1); if(e.key==="ArrowRight")showPhoto(activePhoto+1);
+}); // Archive tiles react as interactive destinations and reveal a small contextual toast.
+$$(".archive-card").forEach(card=>{ card.setAttribute("tabindex","0"); card.setAttribute("role","button"); const title=card.querySelector("h3")?.textContent||"creative archive"; card.addEventListener("click",()=>showToast("the "+title+" folder is ready for your work ✳")); card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showToast("the "+title+" folder is ready for your work ✳")}});
+}); // The homepage Polaroid now flips with CSS hover/focus only. No click handler needed. /* Layered mobile deck controller: bring each Polaroid to the front in turn. */
+(function initPolaroidDeck(){ function setup(){ const grid=document.querySelector('.personal-gallery .photo-dump-grid'); if(!grid || grid.dataset.deckReady==='true') return; grid.dataset.deckReady='true'; const cards=Array.from(grid.querySelectorAll('.dump-photo')); if(!cards.length) return; let active=0, timer=null; const mq=window.matchMedia('(max-width:700px)'); function paint(){ cards.forEach((card,i)=>{ card.classList.toggle('is-deck-active',i===active); card.classList.toggle('is-deck-behind',i!==active); card.style.setProperty('--deck-y',((i-active+cards.length)%cards.length)*5+'px'); card.style.setProperty('--deck-x',((i-active+cards.length)%cards.length)*3+'px'); card.style.zIndex=i===active?'10':String(5-((i-active+cards.length)%cards.length)); }); } function stop(){if(timer) clearInterval(timer);timer=null;} function start(){ stop(); if(mq.matches){ paint(); timer=setInterval(()=>{active=(active+1)%cards.length;paint();},2800); }else{ cards.forEach(c=>c.classList.remove('is-deck-active','is-deck-behind')); } } mq.addEventListener?.('change',start); start(); } if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',setup,{once:true}); else setup();
+})(); /* EXPERTISE CARDS single event controller */
+(function initExpertiseCards(){ const bind=()=>{ const cards=[...document.querySelectorAll('#work .expertise-card')]; if(!cards.length)return; cards.forEach((card,i)=>{ if(card.dataset.expertiseController==='1')return; card.dataset.expertiseController='1'; card.style.transitionDelay=((i%6)*65)+'ms'; card.addEventListener('click',e=>{ if(e.target.closest('a,button'))return; const opening=!card.classList.contains('is-flipped'); cards.forEach(c=>c.classList.remove('is-flipped')); if(opening)card.classList.add('is-flipped'); }); card.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click();} if(e.key==='Escape'){card.classList.remove('is-flipped');card.blur();} }); }); }; if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
+})(); /* Experience reel: native manual scrolling with gentle automatic movement. */
+(function initExperienceReel(){ function start(){ const viewport=document.querySelector('#experience .timeline'); const track=viewport&&viewport.querySelector('.timeline-track'); if(!viewport||!track||track.dataset.nativeReelReady==='1')return; const originals=Array.from(track.children).filter(node=>!node.hasAttribute('aria-hidden')); if(!originals.length)return; const loopHeight=originals.reduce((sum,node)=>sum+node.getBoundingClientRect().height,0); originals.forEach(node=>{ const clone=node.cloneNode(true); clone.setAttribute('aria-hidden','true'); clone.querySelectorAll('a,button').forEach(el=>el.setAttribute('tabindex','-1')); track.appendChild(clone); }); track.dataset.nativeReelReady='1'; track.style.setProperty('--experience-loop-distance',loopHeight+'px'); let last=0, pauseUntil=0, frame=0; const pause=()=>{pauseUntil=performance.now()+4500;}; ['wheel','touchstart','pointerdown','keydown'].forEach(type=>viewport.addEventListener(type,pause,{passive:true})); viewport.addEventListener('scroll',()=>{if(!frame)pause();},{passive:true}); function tick(now){ if(!last)last=now; const delta=Math.min(now-last,50);last=now; if(now>pauseUntil){ viewport.scrollTop+=delta*0.018; if(viewport.scrollTop>=loopHeight)viewport.scrollTop-=loopHeight; } requestAnimationFrame(tick); } requestAnimationFrame(tick); } if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true}); else requestAnimationFrame(start); window.addEventListener('load',start,{once:true});
 })();

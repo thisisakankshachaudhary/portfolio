@@ -4031,3 +4031,21 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 }
 #experience .timeline-track>.role[aria-hidden="true"]{opacity:1!important;visibility:visible!important}
 #experience .timeline-track>.role>div{opacity:1!important;visibility:visible!important}
+
+
+/* Moment marketing stack — separate from evergreen brand campaigns. */
+.moment-marketing-section{grid-column:1/-1;margin-top:34px}
+#momentMarketingDeck{position:relative;min-height:300px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;padding:18px 0}
+#momentMarketingDeck:not(.is-unfolded):not(.is-expanded){display:block;height:340px;min-height:340px;overflow:hidden}
+#momentMarketingDeck:not(.is-unfolded):not(.is-expanded)>.social-creative-card{position:absolute;left:50%;top:20px;width:min(230px,42%);max-width:230px;transform:translate(calc(-50% + var(--pile-x,0px)),var(--pile-y,0px)) rotate(var(--pile-rotation,0deg));z-index:var(--pile-z,1);box-shadow:0 18px 38px rgba(0,0,0,.24);transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+#momentMarketingDeck.is-unfolded,#momentMarketingDeck.is-expanded{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+#momentMarketingDeck .social-creative-card{min-width:0;background:var(--card);border:1px solid var(--line);padding:9px;box-shadow:var(--shadow)}
+#momentMarketingDeck .archive-visual{height:clamp(190px,24vw,330px)}
+#momentMarketingDeck .archive-visual img{object-fit:contain;background:#17152b}
+#momentMarketingDeck .archive-card-copy{padding:12px 7px 8px}
+#momentMarketingDeck .archive-card-copy h3{font-size:clamp(16px,2vw,23px)}
+#momentMarketingDeck .archive-card-copy p{display:none}
+#momentMarketingDeck.is-unfolded>.social-creative-card,#momentMarketingDeck.is-expanded>.social-creative-card{position:relative;left:auto;top:auto;width:auto;max-width:none;transform:none;z-index:auto}
+#momentMarketingDeck.is-unfolded>.social-creative-card:hover,#momentMarketingDeck.is-expanded>.social-creative-card:hover{transform:translateY(-7px) rotate(-1deg);box-shadow:0 18px 35px rgba(0,0,0,.22)}
+@media(max-width:700px){#momentMarketingDeck.is-unfolded,#momentMarketingDeck.is-expanded{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#momentMarketingDeck .archive-visual{height:clamp(150px,42vw,230px)}}
+@media(prefers-reduced-motion:reduce){#momentMarketingDeck .social-creative-card{transition:none!important}}

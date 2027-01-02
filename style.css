@@ -5250,3 +5250,135 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 #momentMarketingDeck:not(.is-unfolded):not(.is-expanded)>.moment-group-2 .moment-group-grid{
   height:180px!important;max-height:180px!important;
 }
+
+
+/* Floating collectible recognition sticker — contained in the Lilo & Stitch header layout. */
+#momentMarketingDeck .moment-group-2 .moment-group-heading{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 112px!important;
+  grid-template-rows:auto auto auto!important;
+  align-items:center!important;
+  column-gap:14px!important;
+  row-gap:7px!important;
+  min-height:132px!important;
+  height:auto!important;
+  box-sizing:border-box!important;
+  padding:10px 12px!important;
+  margin:0 0 12px!important;
+  overflow:visible!important;
+  position:relative!important;
+  border-bottom:1px solid var(--line)!important;
+}
+#momentMarketingDeck .moment-group-2 .moment-group-heading>span,
+#momentMarketingDeck .moment-group-2 .moment-group-heading>h4,
+#momentMarketingDeck .moment-group-2 .moment-group-heading>small{
+  grid-column:1!important;
+  width:auto!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  text-align:left!important;
+  overflow-wrap:break-word!important;
+  position:relative!important;
+  z-index:1!important;
+}
+#momentMarketingDeck .moment-group-2 .moment-group-heading>span{grid-row:1!important}
+#momentMarketingDeck .moment-group-2 .moment-group-heading>h4{grid-row:2!important;font-size:clamp(19px,2.2vw,27px)!important;line-height:1.08!important}
+#momentMarketingDeck .moment-group-2 .moment-group-heading>small{grid-row:3!important}
+#momentMarketingDeck .moment-group-2 .producer-medal{
+  grid-column:2!important;
+  grid-row:1 / span 3!important;
+  justify-self:center!important;
+  align-self:center!important;
+  position:relative!important;
+  inset:auto!important;
+  width:108px!important;
+  height:108px!important;
+  min-height:108px!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  padding:10px 8px 9px!important;
+  margin:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:2px!important;
+  overflow:hidden!important;
+  border-radius:50%!important;
+  border:4px double #fff5c7!important;
+  color:#24170f!important;
+  background:radial-gradient(circle at 32% 22%,#fffbe3 0 5%,#ffe77b 30%,#f7bd32 68%,#bd781b 100%)!important;
+  box-shadow:0 4px 0 #89531d,0 8px 15px rgba(0,0,0,.25),inset 0 0 0 2px rgba(117,70,28,.2)!important;
+  transform:rotate(5deg)!important;
+  z-index:2!important;
+  text-align:center!important;
+  line-height:1.1!important;
+}
+#momentMarketingDeck .moment-group-2 .producer-medal:before,
+#momentMarketingDeck .moment-group-2 .producer-medal:after{
+  content:""!important;
+  position:absolute!important;
+  top:88%!important;
+  width:20px!important;
+  height:29px!important;
+  background:linear-gradient(90deg,#d93673,#ff9dbb 50%,#c72b65)!important;
+  z-index:-1!important;
+  clip-path:polygon(0 0,100% 0,85% 100%,50% 78%,15% 100%)!important;
+}
+#momentMarketingDeck .moment-group-2 .producer-medal:before{left:24px!important;transform:rotate(8deg)!important}
+#momentMarketingDeck .moment-group-2 .producer-medal:after{right:24px!important;transform:rotate(-8deg)!important}
+#momentMarketingDeck .moment-group-2 .producer-medal .medal-ribbon{
+  display:block!important;margin:0!important;color:#684014!important;
+  font:700 5.5px/1.15 var(--mono)!important;letter-spacing:.06em!important;
+}
+#momentMarketingDeck .moment-group-2 .producer-medal .medal-star{display:block!important;color:#8a4517!important;font-size:12px!important;line-height:1!important}
+#momentMarketingDeck .moment-group-2 .producer-medal strong{
+  display:block!important;margin:1px 0!important;color:#24170f!important;
+  font:800 10px/1.05 var(--display)!important;letter-spacing:-.02em!important;text-align:center!important;
+}
+#momentMarketingDeck .moment-group-2 .producer-medal .medal-copy{
+  display:block!important;width:100%!important;max-width:88px!important;
+  color:#382413!important;font:700 5.8px/1.2 var(--mono)!important;
+  text-align:center!important;overflow-wrap:anywhere!important;
+}
+#momentMarketingDeck .moment-group-2 .producer-medal .medal-stars{
+  display:block!important;margin:1px 0 0!important;color:#71350f!important;
+  font-size:8px!important;letter-spacing:1px!important;line-height:1!important;
+}
+@media(max-width:600px){
+  #momentMarketingDeck .moment-group-2 .moment-group-heading{
+    grid-template-columns:minmax(0,1fr) 94px!important;
+    column-gap:8px!important;
+    min-height:118px!important;
+    padding:8px 7px!important;
+  }
+  #momentMarketingDeck .moment-group-2 .producer-medal{
+    width:92px!important;height:92px!important;min-height:92px!important;
+    padding:7px 6px!important;
+  }
+  #momentMarketingDeck .moment-group-2 .producer-medal .medal-copy{font-size:5px!important;max-width:76px!important}
+  #momentMarketingDeck .moment-group-2 .producer-medal strong{font-size:9px!important}
+}
+/* Desktop hover unfolds all three campaign rails immediately; no click-to-open state. */
+@media(hover:hover) and (pointer:fine){
+  #momentMarketingDeck:hover{
+    display:flex!important;flex-direction:column!important;gap:20px!important;
+    width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;
+  }
+  #momentMarketingDeck:hover>.moment-campaign-group{
+    display:block!important;position:relative!important;inset:auto!important;
+    width:100%!important;height:auto!important;min-height:0!important;
+    transform:none!important;overflow:visible!important;
+  }
+  #momentMarketingDeck:hover .moment-group-grid{
+    display:flex!important;flex-flow:row nowrap!important;overflow-x:auto!important;
+    overflow-y:hidden!important;visibility:visible!important;opacity:1!important;
+    pointer-events:auto!important;scroll-snap-type:x mandatory!important;
+  }
+  #momentMarketingDeck:hover .moment-group-grid>.social-creative-card{
+    display:flex!important;flex:0 0 clamp(175px,18vw,220px)!important;
+    width:clamp(175px,18vw,220px)!important;position:relative!important;
+    opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+  }
+}

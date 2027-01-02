@@ -551,5 +551,38 @@
     "date": "2027-01-02",
     "featured": false,
     "brand": "WoofTreats"
+  },
+  {
+    "title": "WoofTreats × Lilo & Stitch — Stitch Loves Do You",
+    "category": "moment",
+    "momentCampaign": "Lilo & Stitch",
+    "asset": "/portfolio/a6324b06-68fe-4f2c-ab88-e7e6cef3ab96_rw_600.png",
+    "description": "A playful character-led campaign introducing the WoofTreats and Stitch crossover.",
+    "alt": "WoofTreats × Lilo & Stitch — Stitch Loves Do You moment marketing creative",
+    "date": "2027-01-02",
+    "featured": false,
+    "brand": "WoofTreats"
+  },
+  {
+    "title": "WoofTreats × Lilo & Stitch — Sunglasses to Look Cool",
+    "category": "moment",
+    "momentCampaign": "Lilo & Stitch",
+    "asset": "/portfolio/ac84557c-d2e5-4b52-ae00-4788cd136a01_rw_600.png",
+    "description": "A summer-style creative with Stitch bringing a little attitude to the pet essentials range.",
+    "alt": "WoofTreats × Lilo & Stitch — Sunglasses to Look Cool moment marketing creative",
+    "date": "2027-01-02",
+    "featured": false,
+    "brand": "WoofTreats"
+  },
+  {
+    "title": "WoofTreats × Lilo & Stitch — Lots of Water Bowls",
+    "category": "moment",
+    "momentCampaign": "Lilo & Stitch",
+    "asset": "/portfolio/ad25de19-fe3f-4b0c-8d8b-f1c9d2f240b2_rw_600.png",
+    "description": "A fun summer reminder about keeping pets hydrated.",
+    "alt": "WoofTreats × Lilo & Stitch — Lots of Water Bowls moment marketing creative",
+    "date": "2027-01-02",
+    "featured": false,
+    "brand": "WoofTreats"
   }
 ]

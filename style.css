@@ -5573,3 +5573,107 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
     height:100px!important; min-height:100px!important;
   }
 }
+
+
+/* Moment marketing: open the rails directly on hover; keep each campaign heading clean. */
+@media (hover:hover) and (pointer:fine) {
+  #momentMarketingDeck:hover,
+  #momentMarketingDeck.is-unfolded,
+  #momentMarketingDeck:focus-within {
+    display:flex!important; flex-direction:column!important; align-items:stretch!important;
+    gap:24px!important; width:100%!important; max-width:100%!important;
+    height:auto!important; min-height:0!important; overflow:visible!important;
+  }
+  #momentMarketingDeck:hover > .moment-campaign-group,
+  #momentMarketingDeck.is-unfolded > .moment-campaign-group,
+  #momentMarketingDeck:focus-within > .moment-campaign-group {
+    display:block!important; position:relative!important; inset:auto!important;
+    width:100%!important; height:auto!important; min-height:0!important;
+    margin:0!important; padding:18px 20px 16px!important;
+    transform:none!important; overflow:visible!important;
+  }
+  #momentMarketingDeck:hover .moment-group-grid,
+  #momentMarketingDeck.is-unfolded .moment-group-grid,
+  #momentMarketingDeck:focus-within .moment-group-grid {
+    display:flex!important; flex-flow:row nowrap!important; align-items:stretch!important;
+    gap:14px!important; width:100%!important; height:auto!important; max-height:none!important;
+    margin:0!important; padding:5px 4px 16px!important;
+    overflow-x:auto!important; overflow-y:hidden!important;
+    opacity:1!important; visibility:visible!important; pointer-events:auto!important;
+    scroll-snap-type:x mandatory!important; scrollbar-width:thin!important;
+    scrollbar-color:var(--hot) rgba(255,255,255,.12)!important;
+  }
+  #momentMarketingDeck:hover .moment-group-grid > .social-creative-card,
+  #momentMarketingDeck.is-unfolded .moment-group-grid > .social-creative-card,
+  #momentMarketingDeck:focus-within .moment-group-grid > .social-creative-card {
+    display:flex!important; flex:0 0 clamp(190px,19vw,245px)!important;
+    width:clamp(190px,19vw,245px)!important; max-width:none!important;
+    min-width:0!important; height:auto!important; position:relative!important;
+    inset:auto!important; margin:0!important; padding:8px!important;
+    transform:none!important; opacity:1!important; visibility:visible!important;
+    overflow:hidden!important; pointer-events:auto!important; scroll-snap-align:start!important;
+  }
+  #momentMarketingDeck:hover .moment-group-grid .archive-visual,
+  #momentMarketingDeck.is-unfolded .moment-group-grid .archive-visual,
+  #momentMarketingDeck:focus-within .moment-group-grid .archive-visual {
+    display:block!important; width:100%!important; height:auto!important;
+    aspect-ratio:4/5!important; overflow:hidden!important;
+  }
+  #momentMarketingDeck:hover .moment-group-grid .archive-visual img,
+  #momentMarketingDeck.is-unfolded .moment-group-grid .archive-visual img,
+  #momentMarketingDeck:focus-within .moment-group-grid .archive-visual img {
+    display:block!important; width:100%!important; height:100%!important; object-fit:contain!important;
+  }
+}
+/* Reserve a dedicated right-hand column so the Lilo & Stitch collectible never covers text. */
+#momentMarketingDeck .moment-lilo-stitch .moment-group-heading {
+  display:grid!important; grid-template-columns:minmax(0,1fr) 124px!important;
+  grid-template-rows:auto auto auto!important; align-items:center!important;
+  column-gap:14px!important; row-gap:6px!important;
+  min-height:146px!important; height:auto!important;
+  padding:12px 14px!important; margin:0 0 12px!important;
+  box-sizing:border-box!important; overflow:visible!important; position:relative!important;
+}
+#momentMarketingDeck .moment-lilo-stitch .moment-group-heading > span,
+#momentMarketingDeck .moment-lilo-stitch .moment-group-heading > h4,
+#momentMarketingDeck .moment-lilo-stitch .moment-group-heading > small {
+  grid-column:1!important; width:auto!important; max-width:100%!important;
+  min-width:0!important; margin:0!important; text-align:left!important;
+  position:relative!important; overflow-wrap:anywhere!important; z-index:1!important;
+}
+#momentMarketingDeck .moment-lilo-stitch .moment-group-heading > span {grid-row:1!important}
+#momentMarketingDeck .moment-lilo-stitch .moment-group-heading > h4 {grid-row:2!important;line-height:1.06!important}
+#momentMarketingDeck .moment-lilo-stitch .moment-group-heading > small {grid-row:3!important}
+#momentMarketingDeck .moment-lilo-stitch .producer-medal {
+  grid-column:2!important; grid-row:1 / span 3!important;
+  position:relative!important; inset:auto!important; justify-self:center!important; align-self:center!important;
+  width:112px!important; height:112px!important; min-height:112px!important; max-width:112px!important;
+  box-sizing:border-box!important; margin:0!important; padding:10px 8px!important;
+  overflow:hidden!important; display:flex!important; flex-direction:column!important;
+  align-items:center!important; justify-content:center!important; gap:3px!important;
+  border-radius:50%!important; border:4px double #fff4c2!important;
+  background:radial-gradient(circle at 32% 22%,#fffbe3 0 5%,#ffe77b 30%,#f7bd32 68%,#bd781b 100%)!important;
+  color:#28180a!important; box-shadow:0 4px 0 #89531d,0 8px 15px rgba(0,0,0,.25),inset 0 0 0 2px rgba(117,70,28,.2)!important;
+  transform:rotate(5deg)!important; z-index:2!important; text-align:center!important;
+}
+#momentMarketingDeck .moment-lilo-stitch .producer-medal strong {
+  display:block!important; margin:1px 0!important; color:#28180a!important;
+  font:800 10px/1.05 var(--display)!important; text-align:center!important;
+}
+#momentMarketingDeck .moment-lilo-stitch .producer-medal .medal-copy {
+  display:block!important; width:100%!important; max-width:88px!important;
+  color:#382413!important; font:700 5.8px/1.2 var(--mono)!important;
+  text-align:center!important; overflow-wrap:anywhere!important;
+}
+@media(max-width:760px) {
+  #momentMarketingDeck .moment-lilo-stitch .moment-group-heading {
+    grid-template-columns:minmax(0,1fr) 100px!important; column-gap:8px!important;
+    min-height:124px!important; padding:8px!important;
+  }
+  #momentMarketingDeck .moment-lilo-stitch .producer-medal {
+    width:94px!important; height:94px!important; min-height:94px!important;
+    padding:7px 6px!important;
+  }
+  #momentMarketingDeck .moment-lilo-stitch .producer-medal .medal-copy {font-size:5px!important;max-width:76px!important}
+  #momentMarketingDeck .moment-group-grid > .social-creative-card {flex-basis:76vw!important;width:76vw!important}
+}

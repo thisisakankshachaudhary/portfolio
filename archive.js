@@ -12,11 +12,10 @@
   momentDeck.innerHTML = momentGroups.map((group, groupIndex) =>
     '<section class="moment-campaign-group moment-group-' + groupIndex + '" aria-label="WoofTreats and ' + escapeHTML(group.name) + ' campaign">' +
     '<header class="moment-group-heading"><span>WOOFTREATS / MOMENT MARKETING</span><h4>' + escapeHTML(group.name) + '</h4><small>' + String(group.items.length).padStart(2, "0") + ' CREATIVES</small></header>' +
-    '<p class="moment-group-description">' + (group.name === "RCB" ? "A little match-day madness, a lot of four-legged fandom." : group.name === "Labubu" ? "A playful collectible-culture crossover meets treat time." : "A little Ohana, a little mischief, and lots of love for pets.") + '</p>' +
-    '<div class="moment-campaign-track" tabindex="0" aria-label="' + escapeHTML(group.name) + ' creatives, horizontally scrollable">' +
-    group.items.map((item, index) => cardMarkup(item, index, true)).join("") +
-    '</div></section>'
+    '<div class="moment-group-grid">' + group.items.map((item, index) => cardMarkup(item, index, true)).join("") + '</div>' +
+    '<div class="moment-group-story"><span class="brand-story-label">THE CAMPAIGN STORY</span><p>' + escapeHTML(group.items[0].description || "") + '</p></div></section>'
   ).join("");
+  setDeckPose(momentDeck);
   brandDeck.innerHTML = brandGroups.map((group, groupIndex) =>
     '<section class="brand-campaign-group brand-group-' + groupIndex + '" aria-label="' + group.name + ' campaigns">' +
     '<header class="brand-group-heading"><span>BRAND COLLECTION</span><h4>' + group.name + '</h4><small>' + String(group.items.length).padStart(2, "0") + ' CREATIVES</small></header>' +
@@ -50,6 +49,13 @@
     group.addEventListener("click", event => {
       if (event.target.closest("a,video,button")) return;
       if (window.matchMedia("(hover: none), (pointer: coarse)").matches) brandDeck.classList.toggle("is-expanded");
+    });
+  });
+  momentDeck.querySelectorAll(".moment-campaign-group").forEach(group => {
+    group.setAttribute("tabindex", "0");
+    group.addEventListener("click", event => {
+      if (event.target.closest("a,video,button")) return;
+      if (window.matchMedia("(hover: none), (pointer: coarse)").matches) momentDeck.classList.toggle("is-expanded");
     });
   });
   wireMedia(grid);

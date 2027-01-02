@@ -4049,3 +4049,18 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
 #momentMarketingDeck.is-unfolded>.social-creative-card:hover,#momentMarketingDeck.is-expanded>.social-creative-card:hover{transform:translateY(-7px) rotate(-1deg);box-shadow:0 18px 35px rgba(0,0,0,.22)}
 @media(max-width:700px){#momentMarketingDeck.is-unfolded,#momentMarketingDeck.is-expanded{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#momentMarketingDeck .archive-visual{height:clamp(150px,42vw,230px)}}
 @media(prefers-reduced-motion:reduce){#momentMarketingDeck .social-creative-card{transition:none!important}}
+
+
+/* Moment-marketing: keep each cultural collaboration in its own horizontal carousel. */
+.moment-marketing-section .moment-campaign-group{position:relative;margin:34px 0 48px;padding:24px 22px 26px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:5px 6px 0 rgba(36,27,43,.08);overflow:hidden}
+.moment-marketing-section .moment-group-heading{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:7px}
+.moment-marketing-section .moment-group-heading>span{font:9px var(--mono);letter-spacing:.12em;color:var(--hot)}
+.moment-marketing-section .moment-group-heading h4{font:600 clamp(28px,4vw,42px)/1 var(--display);letter-spacing:-.06em;margin:0}
+.moment-marketing-section .moment-group-heading small{margin-left:auto;font:9px var(--mono);color:var(--muted);letter-spacing:.08em}
+.moment-marketing-section .moment-group-description{font-size:12px;color:var(--muted);margin:8px 0 18px}
+.moment-marketing-section .moment-campaign-track{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;padding:8px 5px 18px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--hot) transparent;overscroll-behavior-inline:contain}
+.moment-marketing-section .moment-campaign-track .social-creative-card{position:relative;inset:auto;flex:0 0 clamp(210px,25vw,285px);width:clamp(210px,25vw,285px);transform:none!important;opacity:1!important;z-index:auto!important;scroll-snap-align:start}
+.moment-marketing-section .moment-campaign-track .social-creative-card:hover{transform:translateY(-5px) rotate(-1deg)!important}
+.moment-marketing-section .moment-campaign-track .archive-visual{aspect-ratio:4/5}
+.moment-marketing-section .moment-campaign-track .archive-visual img{width:100%;height:100%;object-fit:cover}
+@media(max-width:650px){.moment-marketing-section .moment-campaign-group{padding:18px 14px}.moment-marketing-section .moment-group-heading small{width:100%;margin-left:0}.moment-marketing-section .moment-campaign-track .social-creative-card{flex-basis:76vw;width:76vw}}

@@ -4548,3 +4548,16 @@ h1{color:#fff;text-shadow:0 7px 0 rgba(67,65,126,.25),0 0 34px rgba(142,123,255,
     width:min(68%,255px)!important;height:290px!important;
   }
 }
+
+
+/* Lilo & Stitch producer-recognition medal */
+.moment-group-2 .moment-group-heading{position:relative;min-height:180px;padding-right:190px!important;overflow:visible!important}
+.producer-medal{position:absolute;right:8px;top:50%;transform:translateY(-50%) rotate(5deg);z-index:5;width:154px;min-height:154px;padding:17px 12px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#182039;background:radial-gradient(circle at 35% 25%,#fff7cf 0 8%,#f6d879 32%,#d69b36 68%,#9d5b20 100%);border:5px double #fff0b1;border-radius:50%;box-shadow:0 8px 0 #70432d,0 12px 22px rgba(0,0,0,.32),inset 0 0 0 3px rgba(117,70,28,.28),inset 0 0 18px rgba(255,255,255,.7);font-family:var(--mono);line-height:1.1}
+.producer-medal:before,.producer-medal:after{content:"";position:absolute;top:100%;width:28px;height:42px;background:linear-gradient(90deg,#e84d83,#ff9ab8 50%,#c72b65);z-index:-1;clip-path:polygon(0 0,100% 0,85% 100%,50% 78%,15% 100%)}
+.producer-medal:before{left:38px;transform:rotate(9deg)}.producer-medal:after{right:38px;transform:rotate(-9deg)}
+.producer-medal .medal-ribbon{font-size:7px;letter-spacing:.09em;font-weight:700;border-bottom:1px solid rgba(24,32,57,.35);padding-bottom:5px;margin-bottom:6px}
+.producer-medal .medal-star{font-size:18px;line-height:1;color:#a64c1d;text-shadow:0 1px 0 #fff5c5}
+.producer-medal strong{font:800 15px/.98 var(--display);letter-spacing:-.04em;margin:4px 0 6px}
+.producer-medal .medal-copy{font:600 8px/1.35 var(--mono);max-width:120px}
+.producer-medal .medal-stars{font-size:11px;letter-spacing:2px;margin-top:7px;color:#8a3f1c}
+@media(max-width:600px){.moment-group-2 .moment-group-heading{padding-right:0!important;padding-bottom:150px!important;min-height:0!important}.producer-medal{top:auto;right:10px;bottom:4px;transform:rotate(5deg) scale(.88);transform-origin:bottom right}}
